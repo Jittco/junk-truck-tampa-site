@@ -120,7 +120,7 @@ const DumpsterRental = () => {
       <section className="relative min-h-[70vh] flex items-center justify-center bg-cover bg-center bg-no-repeat mt-8 pt-6 pb-28 lg:pt-0 lg:pb-0" style={{
       backgroundImage: `url('/lovable-uploads/a5fe3c97-a4c9-4709-9911-a32de46871ae.png')`
     }}>
-        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="absolute inset-0 bg-black/70"></div>
         <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-anton mb-6 text-white">
             Dumpster Rental in Tampa

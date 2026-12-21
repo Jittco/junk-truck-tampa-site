@@ -77,7 +77,7 @@ const ServicesHub: React.FC = () => {
         <section className="relative min-h-[70vh] flex items-center justify-center bg-cover bg-top bg-no-repeat" style={{
           backgroundImage: `url('/lovable-uploads/07549538-2da7-443a-8e8e-c14da7c0df97.png')`
         }}>
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/70"></div>
           <div className="relative z-10 container mx-auto px-4 text-center text-white">
             <h1 className="text-4xl md:text-5xl font-anton mb-4">
               Our Junk Removal, Demolition & Dumpster Services
