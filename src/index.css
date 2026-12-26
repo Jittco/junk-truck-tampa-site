@@ -220,7 +220,10 @@ All colors MUST be HSL.
   font-family: "Inter", sans-serif;
   color: theme("colors.hero.text");
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   text-decoration: none;
   transition: all 0.2s ease;
   padding: 8px 16px;
@@ -237,6 +240,14 @@ All colors MUST be HSL.
 @media (max-width: 1024px) {
   .nav-link {
     font-size: 14px;
+  }
+}
+
+/* Small laptops: bold capitals need the room, so tighten the gaps instead. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav-link {
+    padding: 8px;
+    font-size: 15px;
   }
 }
 

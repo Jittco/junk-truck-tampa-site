@@ -61,7 +61,7 @@ const Navigation = () => {
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-2 xl:gap-6">
               <DropdownMenu>
                 <DropdownMenuTrigger className="nav-link bg-transparent border-none hover:bg-transparent focus:ring-0 focus:outline-none">
                   Services
@@ -169,11 +169,11 @@ const Navigation = () => {
               </DropdownMenu>
 
               {isDumpsterPage ? (
-                <a href={DUMPSTER_CALL_HREF} className="cta-button !bg-hero-cta !text-hero-bg hover:!bg-hero-accent" aria-label="Call 844-858-6546 to rent a dumpster">
+                <a href={DUMPSTER_CALL_HREF} className="cta-button whitespace-nowrap !bg-hero-cta !text-hero-bg hover:!bg-hero-accent" aria-label="Call 844-858-6546 to rent a dumpster">
                   Call to Rent a Dumpster
                 </a>
               ) : (
-                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button !bg-hero-cta !text-hero-bg hover:!bg-hero-accent" aria-label="Get a free quote for junk removal and demolition">
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button whitespace-nowrap !bg-hero-cta !text-hero-bg hover:!bg-hero-accent" aria-label="Get a free quote for junk removal and demolition">
                   Get Free Quote
                 </a>
               )}
@@ -195,7 +195,7 @@ const Navigation = () => {
           {isMenuOpen && <div id="mobile-nav" className="lg:hidden absolute top-full left-0 right-0 bg-white border-t shadow-lg max-h-[70vh] overflow-y-auto z-50">
               <div className="px-4 py-4 space-y-2 max-w-7xl mx-auto">
                 <div className="py-3 px-4">
-                  <button className="flex items-center justify-between w-full text-foreground font-medium font-inter hover:bg-muted rounded py-2" onClick={() => setIsJunkRemovalDropdownOpen(!isJunkRemovalDropdownOpen)} aria-haspopup="true" aria-expanded={isJunkRemovalDropdownOpen}>
+                  <button className="flex items-center justify-between w-full text-foreground font-bold uppercase tracking-wide font-inter hover:bg-muted rounded py-2" onClick={() => setIsJunkRemovalDropdownOpen(!isJunkRemovalDropdownOpen)} aria-haspopup="true" aria-expanded={isJunkRemovalDropdownOpen}>
                     Junk Removal
                     <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isJunkRemovalDropdownOpen ? 'rotate-90' : ''}`} />
                   </button>
@@ -237,7 +237,7 @@ const Navigation = () => {
                 </div>
                 
                 <div className="py-3 px-4">
-                  <button className="flex items-center justify-between w-full text-foreground font-medium font-inter hover:bg-muted rounded py-2" onClick={() => setIsDemolitionDropdownOpen(!isDemolitionDropdownOpen)} aria-haspopup="true" aria-expanded={isDemolitionDropdownOpen}>
+                  <button className="flex items-center justify-between w-full text-foreground font-bold uppercase tracking-wide font-inter hover:bg-muted rounded py-2" onClick={() => setIsDemolitionDropdownOpen(!isDemolitionDropdownOpen)} aria-haspopup="true" aria-expanded={isDemolitionDropdownOpen}>
                     Demolition
                     <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isDemolitionDropdownOpen ? 'rotate-90' : ''}`} />
                   </button>
@@ -251,16 +251,16 @@ const Navigation = () => {
                     </div>}
                 </div>
                 
-                <a href="/services/dumpster-rental/" className="block py-3 px-4 text-foreground font-inter hover:bg-muted rounded" onClick={() => setIsMenuOpen(false)}>
+                <a href="/services/dumpster-rental/" className="block py-3 px-4 text-foreground font-bold uppercase tracking-wide font-inter hover:bg-muted rounded" onClick={() => setIsMenuOpen(false)}>
                   Dumpster Rental
                 </a>
 
-                <a href="/service-areas" className="block py-3 px-4 text-foreground font-inter hover:bg-muted rounded" onClick={() => setIsMenuOpen(false)}>
+                <a href="/service-areas" className="block py-3 px-4 text-foreground font-bold uppercase tracking-wide font-inter hover:bg-muted rounded" onClick={() => setIsMenuOpen(false)}>
                   Service Areas
                 </a>
                 
                 <div className="py-3 px-4">
-                  <button className="flex items-center justify-between w-full text-foreground font-medium font-inter hover:bg-muted rounded py-2" onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)} aria-haspopup="true" aria-expanded={isAboutDropdownOpen}>
+                  <button className="flex items-center justify-between w-full text-foreground font-bold uppercase tracking-wide font-inter hover:bg-muted rounded py-2" onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)} aria-haspopup="true" aria-expanded={isAboutDropdownOpen}>
                     About Us
                     <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isAboutDropdownOpen ? 'rotate-90' : ''}`} />
                   </button>
