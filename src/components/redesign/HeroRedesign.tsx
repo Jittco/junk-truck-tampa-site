@@ -30,7 +30,7 @@ import {
  */
 const HeroRedesign = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-ink-900">
+    <section className="relative isolate overflow-hidden bg-hero-bg">
       {/* Photo bleeds from the right. On mobile it sits behind everything at
           low contrast; from lg up it occupies its own column so the headline
           never has to fight the image for legibility. */}
@@ -54,14 +54,14 @@ const HeroRedesign = () => {
         {/* Scrim: heavy on mobile where text overlaps the photo, and a hard
             left-edge fade on desktop so the photo dissolves into the ink
             rather than sitting in a box. */}
-        <div className="absolute inset-0 bg-ink-900/75 lg:hidden" />
+        <div className="absolute inset-0 bg-hero-bg/75 lg:hidden" />
         {/* Desktop scrim spans only the LEFT 60% of the photo column rather than
             sitting over all of it. A full-width overlay with transparent end
             stops still rendered the crew and the branded truck as flat black in
             practice; constraining the element itself means there is physically
             nothing above the right side of the photo. Verified against the
             deployed preview, not just the build. */}
-        <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink-900 via-ink-900/85 via-55% to-transparent lg:block" />
+        <div className="absolute inset-y-0 -left-0.5 hidden w-3/5 bg-gradient-to-r from-hero-bg via-hero-bg/85 via-55% to-transparent lg:block" />
       </div>
 
       {/* Top padding clears the two-tier fixed nav (~128px). The old layout got
@@ -69,26 +69,25 @@ const HeroRedesign = () => {
           instead of letting it run behind it. */}
       <div className="relative mx-auto grid max-w-7xl gap-y-10 px-5 pb-16 pt-40 sm:px-8 lg:grid-cols-[minmax(0,1fr)_44%] lg:pb-24 lg:pt-48">
         <div className="max-w-2xl">
-          <p className="flex items-center gap-3 font-display text-[0.7rem] uppercase tracking-[0.3em] text-brand-orange">
-            <span className="h-px w-8 bg-brand-orange" aria-hidden="true" />
-            Tampa Bay · Same &amp; next day
+          <p className="flex items-center gap-3 font-display text-[0.7rem] uppercase tracking-[0.3em] text-hero-accent">
+            <span className="h-px w-8 bg-hero-accent" aria-hidden="true" />
+            Tampa Bay&apos;s local junk removal team
           </p>
 
-          <h1 className="mt-6 font-display text-[clamp(2.75rem,8.5vw,5.75rem)] uppercase leading-[0.88] tracking-[-0.01em] text-sand-50">
-            Gone today.
-            <br />
-            <span className="text-brand-orange">Priced</span> before
-            <br />
-            we lift a thing.
+          <h1 className="mt-6 font-display text-[clamp(3.25rem,9vw,6.5rem)] uppercase leading-[0.88] tracking-[-0.01em] text-hero-text">
+            Junk gotta go.
           </h1>
+          <p className="mt-4 font-display text-[clamp(1.75rem,4.6vw,3.25rem)] uppercase leading-[0.95] text-hero-accent">
+            Take your space back.
+          </p>
 
-          <p className="mt-7 max-w-lg text-lg leading-relaxed text-sand-200">
-            You point. We carry it down the stairs, sweep up after, and haul it
-            off — no dumpster parked in your driveway for a week.
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-hero-text">
+            Get your space back without lifting a finger. We&apos;ll handle the
+            lifting, loading, and hauling with upfront pricing.
           </p>
 
           {PRICE_ANCHOR && (
-            <p className="mt-5 inline-block border-l-2 border-brand-orange pl-4 font-display text-lg uppercase tracking-wide text-sand-50">
+            <p className="mt-5 inline-block border-l-2 border-hero-accent pl-4 font-display text-lg uppercase tracking-wide text-hero-text">
               {PRICE_ANCHOR}
             </p>
           )}
@@ -96,13 +95,13 @@ const HeroRedesign = () => {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href={buildTelHref(VOICE_PHONE)}
-              className="group inline-flex items-center justify-center gap-3 bg-brand-green px-8 py-5 font-display text-lg uppercase tracking-wide text-ink-900 transition-colors duration-200 hover:bg-brand-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand-50"
+              className="group inline-flex items-center justify-center gap-3 bg-brand-green px-8 py-5 font-display text-lg uppercase tracking-wide text-ink-900 transition-colors duration-200 hover:bg-brand-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-text"
             >
               <Phone
                 className="h-5 w-5 transition-transform duration-300 ease-out group-hover:-rotate-12"
                 aria-hidden="true"
               />
-              Call {VOICE_PHONE}
+              Get started today
             </a>
 
             {/* Shown on every breakpoint, not just mobile: on desktop it still
@@ -117,29 +116,36 @@ const HeroRedesign = () => {
               timeframe reads as instant, and a customer expecting instant who
               waits a day feels ignored. */}
           {SMS_PHONE && (
-            <p className="mt-4 text-sm text-sand-200/80">
+            <p className="mt-4 text-sm text-hero-text/80">
               <Camera
-                className="mr-1.5 inline h-4 w-4 align-[-2px] text-brand-orange"
+                className="mr-1.5 inline h-4 w-4 align-[-2px] text-hero-accent"
                 aria-hidden="true"
               />
               Snap a photo of your pile, text it to{" "}
               <a
                 href={buildSmsHref(SMS_PHONE, SMS_BODY)}
-                className="font-semibold text-sand-50 underline underline-offset-4 hover:text-brand-orange"
+                className="font-semibold text-hero-text underline underline-offset-4 hover:text-hero-accent"
               >
                 {SMS_PHONE}
               </a>
               , and we&apos;ll text a price back {SMS_REPLY_WINDOW} — no
               walkthrough, no sales call.{" "}
-              <span className="text-sand-200/60">
-                In a hurry? Call and we&apos;ll price it on the spot.
+              <span className="text-hero-text/60">
+                In a hurry? Call{" "}
+                <a
+                  href={buildTelHref(VOICE_PHONE)}
+                  className="whitespace-nowrap font-semibold text-hero-text underline underline-offset-4 hover:text-hero-accent"
+                >
+                  {VOICE_PHONE}
+                </a>{" "}
+                and we&apos;ll price it on the spot.
               </span>
               {/* Safety guard, not a placeholder. If SMS_PHONE is ever pointed
                   at a line that cannot receive picture messages, this warns
                   rather than letting the page make a promise the number cannot
                   keep. Currently inert because the number is verified. */}
               {!SMS_VERIFIED && (
-                <span className="mt-1 block text-xs text-brand-orange">
+                <span className="mt-1 block text-xs text-hero-accent">
                   Photo texting is being set up on this number.
                 </span>
               )}
@@ -150,17 +156,17 @@ const HeroRedesign = () => {
         {/* Proof rail. Sits in the photo column on desktop so the numbers read
             against the truck rather than floating in dead space. */}
         <div className="self-end lg:pb-2">
-          <dl className="grid grid-cols-3 gap-px overflow-hidden border border-sand-50/15 bg-sand-50/15 lg:ml-auto lg:max-w-sm">
+          <dl className="grid grid-cols-3 gap-px overflow-hidden border border-hero-text/15 bg-hero-text/15 lg:ml-auto lg:max-w-sm">
             {[
               { n: REVIEW_PROOF, l: "Google reviews" },
               { n: "5.0", l: "Star average" },
               { n: "Same day", l: "Most jobs" },
             ].map((s) => (
-              <div key={s.l} className="bg-ink-900/85 px-4 py-5 text-center">
-                <dt className="font-display text-2xl leading-none text-sand-50">
+              <div key={s.l} className="bg-hero-bg/85 px-4 py-5 text-center">
+                <dt className="font-display text-2xl leading-none text-hero-text">
                   {s.n}
                 </dt>
-                <dd className="mt-2 text-[0.7rem] uppercase tracking-[0.12em] text-sand-200/75">
+                <dd className="mt-2 text-[0.7rem] uppercase tracking-[0.12em] text-hero-text/75">
                   {s.l}
                 </dd>
               </div>
@@ -170,7 +176,7 @@ const HeroRedesign = () => {
       </div>
 
       {/* Full-bleed brand rule closing the section. */}
-      <div className="h-1.5 w-full bg-brand-orange" />
+      <div className="relative h-1.5 w-full bg-hero-accent" />
     </section>
   );
 };

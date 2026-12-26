@@ -58,6 +58,12 @@ export default {
 					green: '#18D13D',       // existing CTA green
 					'green-deep': '#12A82F',
 				},
+				// Home hero only. Values live in src/index.css.
+				hero: {
+					bg: 'rgb(var(--hero-bg) / <alpha-value>)',
+					text: 'rgb(var(--hero-text) / <alpha-value>)',
+					accent: 'rgb(var(--hero-accent) / <alpha-value>)',
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

@@ -78,6 +78,8 @@ Redesigned pieces live in `src/components/redesign/`:
   still of its first frame, after page load. Phones and tablets keep the truck
   photo and never download the video. The rate card on the clipboard is
   blurred in the video files; do not swap in the raw footage.
+  Its colours are the `hero-bg`, `hero-text` and `hero-accent` tokens, set once
+  in `src/index.css` and used only here.
 - **`PriceRail`** — Real price tiers, straight after the hero.
 - **`BeforeAfterSlider`** — Drag-to-compare. Uses pointer events so touch and pen
   work for free, and `clipPath: inset()` rather than animating width, because

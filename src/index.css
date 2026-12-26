@@ -9,6 +9,11 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Junk in the Truck Co Brand Colors */
+    /* Home hero colours, as R G B. Deep crew-shirt green, logo orange. */
+    --hero-bg: 5 46 32;
+    --hero-text: 250 246 241;
+    --hero-accent: 255 159 56;
+
     --background: 0 0% 100%;
     --foreground: 0 0% 26.7%; /* #444444 */
 
