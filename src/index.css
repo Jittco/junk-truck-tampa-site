@@ -9,11 +9,6 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Junk in the Truck Co Brand Colors */
-    /* Home hero colours, as R G B. Deep crew-shirt green, logo orange. */
-    --hero-bg: 5 46 32;
-    --hero-text: 250 246 241;
-    --hero-accent: 255 159 56;
-
     --background: 0 0% 100%;
     --foreground: 0 0% 26.7%; /* #444444 */
 
@@ -134,47 +129,40 @@ All colors MUST be HSL.
 
 /* Two-Tier Navigation Styles */
 
+/* Montserrat Black Italic, self-hosted (licence beside the file). */
+@font-face {
+  font-family: "Montserrat";
+  src: url("@/assets/fonts/montserrat-latin-900-italic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Sized to match, so the headline does not jump when Montserrat arrives. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold Italic"), local("Arial-BoldItalicMT"), local("Liberation Sans Bold Italic");
+  font-weight: 900;
+  font-style: italic;
+  size-adjust: 114%;
+}
+
 /* Utility Bar */
 .utility-bar {
-  height: 40px;
-  background-color: hsl(var(--background));
-  border-bottom: 1px solid hsl(0 0% 0% / 0.06);
+  height: 36px;
+  background-color: theme("colors.hero.banner");
   display: flex;
   align-items: center;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
-  color: hsl(var(--text));
-  padding: 0 32px;
-}
-
-@media (min-width: 1024px) {
-  .utility-bar {
-    height: 52px;
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(142 76% 30%) 100%);
-    color: white;
-    box-shadow: 0 4px 12px hsl(var(--primary) / 0.3);
-  }
-}
-
-@media (min-width: 1280px) {
-  .utility-bar {
-    padding: 0 40px;
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 768px) {
-  .utility-bar {
-    height: 36px;
-    padding: 0 16px;
-    font-size: 12px;
-  }
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  padding: 0 16px;
 }
 
 /* Main Navigation */
 .main-nav {
-  height: 100px;
-  background-color: hsl(var(--background));
+  height: 84px;
   display: flex;
   align-items: center;
   padding: 0 32px;
@@ -230,7 +218,7 @@ All colors MUST be HSL.
 /* Navigation Links */
 .nav-link {
   font-family: "Inter", sans-serif;
-  color: hsl(var(--text));
+  color: theme("colors.hero.text");
   font-size: 16px;
   font-weight: 400;
   text-decoration: none;
@@ -242,7 +230,7 @@ All colors MUST be HSL.
 }
 
 .nav-link:hover {
-  color: hsl(var(--text) / 0.7);
+  color: theme("colors.hero.accent");
   text-decoration: underline;
 }
 

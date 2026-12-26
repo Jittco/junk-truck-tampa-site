@@ -73,20 +73,15 @@ export const PRICE_TIERS = [
 export const PRICE_ANCHOR = "Most garage cleanouts run $400–$950.";
 
 /**
- * Social proof for the review count.
+ * Google review count shown in the hero.
  *
- * Deliberately NOT a number. The live rating and review count come from the
- * Trustindex widget on the homepage, which updates itself from Google. A second
- * hardcoded number elsewhere on the site only goes stale and then contradicts
- * the widget sitting a few hundred pixels below it — which is exactly what
- * happened with the old 450+/474/485 figures.
- *
- * Trustindex injects its widget as third-party DOM and exposes no count we can
- * safely read, so anywhere outside the widget uses wording that stays true as
- * the count grows. If Trustindex ever exposes a documented API for the count,
- * this is the one place to swap it in.
+ * The owner asked for the real number here instead of "Hundreds". The live
+ * source is the Trustindex widget on the homepage, which exposes no count we can
+ * safely read, so this is updated by hand. The "+" keeps it true as the count
+ * grows. This is the only place a review number may be written: never copy it
+ * into page text, and never raise it past what the Google profile shows.
  */
-export const REVIEW_PROOF = "Hundreds";
+export const REVIEW_PROOF = "485+";
 
 /** Prefilled body for the photo-quote text message. */
 export const SMS_BODY =

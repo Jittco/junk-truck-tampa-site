@@ -39,18 +39,18 @@ const Navigation = () => {
   const aboutItems = ["Our Story", "FAQs", "Reviews", "Pricing"];
   return <>
       {/* Two-Tier Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white">
-        {/* Mobile Utility Bar */}
-        <div className="utility-bar lg:hidden">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-hero-bg">
+        {/* Announcement bar */}
+        <div className="utility-bar">
           <div className="flex items-center justify-center w-full max-w-7xl mx-auto">
-            <div className="text-sm">
+            <div>
               Same-Day / Next-Day Service Available
             </div>
           </div>
         </div>
 
         {/* Main Navigation */}
-        <nav className="main-nav bg-white border-b border-gray-100">
+        <nav className="main-nav">
           <div className="flex items-center justify-between w-full">
             {/* Logo */}
             <a href="/" className="nav-logo">
@@ -59,7 +59,7 @@ const Navigation = () => {
                   was 438KB of the critical path for nothing. The master stays
                   where it is — several pages still use it as a heroImage and an
                   og:image, where the size is warranted. */}
-              <img src="/lovable-uploads/logo-nav.webp" alt="Junk in the Truck Co Logo" className="h-24 w-auto font-bold" width="240" height="96" loading="eager" decoding="async" fetchPriority="high" />
+              <img src="/lovable-uploads/logo-nav.webp" alt="Junk in the Truck Co Logo" className="h-[72px] w-auto font-bold sm:h-20" width="240" height="96" loading="eager" decoding="async" fetchPriority="high" />
             </a>
 
             {/* Desktop Navigation */}
@@ -171,11 +171,11 @@ const Navigation = () => {
               </DropdownMenu>
 
               {isDumpsterPage ? (
-                <a href={DUMPSTER_CALL_HREF} className="cta-button" aria-label="Call 844-858-6546 to rent a dumpster">
+                <a href={DUMPSTER_CALL_HREF} className="cta-button !bg-hero-cta !text-hero-bg hover:!bg-hero-accent" aria-label="Call 844-858-6546 to rent a dumpster">
                   Call to Rent a Dumpster
                 </a>
               ) : (
-                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button" aria-label="Get a free quote for junk removal and demolition">
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button !bg-hero-cta !text-hero-bg hover:!bg-hero-accent" aria-label="Get a free quote for junk removal and demolition">
                   Get Free Quote
                 </a>
               )}
@@ -183,11 +183,11 @@ const Navigation = () => {
 
             {/* Mobile phone number and menu button */}
             <div className="lg:hidden flex items-center gap-4">
-              <a href="tel:844-858-6546" className="flex items-center gap-2 px-3 py-2 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 rounded-lg font-semibold text-sm animate-breathe-3s">
+              <a href="tel:844-858-6546" className="flex items-center gap-2 px-3 py-2 border-2 border-hero-accent text-hero-accent hover:bg-hero-accent hover:text-hero-bg transition-all duration-200 rounded-lg font-semibold text-sm animate-breathe-3s">
                 <Phone className="h-4 w-4" />
                 844-858-6546
               </a>
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-foreground hover:text-primary p-2 min-h-11 min-w-11 inline-flex items-center justify-center" aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen} aria-controls="mobile-nav">
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-hero-text hover:text-hero-accent p-2 min-h-11 min-w-11 inline-flex items-center justify-center" aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen} aria-controls="mobile-nav">
                 {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
               </button>
             </div>
@@ -293,19 +293,19 @@ const Navigation = () => {
               and covering the hero CTA), and keeps both tap targets over 44px. */}
           {isDumpsterPage ? (
             <>
-              <a href={DUMPSTER_CALL_HREF} className="cta-button flex-1 justify-center text-center text-xs leading-tight px-2 py-2" aria-label="Call 844-858-6546 to rent a dumpster">
+              <a href={DUMPSTER_CALL_HREF} className="cta-button !bg-hero-cta !text-hero-bg flex-1 justify-center text-center text-xs leading-tight px-2 py-2" aria-label="Call 844-858-6546 to rent a dumpster">
                 Call to Rent a Dumpster
               </a>
-              <a href={DUMPSTER_TEXT_HREF} className="flex items-center justify-center px-2 py-2 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1 text-center text-xs leading-tight" aria-label="Text 813-531-9858 for dumpster availability">
+              <a href={DUMPSTER_TEXT_HREF} className="flex items-center justify-center px-2 py-2 border-2 border-hero-banner text-hero-banner hover:bg-hero-banner hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1 text-center text-xs leading-tight" aria-label="Text 813-531-9858 for dumpster availability">
                 Text for Dumpster Availability
               </a>
             </>
           ) : (
             <>
-              <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button flex-1 justify-center" aria-label="Get a free quote for junk removal and demolition">
+              <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button !bg-hero-cta !text-hero-bg flex-1 justify-center" aria-label="Get a free quote for junk removal and demolition">
                 Get Free Quote
               </a>
-              <a href={buildSmsHref(SMS_PHONE ?? "", SMS_BODY)} className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1" aria-label="Text a photo to 813-531-9858 for a price">
+              <a href={buildSmsHref(SMS_PHONE ?? "", SMS_BODY)} className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-hero-banner text-hero-banner hover:bg-hero-banner hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1" aria-label="Text a photo to 813-531-9858 for a price">
                 <MessageSquare className="h-4 w-4" />
                 Text a Photo
               </a>

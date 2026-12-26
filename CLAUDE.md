@@ -149,10 +149,10 @@ arrangement, and the site must not advertise Sunday as a normal service day.
 **Licensed and insured. NOT bonded.** Do not let a city-page template or any
 other copy reintroduce a bonded claim.
 
-**Review counts are never hardcoded.** The Trustindex widget on the homepage is
-the live source. Everywhere else uses non-numeric wording (`REVIEW_PROOF` in
-`src/config/hero.ts`). The old 450+/474/485 figures went stale and contradicted
-the widget.
+**Review counts live in one place.** The Trustindex widget on the homepage is
+the live source. The hero shows a number at the owner's request, from
+`REVIEW_PROOF` in `src/config/hero.ts`. Never write a count anywhere else: the
+old 450+/474/485 figures went stale and contradicted the widget.
 
 ## Known issues, honestly stated
 

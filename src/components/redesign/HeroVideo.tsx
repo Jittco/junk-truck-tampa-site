@@ -13,7 +13,7 @@ import heroWebm from "@/assets/hero-crew.webm";
  * first frame, so the fade-in is not a jump.
  *
  * The files are cropped to 1400px wide, with each scene reframed so its subject
- * sits on the right, clear of the headline. Keep object-right with them.
+ * sits on the right, clear of the headline. Keep them right-aligned.
  *
  * The clipboard in the source footage shows the internal rate card. It is
  * blurred in these files. Do not replace them with the raw footage.
@@ -79,7 +79,7 @@ const HeroVideo = () => {
           setPaused(false);
         }}
         onPause={() => setPaused(true)}
-        className={`absolute inset-0 hidden h-full w-full object-cover object-right transition-opacity duration-700 lg:block ${
+        className={`absolute inset-0 hidden h-full w-full object-cover object-[100%_12%] transition-opacity duration-700 lg:block ${
           visible ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -91,7 +91,7 @@ const HeroVideo = () => {
           type="button"
           onClick={toggle}
           aria-label={paused ? "Play background video" : "Pause background video"}
-          className="absolute bottom-6 right-6 z-20 hidden h-11 w-11 items-center justify-center rounded-full bg-ink-900/70 text-sand-50 transition-colors hover:bg-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sand-50 lg:flex"
+          className="absolute bottom-6 right-6 z-20 hidden h-11 w-11 items-center justify-center rounded-full bg-hero-bg/70 text-hero-text transition-colors hover:bg-hero-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-hero-text lg:flex"
         >
           {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
         </button>

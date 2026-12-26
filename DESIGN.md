@@ -69,17 +69,20 @@ when the site is edited there and would silently strip it.
 
 Redesigned pieces live in `src/components/redesign/`:
 
-- **`HeroRedesign`** — Full-bleed photo with a scrim over the left 60% only. The
-  scrim is constrained to `w-3/5` deliberately: a full-width gradient rendered
-  the photo flat black even with transparent end stops. The section uses
-  `isolate` and no negative z-index, because a negative z-index escaped the
+- **`HeroRedesign`** — Montserrat Black Italic (`font-hero font-black italic`,
+  self-hosted, home hero only) over deep charcoal. Colours are the `hero-*`
+  tokens in `tailwind.config.ts`, shared with the site header. Orange is a
+  graphic accent there, never text or buttons. Buttons use charcoal text on
+  `hero-cta` because white on that green is hard to read at button size.
+  The scrim stops short of the right edge deliberately: a full-width gradient
+  rendered the photo flat black even with transparent end stops. The section
+  uses `isolate` and no negative z-index, because a negative z-index escaped the
   section and painted the hero image behind the page background.
   On desktop (1024px and up) `HeroVideo` fades a silent crew video in over a
   still of its first frame, after page load. Phones and tablets keep the truck
   photo and never download the video. The rate card on the clipboard is
-  blurred in the video files; do not swap in the raw footage.
-  Its colours are the `hero-bg`, `hero-text` and `hero-accent` tokens, set once
-  in `src/index.css` and used only here.
+  blurred in the video files; do not swap in the raw footage. Keep boxes off the
+  footage: it ends on the verse painted on the truck.
 - **`PriceRail`** — Real price tiers, straight after the hero.
 - **`BeforeAfterSlider`** — Drag-to-compare. Uses pointer events so touch and pen
   work for free, and `clipPath: inset()` rather than animating width, because
@@ -119,5 +122,5 @@ reintroduce it.
 - **Check the rendered page, not the source.** Lazy-loaded images frequently
   report as broken in automated checks when they are simply not scrolled into
   view yet.
-- Review count on the site is **485**, from the live review widget. Do not lower
+- Review count on the site is **485+** (`REVIEW_PROOF`), from the live review widget. Do not lower
   it based on a scraped number from somewhere else.
