@@ -78,10 +78,9 @@ Redesigned pieces live in `src/components/redesign/`:
 - **`BeforeAfterSlider`** — Drag-to-compare. Uses pointer events so touch and pen
   work for free, and `clipPath: inset()` rather than animating width, because
   animating width scales one image and breaks alignment.
-- **`TextPhotoButton`** — Camera-to-text quote. Uses the Web Share API where the
-  device supports attaching a real photo, and falls back to a plain `sms:` link
-  otherwise. No `sms:` link can carry an attachment; that is a platform limit,
-  not a bug.
+- **`TextPhotoButton`** — Opens a text to the business with the message prefilled;
+  the customer attaches the photo in Messages. No `sms:` link can carry an
+  attachment; that is a platform limit, not a bug.
 
 ## Voice
 
