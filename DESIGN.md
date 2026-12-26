@@ -72,8 +72,9 @@ Redesigned pieces live in `src/components/redesign/`:
 - **`HeroRedesign`** — Montserrat Black Italic (`font-hero font-black italic`,
   self-hosted, home hero only) over deep charcoal. Colours are the `hero-*`
   tokens in `tailwind.config.ts`, shared with the site header. Orange is a
-  graphic accent there, never text or buttons. Buttons use bold white
-  text on `hero-cta` at the owner's request; keep it bold, and darken on hover.
+  graphic accent there, never text or buttons. The owner chose the
+  text colours on `hero-cta`: charcoal on the hero button, bold white on the
+  header and phone-bar buttons.
   The scrim stops short of the right edge deliberately: a full-width gradient
   rendered the photo flat black even with transparent end stops. The section
   uses `isolate` and no negative z-index, because a negative z-index escaped the

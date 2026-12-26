@@ -174,7 +174,7 @@ const Navigation = () => {
                 </a>
               ) : (
                 <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button whitespace-nowrap !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep" aria-label="Get a free quote for junk removal and demolition">
-                  Get Free Quote
+                  GET FREE QUOTE!
                 </a>
               )}
             </div>

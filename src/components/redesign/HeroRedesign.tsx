@@ -78,7 +78,7 @@ const HeroRedesign = () => {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a
               href={buildTelHref(VOICE_PHONE)}
-              className="group inline-flex items-center justify-center gap-3 rounded-xl border-2 border-hero-cta bg-hero-cta px-6 lg:px-5 xl:px-6 py-4 font-hero text-base font-black uppercase italic text-white transition-colors duration-200 hover:border-hero-cta-deep hover:bg-hero-cta-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group inline-flex items-center justify-center gap-3 rounded-xl border-2 border-hero-cta bg-hero-cta px-6 lg:px-5 xl:px-6 py-4 font-hero text-base font-black uppercase italic text-hero-bg transition-colors duration-200 hover:border-hero-accent hover:bg-hero-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Phone
                 className="h-5 w-5 shrink-0 transition-transform duration-300 ease-out group-hover:-rotate-12"
