@@ -7,6 +7,7 @@ import { Card, CardContent } from '../components/ui/card';
 import { serviceCategories, getAllServices } from '../data/services';
 import { ArrowRight, Phone } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import shedBefore from "@/assets/shed-before-new.jpg";
 
 const ServicesHub: React.FC = () => {
   const primaryServices = [
@@ -25,7 +26,7 @@ const ServicesHub: React.FC = () => {
     {
       title: "Demolition Services",
       description: "Professional demolition for sheds, decks, driveways, and more.",
-      image: "/assets/shed-before.jpg",
+      image: shedBefore,
       link: "/services/demolition/"
     },
     {
