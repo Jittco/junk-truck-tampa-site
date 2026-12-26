@@ -74,6 +74,10 @@ Redesigned pieces live in `src/components/redesign/`:
   the photo flat black even with transparent end stops. The section uses
   `isolate` and no negative z-index, because a negative z-index escaped the
   section and painted the hero image behind the page background.
+  On desktop (1024px and up) `HeroVideo` fades a silent crew video in over a
+  still of its first frame, after page load. Phones and tablets keep the truck
+  photo and never download the video. The rate card on the clipboard is
+  blurred in the video files; do not swap in the raw footage.
 - **`PriceRail`** — Real price tiers, straight after the hero.
 - **`BeforeAfterSlider`** — Drag-to-compare. Uses pointer events so touch and pen
   work for free, and `clipPath: inset()` rather than animating width, because

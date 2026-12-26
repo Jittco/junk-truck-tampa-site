@@ -1,6 +1,8 @@
 import { Phone, Camera } from "lucide-react";
 import TextPhotoButton from "./TextPhotoButton";
+import HeroVideo from "./HeroVideo";
 import heroMainImage from "@/assets/hero-main-page.webp";
+import heroPoster from "@/assets/hero-crew-poster.webp";
 import {
   VOICE_PHONE,
   SMS_PHONE,
@@ -32,17 +34,23 @@ const HeroRedesign = () => {
       {/* Photo bleeds from the right. On mobile it sits behind everything at
           low contrast; from lg up it occupies its own column so the headline
           never has to fight the image for legibility. */}
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[52%]">
-        <img
-          src={heroMainImage}
-          alt="Junk in the Truck Co crew loading a box truck in Tampa Bay"
-          className="h-full w-full object-cover"
-          width={1920}
-          height={1080}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-        />
+      <div className="absolute inset-y-0 right-0 w-full lg:w-[68%]">
+        {/* Phones keep the truck photo. Desktop gets the video's first frame,
+            then the video itself fades in over it once the page has loaded. */}
+        <picture className="contents">
+          <source media="(min-width: 1024px)" srcSet={heroPoster} />
+          <img
+            src={heroMainImage}
+            alt="Junk in the Truck Co crew on a job in Tampa Bay"
+            className="h-full w-full object-cover lg:object-right"
+            width={1920}
+            height={1080}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+        </picture>
+        <HeroVideo />
         {/* Scrim: heavy on mobile where text overlaps the photo, and a hard
             left-edge fade on desktop so the photo dissolves into the ink
             rather than sitting in a box. */}
@@ -53,7 +61,7 @@ const HeroRedesign = () => {
             practice; constraining the element itself means there is physically
             nothing above the right side of the photo. Verified against the
             deployed preview, not just the build. */}
-        <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink-900 via-ink-900/85 via-35% to-transparent lg:block" />
+        <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink-900 via-ink-900/85 via-55% to-transparent lg:block" />
       </div>
 
       {/* Top padding clears the two-tier fixed nav (~128px). The old layout got
