@@ -97,7 +97,9 @@ export const SMS_BODY =
  * both iOS and Android, which disagree on the separator.
  */
 export function buildSmsHref(phone: string, body: string): string {
-  return `sms:${phone.replace(/[^0-9+]/g, "")}?&body=${encodeURIComponent(body)}`;
+  const digits = phone.replace(/[^0-9+]/g, "");
+  const to = digits.length === 10 ? `+1${digits}` : digits;
+  return `sms:${to}?&body=${encodeURIComponent(body)}`;
 }
 
 /** tel: href from a display-formatted number. */

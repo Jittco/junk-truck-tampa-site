@@ -1,3 +1,4 @@
+import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Phone, ChevronRight, CheckCircle, MapPin } from "lucide-react";
@@ -160,7 +161,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
             ))}
           </div>
           <p className="text-sm text-muted-foreground mt-4">
-            Flat, upfront pricing — never per-pound. Final quote confirmed on-site or via text photos.
+            <SmsText>Flat, upfront pricing — never per-pound. Final quote confirmed on-site or via text photos.</SmsText>
           </p>
         </div>
       </section>
@@ -178,8 +179,8 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
                   {i + 1}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">{p.step}</h3>
-                  <p className="text-muted-foreground">{p.detail}</p>
+                  <h3 className="font-semibold text-lg"><SmsText>{p.step}</SmsText></h3>
+                  <p className="text-muted-foreground"><SmsText>{p.detail}</SmsText></p>
                 </div>
               </div>
             ))}
@@ -207,7 +208,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
             {s.aiAnswers.map((a) => (
               <div key={a.question}>
                 <h3 className="text-lg font-semibold mb-2">{a.question}</h3>
-                <p className="text-muted-foreground leading-relaxed">{a.answer}</p>
+                <p className="text-muted-foreground leading-relaxed"><SmsText>{a.answer}</SmsText></p>
               </div>
             ))}
           </div>
@@ -241,7 +242,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
               <AccordionItem key={f.question} value={`f-${i}`}>
                 <AccordionTrigger className="text-left">{f.question}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  {f.answer}
+                  <SmsText>{f.answer}</SmsText>
                 </AccordionContent>
               </AccordionItem>
             ))}

@@ -1,3 +1,4 @@
+import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -327,7 +328,7 @@ const FAQPage = () => {
                             {faq.question}
                           </AccordionTrigger>
                           <AccordionContent className="text-muted-foreground pb-4 leading-relaxed">
-                            {faq.answer}
+                            <SmsText>{faq.answer}</SmsText>
                           </AccordionContent>
                         </AccordionItem>
                       ))}
@@ -345,7 +346,7 @@ const FAQPage = () => {
                 Still Have Questions?
               </h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Call us at 844-858-6546 or book online today for a free, no-obligation estimate. You can also call or text 813-531-9858 with a photo of your pile.
+                <SmsText>Call us at 844-858-6546 or book online today for a free, no-obligation estimate. You can also call or text 813-531-9858 with a photo of your pile.</SmsText>
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

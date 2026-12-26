@@ -1,3 +1,4 @@
+import SmsText from "@/components/SmsText";
 import {
   Accordion,
   AccordionContent,
@@ -27,7 +28,7 @@ const FAQ = () => {
                 <h3 className="text-lg font-semibold m-0">{faq.question}</h3>
               </AccordionTrigger>
               <AccordionContent className="text-foreground pb-6 font-inter">
-                {faq.answer}
+                <SmsText>{faq.answer}</SmsText>
               </AccordionContent>
             </AccordionItem>
           ))}

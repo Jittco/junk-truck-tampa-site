@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ChevronDown, Menu, X, Phone, ChevronRight } from "lucide-react";
+import { ChevronDown, Menu, X, Phone, ChevronRight, MessageSquare } from "lucide-react";
 import { serviceCategories } from "@/data/services";
-import { buildTelHref, buildSmsHref } from "@/config/hero";
+import { SMS_PHONE, SMS_BODY, buildTelHref, buildSmsHref } from "@/config/hero";
 
 const BOOK_URL = "https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae";
 
@@ -305,9 +305,9 @@ const Navigation = () => {
               <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button flex-1 justify-center" aria-label="Get a free quote for junk removal and demolition">
                 Get Free Quote
               </a>
-              <a href="tel:813-531-9858" className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1" aria-label="Call or text 813-531-9858">
-                <Phone className="h-4 w-4" />
-                Call or Text
+              <a href={buildSmsHref(SMS_PHONE ?? "", SMS_BODY)} className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1" aria-label="Text a photo to 813-531-9858 for a price">
+                <MessageSquare className="h-4 w-4" />
+                Text a Photo
               </a>
             </>
           )}

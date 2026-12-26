@@ -23,7 +23,7 @@ link to each other on purpose; see "Sister company" below.
 | Number | Use | Where it belongs |
 |---|---|---|
 | `844-858-6546` | **Main line.** Voice. | The primary number everywhere, and in schema. |
-| `813-531-9858` | **Call or text.** Customers text photos of their pile for a quote. | Secondary. Describe it as "Call or Text" — not "text only". |
+| `813-531-9858` | **Call or text.** Customers text photos of their pile for a quote. | Secondary. Describe it as "Call or Text" — not "text only". Buttons and links asking for a text must be `sms:` links (`buildSmsHref`), never `tel:`. |
 
 Confirmed by Carlos, October 2026. Keep the hierarchy clear: 844 is the number
 a customer should reach for by default; 813-531-9858 is the one they can text a

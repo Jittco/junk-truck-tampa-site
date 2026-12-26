@@ -1,3 +1,4 @@
+import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import ServiceAreaTemplate from "@/components/ServiceAreaTemplate";
 import { serviceAreas } from "@/data/serviceAreas";
@@ -130,7 +131,7 @@ const SouthTampaFL = () => {
                   </h3>
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
-                  {item.answer}
+                  <SmsText>{item.answer}</SmsText>
                 </AccordionContent>
               </AccordionItem>
             ))}

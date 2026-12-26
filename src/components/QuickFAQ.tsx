@@ -1,3 +1,4 @@
+import SmsText from "@/components/SmsText";
 import { Clock, Truck, Recycle } from "lucide-react";
 const shortFaqs = [{
   icon: Clock,
@@ -30,7 +31,7 @@ const QuickFAQ = () => {
                 {faq.question}
               </h3>
               <p className="font-inter leading-relaxed text-slate-50">
-                {faq.answer}
+                <SmsText>{faq.answer}</SmsText>
               </p>
             </div>)}
         </div>

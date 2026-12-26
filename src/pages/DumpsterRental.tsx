@@ -351,7 +351,7 @@ const DumpsterRental = () => {
               </div>
               <div className="text-primary font-bold text-lg mb-2">1</div>
               <h3 className="font-normal text-foreground mb-2">Call or Text to Reserve Your Dumpster</h3>
-              <p className="text-sm text-muted-foreground">Call {PHONE} or text {TEXT_PHONE} and we'll confirm size, rental period and delivery — same-day available throughout Hillsborough &amp; Pinellas County</p>
+              <p className="text-sm text-muted-foreground">Call <a href={CALL_HREF} className="underline underline-offset-2 font-semibold">{PHONE}</a> or text <a href={TEXT_HREF} className="underline underline-offset-2 font-semibold">{TEXT_PHONE}</a> and we'll confirm size, rental period and delivery — same-day available throughout Hillsborough &amp; Pinellas County</p>
             </li>
 
             <li className="text-center">
@@ -547,7 +547,7 @@ const DumpsterRental = () => {
                 How do I book?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Call us at {PHONE} or text {TEXT_PHONE}. We'll confirm the size, rental period and delivery time, and place the dumpster in a driveway-friendly location with proper protection for your property.
+                Call us at <a href={CALL_HREF} className="underline underline-offset-2 font-semibold">{PHONE}</a> or text <a href={TEXT_HREF} className="underline underline-offset-2 font-semibold">{TEXT_PHONE}</a>. We'll confirm the size, rental period and delivery time, and place the dumpster in a driveway-friendly location with proper protection for your property.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
