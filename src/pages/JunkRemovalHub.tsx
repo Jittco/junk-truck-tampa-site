@@ -8,6 +8,20 @@ import { residentialServices } from '../data/services';
 import { Phone } from 'lucide-react';
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
+// Slugs in the services data that differ from the address of the real page.
+const PAGE_SLUGS: Record<string, string> = {
+  'garage-clean-out': 'garage-cleanout',
+  'estate-clean-out': 'estate-cleanout',
+  'apartment-clean-out': 'clean-outs',
+  'clean-out': 'clean-outs',
+  'couch-disposal': 'furniture-removal',
+};
+
+// Services with no page of their own: the card offers a quote instead.
+const NO_PAGE = ['mattress-removal', 'electronics-removal'];
+
+const BOOKING_URL = 'https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae';
+
 const JunkRemovalHub: React.FC = () => {
   // Get all junk removal services
   const junkRemovalServices = [
@@ -117,12 +131,16 @@ const JunkRemovalHub: React.FC = () => {
                     )}
                     <h3 className="text-xl font-anton mb-2">{service.name}</h3>
                     <p className="text-muted-foreground mb-4">{service.shortDescription}</p>
-                    <Button 
-                      variant="outline" 
-                      className="w-full"
-                      onClick={() => window.location.href = `/services/junk-removal/${service.slug}/`}
-                    >
-                      Learn More
+                    <Button variant="outline" className="w-full" asChild>
+                      {NO_PAGE.includes(service.slug) ? (
+                        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                          Get a Free Quote
+                        </a>
+                      ) : (
+                        <a href={`/services/junk-removal/${PAGE_SLUGS[service.slug] ?? service.slug}/`}>
+                          Learn More
+                        </a>
+                      )}
                     </Button>
                   </CardContent>
                 </Card>

@@ -597,7 +597,7 @@ const PlaysetRemovalService: React.FC = () => {
                       <img src={relatedService.heroImage} alt={relatedService.name} className="w-full h-40 object-cover rounded-lg mb-4" width="400" height="160" loading="lazy" decoding="async" />
                       <h3 className="text-xl font-anton mb-2">{relatedService.name}</h3>
                       <p className="text-muted-foreground mb-4">{relatedService.shortDescription}</p>
-                      <Button variant="outline" className="w-full" onClick={() => window.location.href = `/services/${relatedService.slug}/`}>
+                      <Button variant="outline" className="w-full" onClick={() => window.location.href = `/services/demolition/${relatedService.slug}/`}>
                         Learn More
                       </Button>
                     </CardContent>

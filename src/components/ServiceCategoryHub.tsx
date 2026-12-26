@@ -14,7 +14,8 @@ interface SubService {
   description: string;
   image: string;
   heroImage?: string;
-  link: string;
+  /** Omit when the service has no page of its own: the card then offers a quote. */
+  link?: string;
 }
 
 interface RelatedCategory {
@@ -230,9 +231,15 @@ const ServiceCategoryHub = ({ data, beforeCta }: ServiceCategoryHubProps) => {
                       {service.description}
                     </p>
                     <Button variant="outline" size="sm" className="w-full" asChild>
-                      <a href={service.link}>
-                        Explore {service.title}
-                      </a>
+                      {service.link ? (
+                        <a href={service.link}>
+                          Explore {service.title}
+                        </a>
+                      ) : (
+                        <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                          Get a Free Quote
+                        </a>
+                      )}
                     </Button>
                   </CardContent>
                 </Card>

@@ -28,8 +28,7 @@ const DemolitionServices = () => {
         title: "Deck Removal",
         description: "Professional deck demolition and material disposal, including railings and stairs.",
         image: "/assets/deck-removal-hero.png",
-        heroImage: "/assets/deck-removal-hero.png",
-        link: "/services/demolition/deck-removal/"
+        heroImage: "/assets/deck-removal-hero.png"
       },
       {
         title: "Playset Removal",
@@ -42,36 +41,31 @@ const DemolitionServices = () => {
         title: "Interior Demolition",
         description: "Controlled demolition for renovation and remodeling projects, walls to floors.",
         image: "/assets/interior-demolition-hero.png",
-        heroImage: "/assets/interior-demolition-hero.png",
-        link: "/services/demolition/interior-demolition/"
+        heroImage: "/assets/interior-demolition-hero.png"
       },
       {
         title: "Pergola Removal",
         description: "Expert removal of pergolas and outdoor structures with complete cleanup.",
         image: pergolaRemovalImage,
-        heroImage: pergolaRemovalImage,
-        link: "/services/demolition/pergola-removal/"
+        heroImage: pergolaRemovalImage
       },
       {
         title: "Driveway Demolition",
         description: "Professional concrete and asphalt driveway removal with proper disposal.",
         image: drivewayDemolitionImage,
-        heroImage: drivewayDemolitionImage,
-        link: "/services/demolition/driveway-demolition/"
+        heroImage: drivewayDemolitionImage
       },
       {
         title: "Fence Removal",
         description: "Complete fence removal including posts, panels, and foundation cleanup.",
         image: "/assets/fence-removal-hero.png",
-        heroImage: "/assets/fence-removal-hero.png",
-        link: "/services/demolition/fence-removal/"
+        heroImage: "/assets/fence-removal-hero.png"
       },
       {
         title: "Pool Removal",
         description: "Above-ground pool dismantling and removal with site restoration.",
         image: poolRemovalImage,
-        heroImage: poolRemovalImage,
-        link: "/services/demolition/pool-removal/"
+        heroImage: poolRemovalImage
       }
     ],
     relatedCategories: [

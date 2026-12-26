@@ -188,7 +188,38 @@ const App = () => (
           <Route path="/services/fence-removal/" element={<RedirectComponent to="/services/demolition/fence-removal/" />} />
           <Route path="/services/pool-removal/" element={<RedirectComponent to="/services/demolition/pool-removal/" />} />
           
+          {/* Services listed on the site that have no page of their own yet, or whose
+              data slug differs from the real page. Replace with a real route when built. */}
+          <Route path="/services/demolition/deck-removal/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/demolition/pergola-removal/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/demolition/driveway-demolition/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/demolition/interior-demolition/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/demolition/fence-removal/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/demolition/pool-removal/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/shed-removal/" element={<RedirectComponent to="/services/demolition/shed-removal/" />} />
+          <Route path="/services/playset-removal/" element={<RedirectComponent to="/services/demolition/playset-removal/" />} />
+          <Route path="/services/pergola-removal/" element={<RedirectComponent to="/services/demolition/" />} />
+          <Route path="/services/junk-removal/garage-clean-out/" element={<RedirectComponent to="/services/junk-removal/garage-cleanout/" />} />
+          <Route path="/services/junk-removal/estate-clean-out/" element={<RedirectComponent to="/services/junk-removal/estate-cleanout/" />} />
+          <Route path="/services/junk-removal/clean-out/" element={<RedirectComponent to="/services/junk-removal/clean-outs/" />} />
+          <Route path="/services/junk-removal/apartment-clean-out/" element={<RedirectComponent to="/services/junk-removal/clean-outs/" />} />
+          <Route path="/services/junk-removal/couch-disposal/" element={<RedirectComponent to="/services/junk-removal/furniture-removal/" />} />
+          <Route path="/services/junk-removal/mattress-removal/" element={<RedirectComponent to="/services/junk-removal/" />} />
+          <Route path="/services/junk-removal/electronics-removal/" element={<RedirectComponent to="/services/junk-removal/" />} />
+          <Route path="/services/apartment-clean-out/" element={<RedirectComponent to="/services/junk-removal/clean-outs/" />} />
+          <Route path="/services/mattress-removal/" element={<RedirectComponent to="/services/junk-removal/" />} />
+          <Route path="/services/electronics-removal/" element={<RedirectComponent to="/services/junk-removal/" />} />
+          
+          <Route path="/services/junk-removal/residential-junk-removal/" element={<RedirectComponent to="/services/junk-removal/residential/" />} />
+          <Route path="/services/junk-removal/commercial-junk-removal/" element={<RedirectComponent to="/services/junk-removal/commercial/" />} />
+          <Route path="/services/junk-removal/office-clean-out/" element={<RedirectComponent to="/services/junk-removal/commercial/" />} />
           {/* Service Areas redirects */}
+          <Route path="/service-areas/davis-islands-fl/" element={<RedirectComponent to="/service-areas/south-tampa/davis-islands" />} />
+          <Route path="/service-areas/clearwater-fl/" element={<RedirectComponent to="/service-areas/" />} />
+          <Route path="/service-areas/citrus-park-fl/" element={<RedirectComponent to="/service-areas/" />} />
+          <Route path="/service-areas/tampa-palms-fl/" element={<RedirectComponent to="/service-areas/" />} />
+          <Route path="/service-areas/pinellas-park-fl/" element={<RedirectComponent to="/service-areas/" />} />
+          <Route path="/service-areas/bloomingdale-fl/" element={<RedirectComponent to="/service-areas/" />} />
           <Route path="/services-areas/junk-removal-south-tampa/" element={<RedirectComponent to="/service-areas/south-tampa-fl/" />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
