@@ -54,12 +54,10 @@ const Navigation = () => {
           <div className="flex items-center justify-between w-full">
             {/* Logo */}
             <a href="/" className="nav-logo">
-              {/* 320px copy, not the 1830px master. This loads eagerly at high
-                  priority on every page of the site to be drawn 96px tall, so it
-                  was 438KB of the critical path for nothing. The master stays
-                  where it is — several pages still use it as a heroImage and an
-                  og:image, where the size is warranted. */}
-              <img src="/lovable-uploads/logo-nav.webp" alt="Junk in the Truck Co Logo" className="h-[72px] w-auto font-bold sm:h-20" width="240" height="96" loading="eager" decoding="async" fetchPriority="high" />
+              {/* Small copy made for the header: this loads eagerly at high
+                  priority on every page. Uploads are cached for a year, so a
+                  new logo needs a new file name. */}
+              <img src="/lovable-uploads/logo-nav-2026.webp" alt="Junk in the Truck Co Logo" className="h-14 w-auto min-[375px]:h-16 sm:h-[72px]" width="357" height="240" loading="eager" decoding="async" fetchPriority="high" />
             </a>
 
             {/* Desktop Navigation */}
