@@ -1,3 +1,7 @@
+import shedBeforeImage from "@/assets/shed-before-new.jpg";
+import pergolaImage from "@/assets/pergola-removal.jpg";
+import drivewayImage from "@/assets/driveway-demolition.jpg";
+
 // CMS Data Structure for Junk in the Truck Co
 export interface SubService {
   name: string;
@@ -85,7 +89,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: "Demolition",
     slug: "demolition",
     intro: "Professional demolition services for residential and commercial properties in Tampa Bay. From shed removal to interior demolition.",
-    heroImage: "/assets/shed-before.jpg",
+    heroImage: shedBeforeImage,
     order: 2,
     services: [
       {
@@ -129,7 +133,7 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "deck-removal",
         shortDescription: "Professional deck demolition and removal service. From small decks to large multi-level structures.",
         longDescription: "Our deck removal service handles complete demolition of wooden, composite, and metal decks. We'll safely remove your old deck and clean up all debris.",
-        heroImage: "/assets/garage-before.jpg",
+        heroImage: "/assets/deck-removal-hero.png",
         metaTitle: "Deck Removal Tampa Bay | Junk in the Truck Co",
         metaDescription: "Professional deck demolition and removal in Tampa Bay. Safe removal with complete debris cleanup.",
         faq: [
@@ -145,7 +149,7 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "pergola-removal",
         shortDescription: "Complete pergola demolition and removal. Professional dismantling with full cleanup.",
         longDescription: "Our pergola removal service includes safe demolition and complete debris removal. We'll carefully dismantle your pergola and ensure your yard is left clean.",
-        heroImage: "/assets/yard-after.jpg",
+        heroImage: pergolaImage,
         metaTitle: "Pergola Removal Tampa Bay | Junk in the Truck Co",
         metaDescription: "Professional pergola demolition and removal in Tampa Bay. Safe dismantling with complete cleanup.",
         faq: [],
@@ -156,7 +160,7 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "driveway-demolition",
         shortDescription: "Concrete and asphalt driveway demolition and removal. Complete site preparation included.",
         longDescription: "Our driveway demolition service handles concrete and asphalt removal. We'll break up and haul away your old driveway and prepare the area for your new installation.",
-        heroImage: "/assets/garage-after.jpg",
+        heroImage: drivewayImage,
         metaTitle: "Driveway Demolition Tampa Bay | Junk in the Truck Co",
         metaDescription: "Professional driveway demolition and removal in Tampa Bay. Concrete and asphalt removal with site preparation.",
         faq: [
@@ -387,7 +391,7 @@ export const residentialServices: SubService[] = [
     slug: "apartment-clean-out",
     shortDescription: "Full apartment cleanout service. Perfect for move-outs, downsizing, or tenant turnovers.",
     longDescription: "Our apartment cleanout service handles complete clearing of rental units and apartments. Ideal for landlords dealing with tenant turnovers or individuals moving to smaller spaces.",
-    heroImage: "/assets/shed-before.jpg",
+    heroImage: "/lovable-uploads/74e95ef8-072b-429a-a10f-f573ae6084d2.png",
     metaTitle: "Apartment Clean Out Tampa Bay | Junk in the Truck Co",
     metaDescription: "Professional apartment cleanout service in Tampa Bay. Complete clearing for move-outs and tenant turnovers.",
     faq: [],
@@ -486,7 +490,7 @@ export const residentialServices: SubService[] = [
     slug: "mattress-removal",
     shortDescription: "Professional mattress and box spring removal. Eco-friendly disposal with recycling when possible.",
     longDescription: "Our mattress removal service handles old mattresses and box springs. We ensure responsible disposal and recycling of materials whenever possible, keeping these bulky items out of landfills.",
-    heroImage: "/assets/shed-after.jpg",
+    heroImage: "/lovable-uploads/4e68d133-0244-4ab7-a700-f262f4f72a63.png",
     metaTitle: "Mattress Removal Tampa Bay | Junk in the Truck Co",
     metaDescription: "Professional mattress and box spring removal in Tampa Bay. Eco-friendly disposal with recycling options.",
     faq: [],
@@ -659,7 +663,7 @@ export const commercialServices: SubService[] = [
     slug: "retail-clean-out",
     shortDescription: "Retail space cleanouts for store closures, renovations, or tenant changes. Fixture and inventory removal.",
     longDescription: "Our retail cleanout service helps with store closures, renovations, and tenant turnovers. We remove fixtures, displays, inventory, and prepare retail spaces for their next use.",
-    heroImage: "/assets/garage-before.jpg",
+    heroImage: "/lovable-uploads/8b5f4ced-15c4-433d-99b4-17d901e8fb67.png",
     metaTitle: "Retail Clean Out Tampa Bay | Junk in the Truck Co",
     metaDescription: "Professional retail space cleanout service in Tampa Bay. Store closure and renovation cleanouts with fixture removal.",
     faq: [],
@@ -670,7 +674,7 @@ export const commercialServices: SubService[] = [
     slug: "construction-debris",
     shortDescription: "Construction and renovation debris removal. Drywall, flooring, fixtures, and all construction waste properly disposed.",
     longDescription: "Our construction debris removal service handles all types of renovation and construction waste including drywall, flooring, fixtures, lumber, and other building materials. We ensure proper disposal and recycling.",
-    heroImage: "/assets/garage-after.jpg",
+    heroImage: "/assets/interior-demolition-hero.png",
     metaTitle: "Construction Debris Removal Tampa Bay | Junk in the Truck Co",
     metaDescription: "Professional construction debris removal in Tampa Bay. Renovation waste disposal with proper recycling and disposal.",
     faq: [
