@@ -14,7 +14,6 @@ export interface ServiceArea {
   commonProjects?: { title: string; description: string }[];
   logisticsNotes?: string;
   aiAnswers?: { question: string; answer: string }[];
-  jobStories?: { title: string; summary: string }[];
   landmarks: string[];
   mapQuery: string;
   neighborhoods?: ServiceArea[];
@@ -90,18 +89,6 @@ export const serviceAreas: ServiceArea[] = [
         question: "Do you do shed removal in Brandon?",
         answer:
           "Yes. Shed and playset demolition are some of our most common Brandon jobs. We disassemble in place, haul all material away, and leave the pad clean. Most sheds come down in 2–4 hours.",
-      },
-    ],
-    jobStories: [
-      {
-        title: "Full garage cleanout, Providence West",
-        summary:
-          "Cleared a packed 3-car garage of tools, holiday storage, and old furniture in 3 hours. Donated usable items to a Brandon-area thrift partner.",
-      },
-      {
-        title: "Backyard shed demolition near Bloomingdale",
-        summary:
-          "Disassembled a 10x12 wood shed with collapsing roof, hauled all debris, and left the concrete pad ready for the homeowner's replacement.",
       },
     ],
     landmarks: ["Brandon Mall", "Westfield Brandon", "Brandon Regional Hospital", "Lithia Springs Park"],
@@ -216,18 +203,6 @@ export const serviceAreas: ServiceArea[] = [
           "Yes. We regularly remove sectionals, dining sets, and bedroom suites from Carrollwood Village homes. Stairs and tight hallways are handled with shoulder dollies and furniture pads.",
       },
     ],
-    jobStories: [
-      {
-        title: "Downsizing cleanout, Carrollwood Village",
-        summary:
-          "Helped a long-time owner thin out 30 years of accumulated belongings ahead of a move to a smaller home. Donated 70% of furniture to local charities.",
-      },
-      {
-        title: "Lakefront dock cleanup near Lake Magdalene",
-        summary:
-          "Removed waterlogged dock furniture, an old kayak, and accumulated stored items in a single afternoon.",
-      },
-    ],
     landmarks: ["Carrollwood Cultural Center", "Lake Magdalene", "Veterans Memorial Park", "Dale Mabry Highway"],
     mapQuery: "Greater+Carrollwood,+FL",
     nearbyAreas: ["Town 'n' Country", "Tampa Palms", "Westchase", "Citrus Park"],
@@ -337,18 +312,6 @@ export const serviceAreas: ServiceArea[] = [
         question: "Do you remove old mattresses in Temple Terrace?",
         answer:
           "Yes. Mattress removal is one of our most common Temple Terrace calls, especially around USF. Mattresses are recycled when possible.",
-      },
-    ],
-    jobStories: [
-      {
-        title: "End-of-semester apartment cleanout near USF",
-        summary:
-          "Cleared a 2-bedroom student apartment of furniture, mattresses, and bagged trash in 90 minutes for an out-of-state parent.",
-      },
-      {
-        title: "Old Temple Terrace garage clear-out",
-        summary:
-          "Emptied a packed two-car garage for a long-tenured homeowner preparing to downsize, donating usable items to local charity.",
       },
     ],
     landmarks: ["University of South Florida", "Temple Terrace Golf & Country Club", "Busch Gardens", "Riverfront Park"],
@@ -463,18 +426,6 @@ export const serviceAreas: ServiceArea[] = [
           "Yes. Our crews use floor runners, furniture pads, and shoulder dollies to protect plaster walls, original hardwood, and narrow stairways in South Tampa's historic homes.",
       },
     ],
-    jobStories: [
-      {
-        title: "Full home cleanout, Bayshore Boulevard",
-        summary:
-          "Cleared a 4,000 sqft Mediterranean home over two days for an estate sale, donating eligible furniture and recycling all appliances.",
-      },
-      {
-        title: "Hot tub removal in Palma Ceia",
-        summary:
-          "Disassembled and hauled an aging 6-person hot tub from a backyard with a narrow side gate in a single afternoon.",
-      },
-    ],
     landmarks: ["Hyde Park Village", "Bayshore Boulevard", "Tampa General Hospital", "Davis Islands", "Palma Ceia Golf & Country Club"],
     mapQuery: "South+Tampa,+Tampa,+FL",
     nearbyAreas: ["Downtown Tampa", "Westshore", "MacDill AFB", "Davis Islands"],
@@ -587,18 +538,6 @@ export const serviceAreas: ServiceArea[] = [
           "Yes. Small commercial cleanouts (offices, retail spaces, restaurants) are regularly handled in Town 'n' Country.",
       },
     ],
-    jobStories: [
-      {
-        title: "10-unit apartment building bulky pickup",
-        summary:
-          "Cleared accumulated bulky items from a Town 'n' Country apartment complex's dumpster enclosure in a single visit.",
-      },
-      {
-        title: "Storage unit cleanout: 10x20 unit",
-        summary:
-          "Emptied a fully-packed storage unit of furniture, boxes, and an old appliance in under 3 hours.",
-      },
-    ],
     landmarks: ["Westfield Citrus Park", "Al Lopez Park", "Raymond James Stadium", "International Plaza"],
     mapQuery: "Town+n+Country,+FL",
     nearbyAreas: ["Carrollwood", "Westchase", "Citrus Park", "Tampa"],
@@ -707,18 +646,6 @@ export const serviceAreas: ServiceArea[] = [
         question: "Can you remove a playset from a Riverview backyard?",
         answer:
           "Yes. Wood and metal playset removal is one of our most common Riverview jobs. We disassemble in place, haul everything, and leave the area clean.",
-      },
-    ],
-    jobStories: [
-      {
-        title: "Move-in cleanout, Panther Trace",
-        summary:
-          "Cleared a garage full of moving boxes, leftover packing material, and a broken sectional within 90 minutes of arrival.",
-      },
-      {
-        title: "Playset demolition near Summerfield",
-        summary:
-          "Took down a 4-station wood playset from a fenced backyard, hauled all material, and left the mulch area ready for re-landscaping.",
       },
     ],
     landmarks: ["Alafia River", "Riverview Civic Center", "St. Joseph's Hospital - South", "Winthrop Town Centre"],
@@ -831,18 +758,6 @@ export const serviceAreas: ServiceArea[] = [
           "Yes. We serve the FishHawk corridor and adjacent Valrico communities. Familiar with HOA rules and coordinate accordingly.",
       },
     ],
-    jobStories: [
-      {
-        title: "Garage cleanout, Bloomingdale",
-        summary:
-          "Cleared a 3-car garage of outgrown kids' equipment, old tools, and decade-old furniture in 3 hours. Donated usable items to a Brandon-area thrift store.",
-      },
-      {
-        title: "Shed and playset removal, Buckhorn",
-        summary:
-          "Took down a 12x16 wood shed and a 3-station playset in a single day, leaving the homeowner with two clean spaces.",
-      },
-    ],
     landmarks: ["Bloomingdale Golfers Club", "Buckhorn Springs Golf Club", "Lithia Pinecrest Road", "Alderman's Ford Park"],
     mapQuery: "Valrico,+FL",
     nearbyAreas: ["Brandon", "Riverview", "FishHawk", "Plant City"],
@@ -952,18 +867,6 @@ export const serviceAreas: ServiceArea[] = [
         question: "How much does a waterfront cleanout cost?",
         answer:
           "Waterfront cleanouts are quoted individually because dock access and item types vary so much. As an example, most Apollo Beach jobs land around $400–$1,500, with anything over a full truck priced per load. Always an upfront quote before any work.",
-      },
-    ],
-    jobStories: [
-      {
-        title: "Canal-front patio cleanout",
-        summary:
-          "Removed 5 pieces of salt-damaged outdoor furniture, an old grill, and a broken hot tub from a Mira Bay canal-front home.",
-      },
-      {
-        title: "Post-storm yard debris haul",
-        summary:
-          "Cleared downed fence panels, broken outdoor furniture, and tree debris from an Apollo Beach property the week after a tropical storm.",
       },
     ],
     landmarks: ["Manatee Viewing Center", "Apollo Beach Nature Preserve", "Tampa Bay waterfront", "Apollo Beach Park"],

@@ -154,6 +154,9 @@ dumpster — that was an old listing and has been removed sitewide.
 **Hours** — Monday–Saturday 8 AM–6 PM, Sunday closed. Sunday work only by prior
 arrangement, and the site must not advertise Sunday as a normal service day.
 
+**Never invent jobs.** 32 made-up "recent job" stories from Lovable were removed
+in December 2026. Only publish a job, customer or result Carlos has confirmed.
+
 **Licensed and insured. NOT bonded.** Do not let a city-page template or any
 other copy reintroduce a bonded claim.
 

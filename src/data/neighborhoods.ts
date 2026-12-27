@@ -7,11 +7,6 @@ export interface NeighborhoodFAQ {
   answer: string;
 }
 
-export interface JobStory {
-  title: string;
-  summary: string;
-}
-
 export interface Neighborhood {
   name: string;
   slug: string; // e.g. "hyde-park" — final URL is /service-areas/south-tampa/hyde-park
@@ -29,7 +24,6 @@ export interface Neighborhood {
   logisticsNotes: string; // parking, HOA, condo, alley access realities
   aiAnswers: { question: string; answer: string }[]; // AI Overviews / ChatGPT extractable
   faqs: NeighborhoodFAQ[]; // 6–8 neighborhood-specific
-  jobStories: JobStory[]; // 2 real-sounding examples
   landmarks: string[];
   nearbyNeighborhoods: string[];
   topServices: { slug: string; label: string }[]; // internal links
@@ -150,18 +144,6 @@ export const southTampaNeighborhoods: Neighborhood[] = [
           "Reusable furniture and goods are donated to local Tampa charities whenever possible. Metals and appliances go to recyclers. Only what cannot be reused or recycled goes to the transfer station.",
       },
     ],
-    jobStories: [
-      {
-        title: "Full attic cleanout: 1920s bungalow off Swann Ave",
-        summary:
-          "Three generations of stored furniture, holiday decor, and old paperwork cleared from a steep pull-down attic in under four hours. We donated two pieces to a local thrift partner and recycled all metals.",
-      },
-      {
-        title: "Hot tub removal: Hyde Park backyard, narrow side gate",
-        summary:
-          "A 6-person hot tub disassembled in place and hauled through a 32-inch side gate without removing fence panels. Concrete pad left clean and ready for a new pergola install.",
-      },
-    ],
     landmarks: [
       "Hyde Park Village",
       "Bayshore Boulevard",
@@ -266,18 +248,6 @@ export const southTampaNeighborhoods: Neighborhood[] = [
           "We typically reach Beach Park within an hour of confirming a same-day request. From our South Tampa base it's a short drive, with no long delays from other zones.",
       },
     ],
-    jobStories: [
-      {
-        title: "Pre-renovation gut-out: 4,200 sqft Beach Park ranch",
-        summary:
-          "Cleared cabinetry, flooring, fixtures, and decades of garage storage in a single day for a $1.2M renovation project. Donated salvageable cabinets to a local Habitat ReStore.",
-      },
-      {
-        title: "Lanai and pool deck cleanup",
-        summary:
-          "Removed five pieces of waterlogged outdoor furniture, a damaged grill, and a 4-person hot tub from a screened lanai with limited overhead clearance.",
-      },
-    ],
     landmarks: [
       "Tampa International Airport",
       "Westshore Plaza",
@@ -379,18 +349,6 @@ export const southTampaNeighborhoods: Neighborhood[] = [
         question: "Are your crews background-checked?",
         answer:
           "Yes. Every member of our team is vetted, uniformed, and accountable. We know Palma Ceia clients value privacy, and we operate accordingly.",
-      },
-    ],
-    jobStories: [
-      {
-        title: "Estate cleanout: 1950s ranch near Palma Ceia Golf",
-        summary:
-          "Cleared a 3-bedroom home over two days for an out-of-state executor. Sorted family photos and documents for return, donated 60% of furnishings, recycled appliances and metals.",
-      },
-      {
-        title: "Garage and Florida room downsizing",
-        summary:
-          "Helped a long-time Palma Ceia couple prepare to downsize: cleared a packed two-car garage and a Florida room of inherited furniture, leaving the home ready for staging.",
       },
     ],
     landmarks: [
@@ -497,18 +455,6 @@ export const southTampaNeighborhoods: Neighborhood[] = [
           "Yes, fully insured with general liability and workers' comp. We can provide a COI for any HOA or condo board.",
       },
     ],
-    jobStories: [
-      {
-        title: "Boathouse cleanout, Davis Islands waterfront home",
-        summary:
-          "Removed 20 years of stored fishing gear, broken pool toys, an old jet ski cradle, and three sets of waterlogged outdoor furniture from a dockside boathouse in one afternoon.",
-      },
-      {
-        title: "Condo move-out near Tampa General",
-        summary:
-          "Coordinated with building management for freight elevator access; full one-bedroom condo cleared in under three hours with zero damage to common areas.",
-      },
-    ],
     landmarks: [
       "Tampa General Hospital",
       "Peter O. Knight Airport",
@@ -611,18 +557,6 @@ export const southTampaNeighborhoods: Neighborhood[] = [
         question: "Are weekends available in Sunset Park?",
         answer:
           "Yes. Saturday service is standard, 8 AM to 6 PM. We're closed Sundays, though a Sunday can sometimes be arranged in advance for a time-sensitive job.",
-      },
-    ],
-    jobStories: [
-      {
-        title: "Teardown-prep cleanout, Sunset Park waterfront",
-        summary:
-          "Cleared a 3,800 sqft home of all contents in a single day ahead of demolition. Donated salvageable cabinets, recycled all appliances and metals, and left the structure ready for the demo crew.",
-      },
-      {
-        title: "4-car garage + pool deck cleanout",
-        summary:
-          "Removed years of stored tools, seasonal decor, broken patio furniture, and an aging hot tub from a Sunset Park home preparing to go on the market.",
       },
     ],
     landmarks: [

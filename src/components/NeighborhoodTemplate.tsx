@@ -200,25 +200,6 @@ const NeighborhoodTemplate = ({ neighborhood: n }: Props) => {
           </div>
         </section>
 
-        {/* Job stories */}
-        <section className="py-16 bg-muted/30">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <h2 className="text-3xl font-anton text-heading-color mb-8 text-center">
-              Recent Jobs in {n.name}
-            </h2>
-            <div className="space-y-6">
-              {n.jobStories.map((j, i) => (
-                <Card key={i}>
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-semibold text-heading-color mb-2">{j.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{j.summary}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Internal links: top services */}
         <section className="py-16">
           <div className="container mx-auto px-4 max-w-6xl">

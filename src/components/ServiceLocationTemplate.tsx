@@ -1,7 +1,7 @@
 import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Phone, ChevronRight, CheckCircle, MapPin } from "lucide-react";
+import { Phone, ChevronRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -212,22 +212,6 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Job story */}
-      <section className="py-12 bg-muted/30 border-b border-border">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Recent {s.cityName} Job</h2>
-          <Card>
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-xl mb-2 flex items-start gap-2">
-                <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                {s.jobStory.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">{s.jobStory.summary}</p>
-            </CardContent>
-          </Card>
         </div>
       </section>
 

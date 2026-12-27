@@ -24,7 +24,6 @@ export interface ServiceLocation {
   localContext: string; // landmarks, HOA, parking, lot type realities
   aiAnswers: { question: string; answer: string }[]; // 40-60 word
   faqs: SLFaq[];
-  jobStory: { title: string; summary: string };
   serviceHref: string; // link back to parent service
   cityHref: string; // link to city service area page
 }
@@ -83,11 +82,6 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "What about the concrete slab underneath?", answer: "Standard removal leaves the slab intact and swept clean. If you want the slab broken up and hauled, we'll quote that separately, typically $200–$400 in South Tampa." },
       { question: "Do you work in Davis Islands?", answer: "Yes. Davis Islands is one of our most common hot tub removal zip codes. We know the bridge weight limits and the residential parking rules around the marina." },
     ],
-    jobStory: {
-      title: "Lanai spa removed in Beach Park, same day",
-      summary:
-        "A Beach Park homeowner called Tuesday morning with a 7-person spa wedged into a screened lanai behind a paver pool deck. We were on site by 1pm, popped two screen panels, cut the shell into eight pieces, and had the cabinet, frame, and motor out by 4pm. Pavers protected, panels re-set, slab swept. $625 flat.",
-    },
     serviceHref: "/services/junk-removal/hot-tub-removal/",
     cityHref: "/service-areas/south-tampa-fl/",
   },
@@ -145,11 +139,6 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Can you clean out a hoarder estate?", answer: "Yes. We handle hoarder-condition estates regularly. Crews wear PPE and we coordinate with junk in the truck Co's hoarder cleanup protocol for biohazard sorting." },
       { question: "How long does it take?", answer: "Most 2–3 bedroom South Tampa homes are cleared in 1–2 days. Larger Beach Park / Davis Islands estates can run 3–4 days." },
     ],
-    jobStory: {
-      title: "Palma Ceia bungalow cleared in 2 days",
-      summary:
-        "A Palma Ceia family asked us to clear their mother's 1947 bungalow off W. Estrella St. before listing. Three generations of contents: full attic, detached garage, and a tool shed. We sorted in place, set aside two banker's boxes of documents and photos for the daughter in Atlanta, delivered eight pickup loads to Habitat ReStore, and handed the realtor a broom-clean home on day three. Flat $2,400.",
-    },
     serviceHref: "/services/junk-removal/estate-cleanout/",
     cityHref: "/service-areas/south-tampa-fl/",
   },
@@ -206,11 +195,6 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Will you sweep the garage?", answer: "Yes. Broom-clean slab is included on every Brandon garage cleanout." },
       { question: "Do you serve Bloomingdale and FishHawk?", answer: "Yes. We're in Bloomingdale and the FishHawk-adjacent Lithia-Pinecrest corridor weekly." },
     ],
-    jobStory: {
-      title: "3-car Bloomingdale garage cleared in one afternoon",
-      summary:
-        "A Bloomingdale homeowner relocating to Charlotte called on a Thursday. House going on market Monday. 3-car garage stacked floor to ceiling with kid bikes, a treadmill, six bins of old tax records, and 15 years of paint. Two-man crew on site Friday at 10am, off the driveway by 2:30pm. Donatable bikes and treadmill to Goodwill Brandon; paint and chemicals to HHW. $875 flat.",
-    },
     serviceHref: "/services/junk-removal/garage-cleanout/",
     cityHref: "/service-areas/brandon-fl/",
   },
@@ -266,11 +250,6 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Do you work in Summerfield Crossings?", answer: "Yes. Summerfield, Panther Trace, Rivercrest, Triple Creek, and South Fork are weekly stops for our Riverview crews." },
       { question: "How long does it take?", answer: "Most Riverview shed demos finish in 3–5 hours. Larger 12x16 wood structures can take a full day." },
     ],
-    jobStory: {
-      title: "Rotted 10x12 wood shed gone before sunset in Panther Trace",
-      summary:
-        "A Panther Trace homeowner had a 14-year-old wood shed with a sagging roof and termite-eaten floor against the back fence. We pulled in through the side gate, laid plywood across the sod path, and had the entire shed down, loaded, and a clean concrete pad swept by 5:30pm. Magnet-swept for nails. $895 flat.",
-    },
     serviceHref: "/services/demolition/shed-removal/",
     cityHref: "/service-areas/riverview-fl/",
   },
@@ -329,11 +308,6 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Do you take small appliances too?", answer: "Yes. Microwaves, dishwashers, beverage fridges, wine coolers, and trash compactors. Often we add them at no extra cost when bundled with a larger pickup." },
       { question: "What about the doors and racks?", answer: "All included. We take the unit complete." },
     ],
-    jobStory: {
-      title: "Full Hyde Park kitchen strip-out for a renovation",
-      summary:
-        "A Hyde Park homeowner was starting a kitchen remodel and needed every appliance gone before the contractor arrived Monday. Fridge, range, dishwasher, microwave, and a beverage fridge in the butler's pantry. We popped the fridge doors to clear the 29\" pantry hall, padded the original 1925 hardwood, and had everything on the truck in 90 minutes. $345 flat.",
-    },
     serviceHref: "/services/junk-removal/appliance-removal/",
     cityHref: "/service-areas/south-tampa-fl/",
   },
@@ -357,7 +331,7 @@ export const serviceLocations: ServiceLocation[] = [
     pricing: [
       { label: "Level 1–2 (clutter, no biohazard)", price: "$1,500–$3,500", notes: "1–2 day job, standard PPE." },
       { label: "Level 3 (heavy clutter, some spoilage)", price: "$3,500–$7,500", notes: "Multi-day, respirators, donation sorting." },
-      { label: "Level 4–5 (biohazard, animal waste, structural)", price: "$7,500–$20,000+", notes: "Includes biohazard partner, sometimes contents inventory." },
+      { label: "Level 4–5 (biohazard, animal waste, structural)", price: "$7,500+", notes: "Includes biohazard partner, sometimes contents inventory." },
     ],
     process: [
       { step: "Discreet walk-through", detail: "We meet at the property in unmarked vehicles. No yard signs, no truck logos visible during the assessment." },
@@ -371,7 +345,7 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "How much does hoarder cleanup cost in Tampa?",
         answer:
-          "Hoarder cleanup in Tampa Bay ranges from $1,500–$3,500 for clutter-only Level 1–2 properties, $3,500–$7,500 for heavy Level 3 jobs with spoilage, and $7,500–$20,000+ for Level 4–5 biohazard situations involving animal waste or structural damage. Pricing depends on square footage, density, and biohazard level. We always quote in person.",
+          "Hoarder cleanup in Tampa Bay ranges from $1,500–$3,500 for clutter-only Level 1–2 properties, $3,500–$7,500 for heavy Level 3 jobs with spoilage, and $7,500+ for Level 4–5 biohazard situations involving animal waste or structural damage. Pricing depends on square footage, density, and biohazard level. We always quote in person.",
       },
       {
         question: "What's the difference between hoarder cleanup and a regular cleanout?",
@@ -391,11 +365,6 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Is this confidential?", answer: "Yes. We don't post addresses, we don't photograph faces, and we don't share details outside the job team. NDAs available on request." },
       { question: "Where in Tampa Bay do you work?", answer: "All of Hillsborough County, including Tampa, South Tampa, Brandon, Riverview, Carrollwood, Town 'n' Country, Temple Terrace, Valrico, Apollo Beach, and nearby." },
     ],
-    jobStory: {
-      title: "Level 3 Carrollwood ranch cleared in 4 days",
-      summary:
-        "An adult daughter in Charlotte called about her father's 1,800 sq ft Carrollwood ranch: five-foot paths through every room, two non-functional bathrooms, and three cats. We met her by FaceTime for the walk-through, worked the property over four days with respirators and PPE, recovered roughly $4,200 in cash and an envelope of savings bonds, coordinated sanitization for the bathrooms, and handed her a safe, broom-clean home. Flat $11,800 including biohazard partner.",
-    },
     serviceHref: "/services/junk-removal/hoarder-cleanup/",
     cityHref: "/service-areas/",
   },
