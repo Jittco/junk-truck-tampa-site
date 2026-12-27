@@ -110,7 +110,8 @@ Redesigned pieces live in `src/components/redesign/`:
 - **`ProofSection`** — The only before/after on the home page. No slider, at the
   owner's request: the before is shown at full size and visitors scroll into the
   after. Garage, hot tub and shed, each told as "The problem" then "Problem
-  solved", all real jobs from the owner's photos. Never add an illustration here. (`BeforeAfter`, the old carousel, is
+  solved", all real jobs from the owner's photos. Never add an illustration here.
+  The garage shows both photos; hot tub and shed swap to the after on a tap. (`BeforeAfter`, the old carousel, is
   still used by the residential page.)
 - **`TextPhotoButton`** — Opens a text to the business with the message prefilled;
   the customer attaches the photo in Messages. No `sms:` link can carry an
