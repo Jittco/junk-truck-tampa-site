@@ -1,11 +1,9 @@
-// RelatedContent — auto cross-links related service×location combos,
-// neighborhoods in the same parent city, and nearby city service areas.
-// Drop into any neighborhood, service-area, or service-location page.
+// RelatedContent: auto cross-links neighborhoods in the same parent city, and nearby city service areas.
+// Drop into any neighborhood or service-area page.
 
 import { Link } from "react-router-dom";
-import { MapPin, Wrench, ChevronRight } from "lucide-react";
+import { MapPin, ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { serviceLocations, ServiceLocation } from "@/data/serviceLocations";
 import { southTampaNeighborhoods } from "@/data/neighborhoods";
 
 // City slug → service-area page path
@@ -34,19 +32,9 @@ const cityAdjacency: Record<string, string[]> = {
   "tampa": ["south-tampa", "brandon", "carrollwood"],
 };
 
-const slCombosForCity = (citySlug: string): ServiceLocation[] =>
-  serviceLocations.filter((s) => s.citySlug === citySlug);
-
-const slCombosForService = (servicePath: string, exceptCity?: string): ServiceLocation[] =>
-  serviceLocations.filter(
-    (s) => s.servicePath === servicePath && s.citySlug !== exceptCity
-  );
-
 interface Props {
   /** Slug of the current city, e.g. "south-tampa" */
   citySlug?: string;
-  /** Service path, e.g. "junk-removal/hot-tub-removal" — set on service-location pages */
-  servicePath?: string;
   /** Current neighborhood slug — set on neighborhood pages to exclude self */
   neighborhoodSlug?: string;
   /** Parent city for neighborhood pages — e.g. "south-tampa" */
@@ -83,31 +71,20 @@ const PillLink: React.FC<{
 
 const RelatedContent = ({
   citySlug,
-  servicePath,
   neighborhoodSlug,
   parentCitySlug,
   heading = "Related Services & Areas",
 }: Props) => {
   const effectiveCity = citySlug || parentCitySlug;
 
-  // 1. Other services we offer in THIS city
-  const sameCityCombos = effectiveCity
-    ? slCombosForCity(effectiveCity).filter((s) => s.servicePath !== servicePath)
-    : [];
-
-  // 2. SAME service in nearby cities
-  const sameServiceNearby = servicePath
-    ? slCombosForService(servicePath, effectiveCity)
-    : [];
-
-  // 3. Neighborhoods within parent city (for neighborhood pages or South Tampa city pages)
+  // 1. Neighborhoods within parent city (for neighborhood pages or South Tampa city pages)
   const showNeighborhoods =
     effectiveCity === "south-tampa" || parentCitySlug === "south-tampa";
   const neighborhoodLinks = showNeighborhoods
     ? southTampaNeighborhoods.filter((n) => n.slug !== neighborhoodSlug)
     : [];
 
-  // 4. Nearby cities
+  // 2. Nearby cities
   const nearbyCities = effectiveCity
     ? (cityAdjacency[effectiveCity] || [])
         .map((c) => cityAreaPaths[c])
@@ -115,8 +92,6 @@ const RelatedContent = ({
     : [];
 
   const hasAnything =
-    sameCityCombos.length > 0 ||
-    sameServiceNearby.length > 0 ||
     neighborhoodLinks.length > 0 ||
     nearbyCities.length > 0;
 
@@ -131,40 +106,6 @@ const RelatedContent = ({
         <h2 className="text-2xl md:text-3xl font-bold mb-6">{heading}</h2>
         <Card>
           <CardContent className="p-6 space-y-6">
-            {sameCityCombos.length > 0 && (
-              <Section
-                title={`Other services in ${cityAreaPaths[effectiveCity!]?.name || effectiveCity}`}
-              >
-                <div className="flex flex-wrap gap-2">
-                  {sameCityCombos.map((s) => (
-                    <PillLink
-                      key={s.slug}
-                      to={`/services/${s.servicePath}/${s.citySlug}/`}
-                      icon={<Wrench className="h-3.5 w-3.5" />}
-                    >
-                      {s.serviceName} in {s.cityName}
-                    </PillLink>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {sameServiceNearby.length > 0 && (
-              <Section title="Same service, nearby areas">
-                <div className="flex flex-wrap gap-2">
-                  {sameServiceNearby.map((s) => (
-                    <PillLink
-                      key={s.slug}
-                      to={`/services/${s.servicePath}/${s.citySlug}/`}
-                      icon={<MapPin className="h-3.5 w-3.5" />}
-                    >
-                      {s.serviceName} in {s.cityName}
-                    </PillLink>
-                  ))}
-                </div>
-              </Section>
-            )}
-
             {neighborhoodLinks.length > 0 && (
               <Section title="South Tampa neighborhoods we serve">
                 <div className="flex flex-wrap gap-2">

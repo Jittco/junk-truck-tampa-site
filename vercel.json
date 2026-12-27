@@ -1,6 +1,66 @@
 {
   "redirects": [
     {
+      "source": "/services/junk-removal/hot-tub-removal/south-tampa/",
+      "destination": "/services/junk-removal/hot-tub-removal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/hot-tub-removal/south-tampa",
+      "destination": "/services/junk-removal/hot-tub-removal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/estate-cleanout/south-tampa/",
+      "destination": "/services/junk-removal/estate-cleanout/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/estate-cleanout/south-tampa",
+      "destination": "/services/junk-removal/estate-cleanout/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/garage-cleanout/brandon/",
+      "destination": "/services/junk-removal/garage-cleanout/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/garage-cleanout/brandon",
+      "destination": "/services/junk-removal/garage-cleanout/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/demolition/shed-removal/riverview/",
+      "destination": "/services/demolition/shed-removal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/demolition/shed-removal/riverview",
+      "destination": "/services/demolition/shed-removal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/appliance-removal/south-tampa/",
+      "destination": "/services/junk-removal/appliance-removal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/appliance-removal/south-tampa",
+      "destination": "/services/junk-removal/appliance-removal/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/hoarder-cleanup/tampa/",
+      "destination": "/services/junk-removal/hoarder-cleanup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/junk-removal/hoarder-cleanup/tampa",
+      "destination": "/services/junk-removal/hoarder-cleanup/",
+      "statusCode": 301
+    },
+    {
       "source": "/services/residential-junk-removal/",
       "destination": "/services/junk-removal/residential/",
       "statusCode": 301

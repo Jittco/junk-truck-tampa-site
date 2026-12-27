@@ -17,7 +17,7 @@
  * put in the head, and writes a per-route index.html with that head baked in.
  * Vercel serves a matching static file before it applies the catch-all rewrite,
  * so /services/dumpster-rental/ now returns its own HTML with no change to the
- * URL and no change to the 102 redirect rules.
+ * URL and no change to the 114 redirect rules.
  *
  * The <body> is untouched — still an empty #root that React fills, exactly as
  * before. That keeps hydration risk at zero. It does mean AI crawlers that do

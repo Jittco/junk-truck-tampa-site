@@ -57,10 +57,10 @@ structured data. (`react-helmet` was supposed to fix that in the browser, but
 version 6 does not work under React 18 and was rendering nothing at all. The
 site now uses `react-helmet-async`.)
 
-The script renders each of the 44 real routes in Node, harvests what
+The script renders each of the 38 real routes in Node, harvests what
 react-helmet-async would put in the head, and writes `dist/<route>/index.html`
 with that head baked in. Vercel serves a matching static file *before* it
-applies the rewrite, so this changes no URLs and touches none of the 102
+applies the rewrite, so this changes no URLs and touches none of the 114
 redirects.
 
 Two things to know:
@@ -92,7 +92,7 @@ can roll back instantly from its dashboard. Nothing here is unrecoverable.
 
 ## Things that will quietly break the business
 
-**`vercel.json` redirects.** There are 102 rules mapping old website URLs to
+**`vercel.json` redirects.** There are 114 rules mapping old website URLs to
 current ones. They exist so links from Google, old business cards, and other
 websites still work. Deleting or editing them loses traffic that took years to
 earn. Leave them alone unless you know exactly why you are changing one.
@@ -103,7 +103,7 @@ a "Page Not Found" screen. So a broken link will not look broken to a script —
 has to be checked by loading the page and looking at it.
 
 **The canonical address is `www.junkinthetruckco.com`.** The version without
-`www` redirects to it. Every canonical tag, the sitemap, and all 43 indexed URLs
+`www` redirects to it. Every canonical tag, the sitemap, and all 37 indexed URLs
 use `www`. Do not flip this.
 
 **Do not put passwords or API keys in the code.** They belong in Vercel's
@@ -156,6 +156,10 @@ arrangement, and the site must not advertise Sunday as a normal service day.
 
 **Never invent jobs.** 32 made-up "recent job" stories from Lovable were removed
 in December 2026. Only publish a job, customer or result Carlos has confirmed.
+
+**No service-plus-city pages.** Six of them (for example estate cleanout South
+Tampa) were removed in December 2026: made-up claims and no search clicks. Their
+URLs redirect to the main service pages. Do not recreate them.
 
 **Licensed and insured. NOT bonded.** Do not let a city-page template or any
 other copy reintroduce a bonded claim.
