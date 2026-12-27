@@ -52,13 +52,13 @@ export const PRICE_TIERS = [
   {
     label: "Small load",
     price: "$175–$289",
-    detail: "A closet, a small shed, a pile in the garage.",
+    detail: "A closet or a pile in the garage.",
     fill: "1/4 truck",
   },
   {
     label: "Half truck",
     price: "$400–$650",
-    detail: "Full garage or attic cleanout.",
+    detail: "Many garage and attic cleanouts.",
     fill: "1/2 truck",
   },
   {
@@ -81,7 +81,7 @@ export const PRICE_ANCHOR = "Most garage cleanouts run $400–$950.";
  * grows. This is the only place a review number may be written: never copy it
  * into page text, and never raise it past what the Google profile shows.
  */
-export const REVIEW_PROOF = "485+";
+export const REVIEW_PROOF = "500+";
 
 /** Prefilled body for the photo-quote text message. */
 export const SMS_BODY =
