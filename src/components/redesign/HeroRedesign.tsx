@@ -2,6 +2,8 @@ import { Check, Phone } from "lucide-react";
 import TextPhotoButton from "./TextPhotoButton";
 import HeroVideo from "./HeroVideo";
 import heroMainImage from "@/assets/hero-main-page.webp";
+import heroMp4 from "@/assets/hero-crew.mp4";
+import heroWebm from "@/assets/hero-crew.webm";
 import heroPoster from "@/assets/hero-crew-poster.webp";
 import { ReviewRating } from "./brand";
 import TrustindexWidget from "@/components/TrustindexWidget";
@@ -38,7 +40,7 @@ const HeroRedesign = () => {
             fetchPriority="high"
           />
         </picture>
-        <HeroVideo />
+        <HeroVideo mp4={heroMp4} webm={heroWebm} position="object-[100%_12%]" />
         {/* Phones: text sits over the whole photo, so shade it top to bottom. */}
         <div className="absolute inset-0 bg-gradient-to-b from-hero-bg/80 via-hero-bg/60 to-hero-bg/75 lg:hidden" />
         {/* Desktop: shade only the side the text is on. The element stops short

@@ -1,14 +1,22 @@
-import React from "react";
+import { Fragment } from "react";
 import { Helmet } from "react-helmet-async";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "react-router-dom";
+import { Check, MessageSquareText, Phone, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Phone, Calendar, DollarSign, Truck, CheckCircle, Home, Hammer, TreePine, Wrench, Building, Trash2, AlertTriangle, Droplets, Battery, Fuel, Zap, Shield, Syringe, Cylinder } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import YouTubeLite from "../components/YouTubeLite";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import TrustindexWidget from "@/components/TrustindexWidget";
+import YouTubeLite from "@/components/YouTubeLite";
+import { BrandButton, ReviewRating, Section, SectionHeading, Slashes, cardTitle, inlineLink } from "@/components/redesign/brand";
 import { buildTelHref, buildSmsHref } from "@/config/hero";
+import HeroVideo from "@/components/redesign/HeroVideo";
+import heroMp4 from "@/assets/hero-dumpster.mp4";
+import heroWebm from "@/assets/hero-dumpster.webm";
+import heroPoster from "@/assets/hero-dumpster-poster.webp";
+import dumpsterImg from "@/assets/dumpster-driveway.webp";
+import thumbsUpImg from "@/assets/dumpster-thumbs-up.webp";
+
 const PHONE = "844-858-6546";
 const TEXT_PHONE = "813-531-9858";
 
@@ -40,7 +48,6 @@ const DUMPSTER_SIZES = [
   {
     name: "15-Yard Dumpster",
     bestFor: "Single-room remodels, garage and estate cleanouts, roofing debris from smaller projects (with approval)",
-    featured: true,
     rates: [
       { days: "3 days", price: "$400" },
       { days: "7 days", price: "$450" },
@@ -51,7 +58,6 @@ const DUMPSTER_SIZES = [
   {
     name: "20-Yard Dumpster",
     bestFor: "Whole-home cleanouts, larger renovations, construction debris",
-    featured: false,
     rates: [
       { days: "3 days", price: "$450" },
       { days: "7 days", price: "$525" },
@@ -60,6 +66,122 @@ const DUMPSTER_SIZES = [
     ],
   },
 ] as const;
+
+const PAGE_CRUMBS = [
+  { name: "Home", url: "/" },
+  { name: "Services", url: "/services/" },
+  { name: "Dumpster Rental", url: "/services/dumpster-rental/" },
+];
+
+const BADGES = ["Same-Day Available", "Flat, Upfront Pricing", "1 Ton Included"];
+
+const INCLUDED = [
+  ["Flat, transparent pricing", "No hidden fees"],
+  ["Flexible rental periods", "3, 7, 14 or 30 days"],
+  ["Same-day delivery available", "When you need it fast"],
+  ["First ton of disposal included", "Covers most projects"],
+  ["Driveway-friendly placement", "We protect your property"],
+  ["Professional delivery & pickup", "Hassle-free service"],
+];
+
+const REASONS = [
+  ["Locally owned & operated in Tampa Bay", "Supporting our community with personalized service"],
+  ["Transparent, flat-rate pricing", "No surprises or hidden fees"],
+  ["Driveway-friendly dumpster delivery", "Professional placement that protects your property"],
+  ["Courteous, reliable team", "Professional service you can count on"],
+  ["Flexible scheduling to fit your project", "3, 7, 14 or 30 day rentals with same-day delivery available"],
+];
+
+const PROJECTS = [
+  "Home cleanouts",
+  "Furniture removal",
+  "Yard waste",
+  "Small renovations",
+  "Metal recycling",
+  "Light construction debris",
+];
+
+/**
+ * Tires and auto parts are deliberately not here. Both are accepted: tires with
+ * an extra disposal fee, auto parts once fluids are drained. The FAQs explain.
+ */
+const PROHIBITED = [
+  "Hazardous waste & chemicals",
+  "Paints, stains & solvents",
+  "Oils, fuels & flammable liquids",
+  "Asbestos & contaminated materials",
+  "Concrete & dirt",
+  "Batteries & electronics (e-waste)",
+  "Medical waste & sharps",
+  "Propane tanks & pressurized containers",
+];
+
+const AREAS = [
+  {
+    county: "Hillsborough County",
+    cities: ["Tampa", "Brandon", "Riverview", "Gibsonton", "Apollo Beach", "Valrico", "Seffner", "Plant City", "Ruskin", "Sun City Center"],
+  },
+  {
+    county: "Pinellas County",
+    cities: ["St. Petersburg", "Clearwater", "Largo", "Pinellas Park", "Dunedin", "Tarpon Springs", "Palm Harbor", "Safety Harbor", "Seminole", "Gulfport"],
+  },
+];
+
+const CallLink = ({ className = "" }: { className?: string }) => (
+  <a href={CALL_HREF} className={`whitespace-nowrap ${inlineLink} ${className}`}>{PHONE}</a>
+);
+const TextLink = () => (
+  <a href={TEXT_HREF} className={`whitespace-nowrap ${inlineLink}`}>{TEXT_PHONE}</a>
+);
+
+const STEPS = [
+  {
+    title: "Call or Text to Reserve Your Dumpster",
+    body: <>Call <CallLink /> or text <TextLink /> and we'll confirm size, rental period and delivery. Same-day available throughout Hillsborough &amp; Pinellas County</>,
+  },
+  {
+    title: "Fill Your Dumpster",
+    body: "Take 3, 7, 14 or 30 days to load household junk, construction debris, or renovation materials at your own pace",
+  },
+  {
+    title: "Professional Pickup & Disposal",
+    body: "We collect your full dumpster and responsibly dispose of all materials, with no extra work for you",
+  },
+];
+
+const FAQS = [
+  {
+    id: "size",
+    question: "What size is your dumpster?",
+    answer: <>We offer two sizes: a <strong>15-yard</strong> and a <strong>20-yard roll-off dumpster</strong>. The 15-yard suits single-room remodels, garage cleanouts and smaller roofing projects (subject to approval; no full roof replacements); the 20-yard suits whole-home cleanouts, larger renovations and construction debris. Not sure which you need? Call us at <CallLink /> and we will help you choose.</>,
+  },
+  {
+    id: "cost",
+    question: "How much does it cost to rent a dumpster?",
+    answer: <>A 15-yard dumpster is $400 for 3 days, $450 for 7 days, $475 for 14 days, or $500 for 30 days. A 20-yard is $450 for 3 days, $525 for 7 days, $550 for 14 days, or $600 for 30 days. Every rental includes 1 ton of disposal, with additional weight at $0.06 per lb over the first ton. No hidden fees or surprises.</>,
+  },
+  {
+    id: "same-day",
+    question: "Do you offer same-day delivery?",
+    answer: <>Yes. Call <CallLink /> to confirm availability. Same-day delivery is often available for urgent projects.</>,
+  },
+  {
+    id: "allowed",
+    question: "What can I put in the dumpster?",
+    answer: <>Household junk, furniture, yard waste, remodeling debris, and light construction debris. Most common project materials are accepted. Small amounts of roofing shingles are OK. Full roof tear-offs aren't accepted. Call or text us first if you're not sure. Roofing debris from smaller projects can be accepted with approval, but entire house roof replacements are not. Tires are accepted with an additional disposal fee. Contact us first. Automotive parts are accepted as long as all fluids such as oil, fuel and coolant have been drained.</>,
+  },
+  {
+    id: "prohibited",
+    question: "What items are prohibited?",
+    answer: <>Hazardous waste, chemicals, paints (including wet or liquid paint), oils, asbestos, batteries, medical waste, propane tanks, and flammable materials. Concrete and dirt are also not accepted in standard dumpster rentals. Tires are not prohibited. They are accepted with an additional disposal fee, so contact us first. Call us if you're unsure about specific items.</>,
+  },
+  {
+    id: "booking",
+    question: "How do I book?",
+    answer: <>Call us at <CallLink /> or text <TextLink />. We'll confirm the size, rental period and delivery time, and place the dumpster in a driveway-friendly location with proper protection for your property.</>,
+  },
+];
+
 const DumpsterRental = () => {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -73,19 +195,27 @@ const DumpsterRental = () => {
     "provider": {
       "@id": "https://www.junkinthetruckco.com/#organization"
     },
-    "areaServed": [{
-      "@type": "State",
-      "name": "Florida"
-    }],
+    "areaServed": AREAS.flatMap(({ county, cities }) => [
+      { "@type": "AdministrativeArea", "name": `${county}, FL` },
+      ...cities.map((city) => ({ "@type": "City", "name": `${city}, FL` })),
+    ]),
     "serviceType": "Dumpster Rental",
     "offers": {
       "@type": "AggregateOffer",
       "lowPrice": "400",
       "highPrice": "600",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "offerCount": DUMPSTER_SIZES.reduce((n, size) => n + size.rates.length, 0),
+      "offers": DUMPSTER_SIZES.flatMap((size) => size.rates.map((rate) => ({
+        "@type": "Offer",
+        "name": `${size.name}, ${rate.days}, 1 ton included`,
+        "price": rate.price.replace("$", ""),
+        "priceCurrency": "USD"
+      })))
     }
   };
-  return <>
+  return (
+    <>
       <Helmet>
         <title>Dumpster Rental Tampa | 15 & 20 Yard Roll-Off | Same-Day Delivery</title>
         <meta name="description" content="Dumpster rental Tampa: 15-yard and 20-yard roll-off dumpsters from $400. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included. Call 844-858-6546." />
@@ -102,536 +232,297 @@ const DumpsterRental = () => {
           {JSON.stringify(jsonLd)}
         </script>
       </Helmet>
-      
 
       <Navigation />
-      <Breadcrumbs items={[
-        { name: "Home", url: "/" },
-        { name: "Services", url: "/services/" },
-        { name: "Dumpster Rental", url: "/services/dumpster-rental/" },
-      ]} />
+      <BreadcrumbSchema items={PAGE_CRUMBS} />
 
-      {/* Hero Section */}
-      {/* pb-28 on mobile only: the fixed call/text bar covers the bottom ~84px
-          of the viewport, and without this the hero's own text CTA ends up
-          partly behind it on first load. pt-6 balances it — with bottom padding
-          alone the content outgrows min-h-[70vh], the centring gap collapses
-          and the h1 ends up flush against the top edge of the photo. Both are
-          cleared at lg, where no sticky bar renders. */}
-      <section className="relative min-h-[70vh] flex items-center justify-center bg-cover bg-center bg-no-repeat mt-8 pt-6 pb-28 lg:pt-0 lg:pb-0" style={{
-      backgroundImage: `url('/lovable-uploads/a5fe3c97-a4c9-4709-9911-a32de46871ae.png')`
-    }}>
-        <div className="absolute inset-0 bg-black/70"></div>
-        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-anton mb-6 text-white">
-            Dumpster Rental in Tampa
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 text-white max-w-3xl mx-auto">
-            Clean <strong>15-yard and 20-yard roll-off dumpsters</strong> with <strong>same-day delivery available</strong>, flat-rate pricing for 3, 7, 14 or 30 days, and local service you can trust.
-          </p>
-          
-          {/* Badges */}
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm font-medium">
-              Same-Day Available
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm font-medium">
-              Flat, Upfront Pricing
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm font-medium">
-              1 Ton Included
-            </div>
-          </div>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-8 py-3 text-lg" asChild>
-              <a href={CALL_HREF}>
-                <Phone className="h-5 w-5" />
-                Call to Rent a Dumpster
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-foreground px-8 py-3 text-lg" asChild>
-              <a href={TEXT_HREF}>
-                Text for Dumpster Availability
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us Section */}
-      <section className="py-16 lg:py-20 bg-gray-50">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-12 text-foreground">Why Choose Junk in the Truck Co for Dumpster Rentals in Tampa?</h2>
-
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Image Column */}
-            <div className="order-2 md:order-1">
-              <img src="/lovable-uploads/a1ded288-114d-471e-b0e5-4999c577601c.png" alt="Junk in the Truck Co team member with dumpster" className="w-full h-auto rounded-lg shadow-lg" width="800" height="600" loading="eager" decoding="async" fetchPriority="high" />
-            </div>
-
-            {/* Benefits Column */}
-            <div className="order-1 md:order-2 space-y-6">
-              <div className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-foreground mb-2 font-normal">Locally owned & operated in Tampa Bay</h3>
-                  <p className="text-sm text-muted-foreground">Supporting our community with personalized service</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-foreground mb-2 font-normal">Transparent, flat-rate pricing</h3>
-                  <p className="text-sm text-muted-foreground">No surprises or hidden fees</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-foreground mb-2 font-normal">Driveway-friendly dumpster delivery</h3>
-                  <p className="text-sm text-muted-foreground">Professional placement that protects your property</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-foreground mb-2 font-normal">Courteous, reliable team</h3>
-                  <p className="text-sm text-muted-foreground">Professional service you can count on</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-foreground mb-2 font-normal">Flexible scheduling to fit your project</h3>
-                  <p className="text-sm text-muted-foreground">3, 7, 14 or 30 day rentals with same-day delivery available</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing & Details Section */}
-      <section className="py-16 lg:py-20 bg-[#222222]">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-6 text-white">
-            Dumpster Sizes &amp; Pricing
-          </h2>
-          <p className="text-lg text-center text-white mb-12 max-w-3xl mx-auto">
-            Two sizes, flat rates, and your choice of 3, 7, 14 or 30 days. Every
-            rental includes 1 ton of disposal.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {DUMPSTER_SIZES.map((size) => (
-              <Card key={size.name} className={size.featured ? "border-2 border-primary" : undefined}>
-                <CardHeader className="text-center">
-                  <CardTitle className="text-2xl font-anton text-foreground">{size.name}</CardTitle>
-                  <p className="text-muted-foreground">{size.bestFor}</p>
-                </CardHeader>
-                <CardContent>
-                  <ul className="divide-y divide-border">
-                    {size.rates.map((rate) => (
-                      <li key={rate.days} className="flex items-baseline justify-between py-3">
-                        <span className="text-foreground">{rate.days}</span>
-                        <span className="text-2xl font-bold text-primary">{rate.price}</span>
+      <main>
+        {/* Hero. Same type and colours as the home page. The dumpster is the
+            product, so phones get the photo in full under the buttons instead
+            of behind the text. */}
+        <section className="relative isolate overflow-hidden bg-hero-bg text-hero-text">
+          <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-32 sm:px-8 lg:z-10 lg:pb-20 lg:pt-40">
+            <div className="max-w-3xl lg:max-w-[36rem] xl:max-w-[40rem]">
+              <nav aria-label="Breadcrumb">
+                <ol className="flex flex-wrap items-center gap-2 text-sm text-hero-text/80">
+                  {PAGE_CRUMBS.map((crumb, i) => (
+                    <Fragment key={crumb.url}>
+                      {i > 0 && <li aria-hidden="true">/</li>}
+                      <li>
+                        {i === PAGE_CRUMBS.length - 1 ? (
+                          <span aria-current="page" className="font-semibold text-hero-text">{crumb.name}</span>
+                        ) : (
+                          <Link to={crumb.url} className="hover:underline">{crumb.name}</Link>
+                        )}
                       </li>
-                    ))}
-                  </ul>
-                  <p className="text-sm text-muted-foreground mt-4 text-center">
-                    1 ton included · $0.06 per lb over 1 ton
-                  </p>
-                </CardContent>
-              </Card>
+                    </Fragment>
+                  ))}
+                </ol>
+              </nav>
+
+              <div className="mt-6"><Slashes /></div>
+              <h1 className="mt-4 font-hero text-[clamp(2.25rem,12vw,4.5rem)] font-black uppercase italic leading-[0.94] tracking-[-0.03em] lg:text-[clamp(3.75rem,5.6vw,5.25rem)]">
+                Dumpster <br />
+                Rental <br />
+                in Tampa
+              </h1>
+              <p className="mt-4 font-hero text-[clamp(1.25rem,6vw,2.25rem)] font-black uppercase italic leading-none tracking-[-0.02em] text-hero-accent">
+                15 &amp; 20 yard. From $400.
+              </p>
+              <p className="mt-6 max-w-xl text-lg font-semibold leading-snug sm:text-xl">
+                Clean 15-yard and 20-yard roll-off dumpsters with same-day delivery available, flat-rate pricing for 3, 7, 14 or 30 days, and local service you can trust.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <BrandButton href={CALL_HREF} className="lg:whitespace-nowrap lg:px-4 lg:text-sm xl:px-5 xl:text-base">
+                  <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  Call to Rent a Dumpster
+                </BrandButton>
+                <BrandButton href={TEXT_HREF} variant="outlineLight" className="lg:whitespace-nowrap lg:px-4 lg:text-sm xl:px-5 xl:text-base">
+                  <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  Text for Availability
+                </BrandButton>
+              </div>
+
+              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold sm:gap-x-5 sm:text-base">
+                {BADGES.map((badge) => (
+                  <li key={badge} className="flex items-center gap-1.5">
+                    <Check className="h-4 w-4 text-hero-accent" strokeWidth={3.5} aria-hidden="true" />
+                    {badge}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7 max-w-xs border-t border-hero-text/25 pt-5">
+                <TrustindexWidget
+                  widgetId="db02508885bb5979d0866161d56"
+                  fallback={<ReviewRating />}
+                  className="grid min-h-[100px] min-w-0 content-center sm:min-h-20"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="relative lg:absolute lg:bottom-1.5 lg:right-0 lg:top-[120px] lg:w-[56%]">
+            {/* Phones keep the driveway photo. Desktop gets the video's first
+                frame, then the video fades in over it, as on the home page. */}
+            <picture className="contents">
+              <source media="(min-width: 1024px)" srcSet={heroPoster} />
+              <img
+                src={dumpsterImg}
+              alt="A white Junk in the Truck Co roll-off dumpster"
+              className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full"
+              width={940}
+              height={788}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              />
+            </picture>
+            <HeroVideo mp4={heroMp4} webm={heroWebm} />
+            <div className="absolute inset-y-0 -left-0.5 hidden w-[30%] bg-gradient-to-r from-hero-bg to-transparent lg:block" />
+          </div>
+          <div className="relative h-1.5 w-full bg-hero-orange lg:z-10" />
+        </section>
+
+        {/* Prices */}
+        <Section tone="paper">
+          <SectionHeading eyebrow="What it costs" title="Dumpster Sizes & Pricing">
+            <p>
+              Two sizes, flat rates, and your choice of 3, 7, 14 or 30 days. Every
+              rental includes 1 ton of disposal.
+            </p>
+          </SectionHeading>
+
+          <div className="grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
+            {DUMPSTER_SIZES.map((size) => (
+              <div key={size.name} className="flex flex-col">
+                <h3 className="font-hero text-2xl font-black uppercase italic leading-tight tracking-[-0.02em] sm:text-3xl">{size.name}</h3>
+                <p className="mt-2 text-base leading-relaxed text-hero-muted md:min-h-[5rem] lg:min-h-[3.5rem]">{size.bestFor}</p>
+                <ul className="mt-5 border-t-2 border-hero-bg">
+                  {size.rates.map((rate) => (
+                    <li key={rate.days} className="flex items-baseline justify-between border-b border-hero-bg/20 py-4">
+                      <span className="text-lg font-semibold">{rate.days}</span>
+                      <span className="font-hero text-3xl font-black italic leading-none tracking-[-0.03em] text-hero-banner sm:text-4xl">{rate.price}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-base text-hero-muted">1 ton included. $0.06 per lb over 1 ton.</p>
+              </div>
             ))}
           </div>
 
-          <div className="max-w-3xl mx-auto mt-10 text-center">
-            <p className="text-lg text-white mb-4">
-              Not sure which size or rental period is right for your project? Call
-              us today at{" "}
-              <a href={CALL_HREF} className="text-primary font-semibold hover:underline">
-                {PHONE}
-              </a>{" "}
-              and we'll help you choose the best option.
-            </p>
-            <Button size="lg" className="bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-8 py-3 text-lg" asChild>
-              <a href={CALL_HREF}>
-                <Phone className="h-5 w-5" />
-                Call to Rent a Dumpster
-              </a>
-            </Button>
-            <p className="text-sm text-primary mt-6">
-              <strong>Note:</strong> Same-day delivery available (call to confirm availability)
+          <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
+            <BrandButton href={CALL_HREF} className="shrink-0">
+              <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+              Call to Rent a Dumpster
+            </BrandButton>
+            <p className="max-w-2xl text-base text-hero-muted">
+              Not sure which size or rental period is right for your project? Call us today at <CallLink className="text-hero-bg" /> and we'll help you choose the best option. Same-day delivery available (call to confirm availability).
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* What's Included Section */}
-      <section className="py-16 lg:py-20 bg-muted/30">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-12 text-foreground">
-            What's Included with Your Dumpster Rental
-          </h2>
+          <h2 className={`mt-16 ${cardTitle} sm:text-2xl`}>What's Included with Your Dumpster Rental</h2>
+          <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {INCLUDED.map(([title, detail]) => (
+              <li key={title} className="flex items-start gap-3">
+                <Check className="mt-1 h-5 w-5 shrink-0 text-hero-cta-deep" strokeWidth={3} aria-hidden="true" />
+                <span>
+                  <strong className="block text-base">{title}</strong>
+                  <span className="text-base text-hero-muted">{detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="flex items-start gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-normal text-foreground mb-2">Flat, transparent pricing</h3>
-                <p className="text-sm text-muted-foreground">No hidden fees</p>
-              </div>
+        {/* How it works */}
+        <Section tone="dark">
+          <SectionHeading dark title="How Dumpster Rental Works" />
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7">
+              <YouTubeLite id="Ri3ZM6FCOBQ" title="How Dumpster Rental Works" />
             </div>
-
-            <div className="flex items-start gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-normal text-foreground mb-2">Flexible rental periods</h3>
-                <p className="text-sm text-muted-foreground">3, 7, 14 or 30 days</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-normal text-foreground mb-2">Same-day delivery available</h3>
-                <p className="text-sm text-muted-foreground">When you need it fast</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-normal text-foreground mb-2">First ton of disposal included</h3>
-                <p className="text-sm text-muted-foreground">Covers most projects</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-normal text-foreground mb-2">Driveway-friendly placement</h3>
-                <p className="text-sm text-muted-foreground">We protect your property</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-normal text-foreground mb-2">Professional delivery & pickup</h3>
-                <p className="text-sm text-muted-foreground">Hassle-free service</p>
-              </div>
-            </div>
+            <ol className="space-y-8 lg:col-span-5">
+              {STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <p className="text-sm font-semibold text-hero-accent">Step {i + 1}</p>
+                  <h3 className={`mt-1 ${cardTitle}`}>{step.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-hero-text/85">{step.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
+          <BrandButton href={CALL_HREF} className="mt-12 w-full sm:w-auto">
+            <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+            Check Availability
+          </BrandButton>
+        </Section>
 
-      {/* How It Works Section */}
-      <section className="py-16 lg:py-20 bg-gray-50">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-12 text-foreground">
-            How Dumpster Rental Works
-          </h2>
+        {/* What can and can't go in */}
+        <Section tone="sand">
+          <SectionHeading title="A Dumpster for Every Project in Tampa">
+            <p>
+              No matter your project, our <strong>15-yard and 20-yard roll-off dumpsters</strong> make cleanup fast and stress-free.
+            </p>
+          </SectionHeading>
+          <ul className="grid gap-x-10 border-t-2 border-hero-bg sm:grid-cols-2 lg:grid-cols-3">
+            {PROJECTS.map((project) => (
+              <li key={project} className={`flex items-center gap-3 border-b border-hero-bg/20 py-5 ${cardTitle}`}>
+                <Check className="h-5 w-5 shrink-0 text-hero-cta-deep" strokeWidth={3} aria-hidden="true" />
+                {project}
+              </li>
+            ))}
+          </ul>
 
-          {/* YouTube Video */}
-          <div className="max-w-4xl mx-auto mb-12">
-            <YouTubeLite id="Ri3ZM6FCOBQ" title="How Dumpster Rental Works" />
+          <div className="mt-14 rounded-xl bg-hero-bg p-6 text-hero-text sm:p-10">
+            <h2 className="font-hero text-2xl font-black uppercase italic leading-tight tracking-[-0.02em] sm:text-3xl">
+              What You Can't Put in Your Dumpster
+            </h2>
+            <ul className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+              {PROHIBITED.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-base leading-relaxed sm:text-lg">
+                  <X className="mt-1 h-5 w-5 shrink-0 text-hero-orange" strokeWidth={3} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-hero-text/85">
+              For safety and compliance, some materials <strong>cannot</strong> be placed in our dumpsters. Concrete and dirt are not accepted in standard dumpster rentals. Tires and automotive parts are not on this list. Both can go in, with conditions explained in the FAQs below. If you're unsure, give us a call.
+            </p>
           </div>
+        </Section>
 
-          <ol className="grid md:grid-cols-3 gap-8 mb-12">
-            <li className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary flex items-center justify-center text-white">
-                <Calendar className="h-8 w-8" />
-              </div>
-              <div className="text-primary font-bold text-lg mb-2">1</div>
-              <h3 className="font-normal text-foreground mb-2">Call or Text to Reserve Your Dumpster</h3>
-              <p className="text-sm text-muted-foreground">Call <a href={CALL_HREF} className="underline underline-offset-2 font-semibold">{PHONE}</a> or text <a href={TEXT_HREF} className="underline underline-offset-2 font-semibold">{TEXT_PHONE}</a> and we'll confirm size, rental period and delivery. Same-day available throughout Hillsborough &amp; Pinellas County</p>
-            </li>
-
-            <li className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary flex items-center justify-center text-white">
-                <Trash2 className="h-8 w-8" />
-              </div>
-              <div className="text-primary font-bold text-lg mb-2">2</div>
-              <h3 className="font-normal text-foreground mb-2">Fill Your Dumpster</h3>
-              <p className="text-sm text-muted-foreground">Take 3, 7, 14 or 30 days to load household junk, construction debris, or renovation materials at your own pace</p>
-            </li>
-
-            <li className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary flex items-center justify-center text-white">
-                <CheckCircle className="h-8 w-8" />
-              </div>
-              <div className="text-primary font-bold text-lg mb-2">3</div>
-              <h3 className="font-normal text-foreground mb-2">Professional Pickup & Disposal</h3>
-              <p className="text-sm text-muted-foreground">We collect your full dumpster and responsibly dispose of all materials - no extra work for you</p>
-            </li>
-          </ol>
-
-          <div className="text-center">
-            <Button size="lg" className="bg-primary hover:bg-primary-hover text-primary-foreground font-semibold px-8 py-3" asChild>
-              <a href={CALL_HREF}>
-                <Phone className="h-5 w-5" />
-                Check Availability
-              </a>
-            </Button>
+        {/* Why us */}
+        <Section tone="paper">
+          <SectionHeading title="Why Choose Junk in the Truck Co for Dumpster Rentals in Tampa?" />
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <img
+              src={thumbsUpImg}
+              alt="Junk in the Truck Co team member giving a thumbs up in front of a dumpster"
+              className="aspect-[6/5] w-full rounded-xl object-cover"
+              width={940}
+              height={788}
+              loading="lazy"
+              decoding="async"
+            />
+            <ul className="border-t-2 border-hero-bg">
+              {REASONS.map(([title, detail]) => (
+                <li key={title} className="border-b border-hero-bg/20 py-5">
+                  <h3 className={cardTitle}>{title}</h3>
+                  <p className="mt-1 text-base text-hero-muted">{detail}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* Project Types Section */}
-      <section className="py-16 lg:py-20 bg-muted/30">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-6 text-foreground">
-            A Dumpster for Every Project in Tampa
-          </h2>
-          <p className="text-lg text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            No matter your project, our <strong>15-yard and 20-yard roll-off dumpsters</strong> make cleanup fast and stress-free.
-          </p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="flex items-center gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <Home className="h-8 w-8 text-primary" />
-              <span className="font-medium text-foreground">Home cleanouts</span>
-            </div>
-
-            <div className="flex items-center gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <Trash2 className="h-8 w-8 text-primary" />
-              <span className="font-medium text-foreground">Furniture removal</span>
-            </div>
-
-            <div className="flex items-center gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <TreePine className="h-8 w-8 text-primary" />
-              <span className="font-medium text-foreground">Yard waste</span>
-            </div>
-
-            <div className="flex items-center gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <Wrench className="h-8 w-8 text-primary" />
-              <span className="font-medium text-foreground">Small renovations</span>
-            </div>
-
-            <div className="flex items-center gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <Hammer className="h-8 w-8 text-primary" />
-              <span className="font-medium text-foreground">Metal Recycling</span>
-            </div>
-
-            <div className="flex items-center gap-4 p-6 bg-background rounded-lg shadow-sm">
-              <Building className="h-8 w-8 text-primary" />
-              <span className="font-medium text-foreground">Light construction debris</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      {/* Prohibited Items Section */}
-      <section className="py-16 lg:py-20 bg-[#222222]">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-6 text-slate-50">
-            What You Can't Put in Your Dumpster
-          </h2>
-          <p className="text-lg text-center mb-12 max-w-3xl mx-auto text-slate-50">
-            For safety and compliance, some materials <strong>cannot</strong> be placed in our dumpsters. Concrete and dirt are not accepted in standard dumpster rentals. Tires and automotive parts are not on this list. Both can go in, with conditions explained in the FAQs below. If you're unsure, give us a call.
-          </p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <AlertTriangle className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground font-light text-lg">Hazardous waste & chemicals</h3>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Droplets className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground text-lg font-light">Paints, stains & solvents</h3>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Fuel className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground text-lg font-light">Oils, fuels & flammable liquids</h3>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Shield className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground text-lg font-light">Asbestos & contaminated materials</h3>
-            </div>
-
-            {/* Was "Tires & auto parts". Both are in fact accepted — tires with
-                an extra disposal fee, auto parts once fluids are drained — so
-                listing them here was wrong. The slot is reused for concrete and
-                dirt, which genuinely are not accepted, to keep the grid at eight
-                cards. Tires, auto parts and roofing are covered in the FAQ text
-                below, where the conditions can actually be explained. */}
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Truck className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground text-lg font-light">Concrete &amp; dirt</h3>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Battery className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground font-light text-lg">Batteries & electronics (e-waste)</h3>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Syringe className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground text-lg font-light">Medical waste & sharps</h3>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 bg-background rounded-lg shadow-sm border-l-4 border-destructive">
-              <Cylinder className="h-8 w-8 text-destructive mb-3" />
-              <h3 className="text-foreground font-light text-lg">Propane tanks & pressurized containers</h3>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 lg:py-20 bg-background">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-12 text-foreground">
-            Tampa Dumpster Rental FAQs
-          </h2>
-
-          <Accordion type="single" collapsible className="space-y-4">
-            <AccordionItem value="size" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left font-normal">
-                What size is your dumpster?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                We offer two sizes: a <strong>15-yard</strong> and a <strong>20-yard roll-off dumpster</strong>. The 15-yard suits single-room remodels, garage cleanouts and smaller roofing projects (subject to approval; no full roof replacements); the 20-yard suits whole-home cleanouts, larger renovations and construction debris. Not sure which you need? Call us at 844-858-6546 and we will help you choose.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="cost" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left font-normal">
-                How much does it cost to rent a dumpster?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                A 15-yard dumpster is $400 for 3 days, $450 for 7 days, $475 for 14 days, or $500 for 30 days. A 20-yard is $450 for 3 days, $525 for 7 days, $550 for 14 days, or $600 for 30 days. Every rental includes 1 ton of disposal, with additional weight at $0.06 per lb over the first ton. No hidden fees or surprises.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="same-day" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left font-normal">
-                Do you offer same-day delivery?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Yes. Call {PHONE} to confirm availability. Same-day delivery is often available for urgent projects.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="allowed" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left font-normal">
-                What can I put in the dumpster?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Household junk, furniture, yard waste, remodeling debris, and light construction debris. Most common project materials are accepted. Small amounts of roofing shingles are OK. Full roof tear-offs aren't accepted. Call or text us first if you're not sure. Roofing debris from smaller projects can be accepted with approval, but entire house roof replacements are not. Tires are accepted with an additional disposal fee. Contact us first. Automotive parts are accepted as long as all fluids such as oil, fuel and coolant have been drained.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="prohibited" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left font-normal">
-                What items are prohibited?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Hazardous waste, chemicals, paints (including wet or liquid paint), oils, asbestos, batteries, medical waste, propane tanks, and flammable materials. Concrete and dirt are also not accepted in standard dumpster rentals. Tires are not prohibited. They are accepted with an additional disposal fee, so contact us first. Call us if you're unsure about specific items.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="booking" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left font-normal">
-                How do I book?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Call us at <a href={CALL_HREF} className="underline underline-offset-2 font-semibold">{PHONE}</a> or text <a href={TEXT_HREF} className="underline underline-offset-2 font-semibold">{TEXT_PHONE}</a>. We'll confirm the size, rental period and delivery time, and place the dumpster in a driveway-friendly location with proper protection for your property.
-              </AccordionContent>
-            </AccordionItem>
+        {/* FAQs */}
+        <Section tone="sand">
+          <SectionHeading title="Tampa Dumpster Rental FAQs" />
+          <Accordion type="single" collapsible className="w-full border-t-2 border-hero-bg">
+            {FAQS.map((faq) => (
+              <AccordionItem key={faq.id} value={faq.id} className="border-b border-hero-bg/20">
+                <AccordionTrigger className="gap-6 py-5 text-left hover:text-hero-banner hover:no-underline">
+                  <h3 className="m-0 font-inter text-lg font-bold sm:text-xl">{faq.question}</h3>
+                </AccordionTrigger>
+                <AccordionContent className="max-w-3xl pb-6 text-base leading-relaxed text-hero-muted sm:text-lg">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
           </Accordion>
-        </div>
-      </section>
+        </Section>
 
-      {/* Service Areas Section */}
-      <section className="py-16 lg:py-20 bg-muted/30">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-anton text-center mb-6 text-foreground">
-            Service Areas: Dumpster Rentals in Tampa Bay
-          </h2>
-          <p className="text-lg text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            We proudly serve <strong>Hillsborough County</strong> and <strong>Pinellas County</strong> with fast delivery and local support.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h3 className="text-xl font-anton text-primary mb-6">Hillsborough County</h3>
-              <div className="grid grid-cols-2 gap-2 text-sm text-foreground">
-                <div>Tampa</div>
-                <div>Brandon</div>
-                <div>Riverview</div>
-                <div>Gibsonton</div>
-                <div>Apollo Beach</div>
-                <div>Valrico</div>
-                <div>Seffner</div>
-                <div>Plant City</div>
-                <div>Ruskin</div>
-                <div>Sun City Center</div>
+        {/* Where */}
+        <Section tone="paper">
+          <SectionHeading title="Service Areas: Dumpster Rentals in Tampa Bay">
+            <p>
+              We proudly serve <strong>Hillsborough County</strong> and <strong>Pinellas County</strong> with fast delivery and local support.
+            </p>
+          </SectionHeading>
+          <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+            {AREAS.map((area) => (
+              <div key={area.county}>
+                <h3 className={cardTitle}>{area.county}</h3>
+                <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 border-t-2 border-hero-bg pt-4 text-base">
+                  {area.cities.map((city) => <li key={city}>{city}</li>)}
+                </ul>
               </div>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-anton text-primary mb-6">Pinellas County</h3>
-              <div className="grid grid-cols-2 gap-2 text-sm text-foreground">
-                <div>St. Petersburg</div>
-                <div>Clearwater</div>
-                <div>Largo</div>
-                <div>Pinellas Park</div>
-                <div>Dunedin</div>
-                <div>Tarpon Springs</div>
-                <div>Palm Harbor</div>
-                <div>Safety Harbor</div>
-                <div>Seminole</div>
-                <div>Gulfport</div>
-              </div>
-            </div>
+            ))}
           </div>
-
-          <p className="text-center text-muted-foreground mt-8">
-            Don't see your city? Call us at <strong>{PHONE}</strong> to check availability.
+          <p className="mt-10 text-base text-hero-muted">
+            Don't see your city? Call us at <CallLink className="text-hero-bg" /> to check availability.
           </p>
-        </div>
-      </section>
+        </Section>
 
-      {/* Final CTA Section */}
-      <section className="py-16 lg:py-20 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
-          <h2 className="text-3xl md:text-4xl font-anton mb-6">
-            Ready to Book Your Dumpster?
-          </h2>
-          <p className="text-xl mb-8 opacity-90">
-            Get your <strong>15-yard or 20-yard dumpster delivered today</strong>, fast, affordable, and local.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary" className="px-8 py-3 text-lg font-semibold" asChild>
-              <a href={CALL_HREF}>
-                <Phone className="h-5 w-5" />
+        {/* Last call to action */}
+        <section className="bg-hero-banner py-16 text-white md:py-20">
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="font-hero text-[clamp(1.7rem,7vw,2.25rem)] font-black uppercase italic leading-[1.02] tracking-[-0.02em] lg:text-[clamp(2.25rem,3.3vw,3rem)]">
+                Ready to Book Your Dumpster?
+              </h2>
+              <p className="mt-4 max-w-xl text-lg">
+                Get your <strong>15-yard or 20-yard dumpster delivered today</strong>, fast, affordable, and local.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <BrandButton href={CALL_HREF} className="!border-white !bg-white hover:!bg-hero-sand">
+                <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Call to Rent a Dumpster
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-primary px-8 py-3 text-lg font-semibold" asChild>
-              <a href={TEXT_HREF}>
-                Text for Dumpster Availability
-              </a>
-            </Button>
+              </BrandButton>
+              <BrandButton href={TEXT_HREF} variant="outlineLight">
+                <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
+                Text for Availability
+              </BrandButton>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
-    </>;
+    </>
+  );
 };
 export default DumpsterRental;

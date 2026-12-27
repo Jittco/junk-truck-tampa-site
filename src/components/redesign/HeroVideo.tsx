@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import heroMp4 from "@/assets/hero-crew.mp4";
-import heroWebm from "@/assets/hero-crew.webm";
 
 /**
- * Silent looping crew video for the desktop hero.
+ * Silent looping background video for a desktop hero (home and dumpster pages).
  *
  * It must never slow the page down, so nothing is downloaded until the page
  * has finished loading, and nothing is downloaded at all on phones and
@@ -12,13 +10,20 @@ import heroWebm from "@/assets/hero-crew.webm";
  * reduced motion. They keep the still photo underneath, which is the video's
  * first frame, so the fade-in is not a jump.
  *
- * The files are cropped to 1400px wide, with each scene reframed so its subject
- * sits on the right, clear of the headline. Keep them right-aligned.
- *
- * The clipboard in the source footage shows the internal rate card. It is
- * blurred in these files. Do not replace them with the raw footage.
+ * Home page files (hero-crew) are cropped to 1400px wide, with each scene
+ * reframed so its subject sits on the right, clear of the headline. Keep them
+ * right-aligned. The clipboard in the source footage shows the internal rate
+ * card. It is blurred in these files. Do not replace them with the raw footage.
  */
-const HeroVideo = () => {
+interface HeroVideoProps {
+  mp4: string;
+  /** AV1, 10-bit. */
+  webm: string;
+  /** Tailwind object-position class. Match the still photo underneath. */
+  position?: string;
+}
+
+const HeroVideo = ({ mp4, webm, position = "object-center" }: HeroVideoProps) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -79,12 +84,12 @@ const HeroVideo = () => {
           setPaused(false);
         }}
         onPause={() => setPaused(true)}
-        className={`absolute inset-0 hidden h-full w-full object-cover object-[100%_12%] transition-opacity duration-700 lg:block ${
+        className={`absolute inset-0 hidden h-full w-full object-cover ${position} transition-opacity duration-700 lg:block ${
           visible ? "opacity-100" : "opacity-0"
         }`}
       >
-        <source src={heroWebm} type='video/webm; codecs="av01.0.08M.10"' />
-        <source src={heroMp4} type="video/mp4" />
+        <source src={webm} type='video/webm; codecs="av01.0.08M.10"' />
+        <source src={mp4} type="video/mp4" />
       </video>
       {visible && (
         <button
