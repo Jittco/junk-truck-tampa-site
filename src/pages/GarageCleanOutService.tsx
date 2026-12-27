@@ -53,9 +53,11 @@ const GarageCleanOutService: React.FC = () => {
                 <Button size="lg" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
                   Book Online Now
                 </Button>
-                <Button size="lg" variant="outline" onClick={() => window.open('tel:844-858-6546', '_self')}>
-                  <Phone className="w-4 h-4 mr-2" />
-                  Call 844-858-6546
+                <Button size="lg" variant="outline" asChild>
+                  <a href="tel:844-858-6546">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call 844-858-6546
+                  </a>
                 </Button>
               </div>
             </div>

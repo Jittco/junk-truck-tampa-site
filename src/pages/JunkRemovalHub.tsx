@@ -101,9 +101,11 @@ const JunkRemovalHub: React.FC = () => {
                 <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
                   Book Online in 60 Seconds
                 </Button>
-                <Button variant="outline" size="lg" onClick={() => window.open('tel:844-858-6546', '_self')}>
-                  <Phone className="w-4 h-4 mr-2" />
-                  Call 844-858-6546
+                <Button variant="outline" size="lg" asChild>
+                  <a href="tel:844-858-6546">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call 844-858-6546
+                  </a>
                 </Button>
               </div>
             </div>
@@ -167,11 +169,12 @@ const JunkRemovalHub: React.FC = () => {
               <Button 
                 size="lg" 
                 variant="outline"
-                className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
-                onClick={() => window.open('tel:844-858-6546', '_self')}
+                className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" asChild
               >
-                <Phone className="w-4 h-4 mr-2" />
-                Call 844-858-6546
+                <a href="tel:844-858-6546">
+                  <Phone className="w-4 h-4 mr-2" />
+                  Call 844-858-6546
+                </a>
               </Button>
             </div>
           </div>

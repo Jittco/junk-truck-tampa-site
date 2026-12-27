@@ -181,9 +181,11 @@ const ShedRemovalService: React.FC = () => {
                   <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
                     Get Free Estimate
                   </Button>
-                  <Button variant="outline" size="lg" onClick={() => window.open('tel:844-858-6546', '_self')}>
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call 844-858-6546
+                  <Button variant="outline" size="lg" asChild>
+                    <a href="tel:844-858-6546">
+                      <Phone className="w-4 h-4 mr-2" />
+                      Call 844-858-6546
+                    </a>
                   </Button>
                 </div>
               </div>

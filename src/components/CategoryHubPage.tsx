@@ -158,11 +158,12 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({
                   </Button>
                   <Button 
                     variant="outline" 
-                    size="lg"
-                    onClick={() => window.open('tel:844-858-6546', '_self')}
+                    size="lg" asChild
                   >
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call 844-858-6546
+                    <a href="tel:844-858-6546">
+                      <Phone className="w-4 h-4 mr-2" />
+                      Call 844-858-6546
+                    </a>
                   </Button>
                 </div>
               </div>
@@ -307,11 +308,12 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({
               <Button 
                 size="lg" 
                 variant="outline"
-                className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
-                onClick={() => window.open('tel:844-858-6546', '_self')}
+                className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" asChild
               >
-                <Phone className="w-4 h-4 mr-2" />
-                Call 844-858-6546
+                <a href="tel:844-858-6546">
+                  <Phone className="w-4 h-4 mr-2" />
+                  Call 844-858-6546
+                </a>
               </Button>
             </div>
           </div>
