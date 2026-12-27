@@ -80,7 +80,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Condo and loft furniture removal",
         description:
-          "Old sectionals out of a Hyde Park Village condo require building coordination and freight elevator timing. We've done it dozens of times.",
+          "Old sectionals out of a Hyde Park Village condo require building coordination and freight elevator timing.",
       },
       {
         title: "Garage and attic clear-outs",

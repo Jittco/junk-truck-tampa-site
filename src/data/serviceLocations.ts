@@ -44,7 +44,7 @@ export const serviceLocations: ServiceLocation[] = [
     intro:
       "Most South Tampa hot tubs end up wedged into a screened lanai, jammed behind a privacy fence in Palma Ceia, or sunk into a deck off Bayshore. We cut them down on site, carry the pieces out through narrow gates, and leave the slab clean, usually same day.",
     whyHere:
-      "South Tampa has the oldest concentration of in-ground spas and lanai-mounted hot tubs in Hillsborough County. Salt air off Hillsborough Bay corrodes shells, jets seize, and once a unit stops holding heat most owners want it gone before the next hurricane season. We cut up four to six spas a week between Bayshore and MacDill.",
+      "South Tampa has the oldest concentration of in-ground spas and lanai-mounted hot tubs in Hillsborough County. Salt air off Hillsborough Bay corrodes shells, jets seize, and once a unit stops holding heat most owners want it gone before the next hurricane season.",
     pricing: [
       { label: "Standard above-ground spa (6–8 person)", price: "$450–$650", notes: "Includes cut-down, haul, and slab broom-clean." },
       { label: "Lanai or screened-pool spa", price: "$550–$800", notes: "Extra labor to protect screen frame and pavers." },
@@ -67,7 +67,7 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "Do you remove hot tubs from screened lanais in Tampa?",
         answer:
-          "Yes. We remove spas from screened pool cages and lanais throughout South Tampa every week. Our crew cuts the shell on-site into pieces small enough to clear a 36-inch screen door, protects the pavers and screen frame, and re-secures any panel we touch before leaving.",
+          "Yes. We remove spas from screened pool cages and lanais throughout South Tampa. Our crew cuts the shell on-site into pieces small enough to clear a 36-inch screen door, protects the pavers and screen frame, and re-secures any panel we touch before leaving.",
       },
       {
         question: "How fast can you remove a hot tub in South Tampa?",
@@ -101,7 +101,7 @@ export const serviceLocations: ServiceLocation[] = [
     intro:
       "Most of our South Tampa estate cleanouts come from families closing out a parent's home in Palma Ceia or Hyde Park. We move through the house room by room, set aside anything you flag, route the donatable items to local nonprofits, and leave the property broom-clean and listing-ready.",
     whyHere:
-      "South Tampa has Hillsborough County's highest concentration of mid-century homes still in original-owner families. As ownership transitions, 50+ years of contents need to come out before realtors can stage. We handle two to four full estate clears per month across 33606, 33609, and 33629.",
+      "South Tampa has Hillsborough County's highest concentration of mid-century homes still in original-owner families. As ownership transitions, 50+ years of contents need to come out before realtors can stage. We serve 33606, 33609, and 33629.",
     pricing: [
       { label: "1-bed condo or studio", price: "$650–$1,200", notes: "Bayshore high-rise pricing includes elevator and dock coordination." },
       { label: "2–3 bed bungalow", price: "$1,400–$2,000", notes: "Usually more than one truckload. Most Hyde Park / Palma Ceia jobs." },
@@ -158,7 +158,7 @@ export const serviceLocations: ServiceLocation[] = [
     intro:
       "Brandon garages are big. Most are 2 or 3-car, attached, with overhead storage racks loaded down with holiday bins, kid bikes, and old paint cans. We clear the whole thing in one visit, sort what's donatable, and sweep the slab so you can actually park inside again.",
     whyHere:
-      "Brandon's housing stock is dominated by 1990s–2010s tract homes with oversized garages that turn into long-term storage. We run two to three Brandon garage cleanouts a week, mostly in Bloomingdale, Providence Lakes, Brandon Pointe, and the FishHawk corridor along Lithia-Pinecrest Road.",
+      "Brandon's housing stock is dominated by 1990s–2010s tract homes with oversized garages that turn into long-term storage. We serve Bloomingdale, Providence Lakes, Brandon Pointe, and the FishHawk corridor along Lithia-Pinecrest Road.",
     pricing: [
       { label: "Garage that fills about half the truck", price: "$400–$650", notes: "Priced by how much truck you fill." },
       { label: "Garage that fills the truck", price: "$700–$950", notes: "Our truck holds 20 cubic yards." },
@@ -193,7 +193,7 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Can you take old paint and chemicals?", answer: "Yes, within reason. We can take household quantities of paint, motor oil, fertilizer, and pool chemicals and deliver them to the Hillsborough HHW drop-off on Falkenburg Rd." },
       { question: "What about overhead storage racks?", answer: "Standard cleanout assumes we empty the racks. If you want the racks themselves unbolted and hauled, add $75–$150." },
       { question: "Will you sweep the garage?", answer: "Yes. Broom-clean slab is included on every Brandon garage cleanout." },
-      { question: "Do you serve Bloomingdale and FishHawk?", answer: "Yes. We're in Bloomingdale and the FishHawk-adjacent Lithia-Pinecrest corridor weekly." },
+      { question: "Do you serve Bloomingdale and FishHawk?", answer: "Yes. We serve Bloomingdale and the FishHawk-adjacent Lithia-Pinecrest corridor." },
     ],
     serviceHref: "/services/junk-removal/garage-cleanout/",
     cityHref: "/service-areas/brandon-fl/",
@@ -214,7 +214,7 @@ export const serviceLocations: ServiceLocation[] = [
     intro:
       "Most Riverview backyards have a 8x10 or 10x12 shed that's been quietly rotting since the home was built. Termites, soft floors, rusted-through metal panels. Eventually it has to come down. We demo the whole thing, haul the debris, and leave you a clean footprint to re-use, re-grade, or sod over.",
     whyHere:
-      "Riverview's master-planned communities (Summerfield, Panther Trace, Rivercrest, South Fork, Triple Creek) were built fast in the 2000s with builder-grade resin and wood sheds. Twenty years of Florida sun and humidity has those failing on schedule. We tear down four to six sheds a month between US-301 and Big Bend Road.",
+      "Riverview's master-planned communities (Summerfield, Panther Trace, Rivercrest, South Fork, Triple Creek) were built fast in the 2000s with builder-grade resin and wood sheds. Twenty years of Florida sun and humidity has those failing on schedule. We tear them down between US-301 and Big Bend Road.",
     pricing: [
       { label: "Shed removal", price: "$200–$2,000", notes: "Depends on size, location, and construction type." },
     ],
@@ -247,7 +247,7 @@ export const serviceLocations: ServiceLocation[] = [
       { question: "Do you remove the slab?", answer: "Standard removal leaves the slab. We can demo the slab for an added $250–$500." },
       { question: "What about asbestos siding or lead paint?", answer: "If the shed was built pre-1980 and we suspect either, we pause and recommend a licensed abatement contractor first. Safety over speed." },
       { question: "Can you remove a shed full of stuff?", answer: "Yes. Bundle it with a junk removal job and we'll empty it before demo. Saves you a separate cleanout call." },
-      { question: "Do you work in Summerfield Crossings?", answer: "Yes. Summerfield, Panther Trace, Rivercrest, Triple Creek, and South Fork are weekly stops for our Riverview crews." },
+      { question: "Do you work in Summerfield Crossings?", answer: "Yes. Summerfield, Panther Trace, Rivercrest, Triple Creek, and South Fork are all in our Riverview service area." },
       { question: "How long does it take?", answer: "Most Riverview shed demos finish in 3–5 hours. Larger 12x16 wood structures can take a full day." },
     ],
     serviceHref: "/services/demolition/shed-removal/",
@@ -269,7 +269,7 @@ export const serviceLocations: ServiceLocation[] = [
     intro:
       "When the new fridge gets delivered, the big-box installer almost never takes the old one. We do, same day, out the side door of your Hyde Park bungalow, off your Bayshore condo loading dock, or up from your Davis Islands garage. Then we recycle it properly instead of leaving it on a curb.",
     whyHere:
-      "South Tampa's mix of 1920s bungalows and modern high-rises means appliance removal here is rarely simple. Tight kitchen doorways in Hyde Park, freight-elevator coordination on Bayshore, and saltwater-corroded units from Davis Islands keep our crews busy. We pick up 10–15 South Tampa appliances every week.",
+      "South Tampa's mix of 1920s bungalows and modern high-rises means appliance removal here is rarely simple. Tight kitchen doorways in Hyde Park, freight-elevator coordination on Bayshore, and saltwater-corroded units from Davis Islands all call for planning.",
     pricing: [
       { label: "Single appliance (fridge, washer, dryer, oven)", price: "From $99", notes: "Depends on your location and where the appliance is in the home." },
       { label: "Bundle of 2–3 appliances", price: "$175–$295", notes: "Most common kitchen swap-out." },
@@ -293,12 +293,12 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "Do you take refrigerators in South Tampa?",
         answer:
-          "Yes. Refrigerator removal is one of our most-requested South Tampa services. We disconnect the water line, pop the doors off if needed to clear a tight Hyde Park bungalow doorway, and route the unit to a certified refrigerant-reclamation partner so the freon doesn't end up in a landfill.",
+          "Yes. We disconnect the water line, pop the doors off if needed to clear a tight Hyde Park bungalow doorway, and route the unit to a certified refrigerant-reclamation partner so the freon doesn't end up in a landfill.",
       },
       {
         question: "Can you remove appliances from a Bayshore high-rise?",
         answer:
-          "Yes. We work Bayshore high-rises weekly, including Bayshore Royal, One Bayshore, The Westshore, and several others. We book the freight elevator and loading dock with the building directly, bring blanket-wrapped dollies for elevator-cab protection, and add a flat $50–$100 to cover the coordination.",
+          "Yes. We work in Bayshore high-rises, including Bayshore Royal, One Bayshore, The Westshore, and several others. We book the freight elevator and loading dock with the building directly, bring blanket-wrapped dollies for elevator-cab protection, and add a flat $50–$100 to cover the coordination.",
       },
     ],
     faqs: [
@@ -327,7 +327,7 @@ export const serviceLocations: ServiceLocation[] = [
     intro:
       "Hoarder cleanups are different from a normal junk job. They take patience, PPE, and a crew that understands you're dealing with someone you love. We move at the family's pace, sort instead of just dump, and finish with a property that's safe, livable, and ready for whatever comes next.",
     whyHere:
-      "We've handled hoarder-condition properties from Seminole Heights bungalows to Wesley Chapel-adjacent ranches to Bayshore condos. Our crews carry the PPE, respirators, and biohazard supplies, and we coordinate with social workers, APS case managers, probate attorneys, and adult children all over Tampa Bay every month.",
+      "We've handled hoarder-condition properties from Seminole Heights bungalows to Wesley Chapel-adjacent ranches to Bayshore condos. Our crews carry the PPE, respirators, and biohazard supplies, and we coordinate with social workers, APS case managers, probate attorneys, and adult children all over Tampa Bay.",
     pricing: [
       { label: "Level 1–2 (clutter, no biohazard)", price: "$1,500–$3,500", notes: "1–2 day job, standard PPE." },
       { label: "Level 3 (heavy clutter, some spoilage)", price: "$3,500–$7,500", notes: "Multi-day, respirators, donation sorting." },
