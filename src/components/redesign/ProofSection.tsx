@@ -9,6 +9,26 @@ import yardAfter from "@/assets/generated/yard-after-matched.jpg";
 import shedBefore from "@/assets/shed-before-new.jpg";
 import shedAfter from "@/assets/generated/shed-after-matched.jpg";
 
+/* Problem, then payoff: the owner's wording for the garage photos. */
+const GARAGE_STORY = [
+  {
+    state: "Before",
+    title: ["The problem:", "no room for the car."],
+    detail: "Boxes, old furniture, stuff you keep meaning to deal with.",
+    src: garageBefore,
+    small: garageBeforeSmall,
+    alt: "Garage cleanout before: boxes, a mattress, toys and tools piled across the floor",
+  },
+  {
+    state: "After",
+    title: ["Problem solved.", "Park your car again."],
+    detail: "You pointed. We hauled it. Your garage is a garage again.",
+    src: garageAfter,
+    small: garageAfterSmall,
+    alt: "The same garage after the cleanout: empty and swept",
+  },
+] as const;
+
 /*
   The garage pair is a real job: the owner's own photos, cropped to the same
   shape so the garage lines up, with the shipping labels blurred.
@@ -60,8 +80,8 @@ const Photo = ({
  * Before/after. The only one on the home page.
  *
  * The owner asked for no slider: show the before at full size, then let the
- * visitor scroll into the after. On desktop the title stays put beside the
- * photos while they pass.
+ * visitor scroll into the after. Each photo carries its half of the story,
+ * beside it on desktop and above it on phones.
  */
 const ProofSection = () => (
   <Section tone="sand">
@@ -72,38 +92,41 @@ const ProofSection = () => (
       </p>
     </SectionHeading>
 
-    <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-4">
-        <div className="border-t-2 border-hero-bg pt-5 lg:sticky lg:top-40">
-          <h3 className="font-hero text-2xl font-black uppercase italic leading-tight tracking-[-0.02em] lg:text-3xl">
-            Garage Cleanout
-          </h3>
-          <p className="mt-2 text-base leading-relaxed text-hero-muted sm:text-lg">
-            Clean, open space ready to use again. Real photos from one of our
-            jobs.
-          </p>
+    <h3 className="mb-6 font-inter text-base font-semibold text-hero-muted sm:text-lg">
+      Garage cleanout. Real photos from one of our jobs.
+    </h3>
+    <div className="space-y-12 lg:space-y-6">
+      {GARAGE_STORY.map((step) => (
+        <div key={step.state} className="grid gap-5 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <div
+              className={`border-t-4 pt-5 lg:sticky lg:top-40 ${
+                step.state === "Before" ? "border-hero-bg" : "border-hero-cta"
+              }`}
+            >
+              <p className="font-hero text-2xl font-black uppercase italic leading-[1.05] tracking-[-0.02em] [text-wrap:balance] xl:text-[1.7rem]">
+                {step.title.map((line) => (
+                  <span key={line} className="block">{line} </span>
+                ))}
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-hero-muted sm:text-lg">
+                {step.detail}
+              </p>
+            </div>
+          </div>
+          <div className="lg:col-span-8">
+            <Photo
+              state={step.state}
+              src={step.src}
+              srcSet={`${step.small} 800w, ${step.src} 1440w`}
+              sizes="(min-width: 1024px) 800px, 100vw"
+              width={1440}
+              height={1200}
+              alt={step.alt}
+            />
+          </div>
         </div>
-      </div>
-      <div className="space-y-4 lg:col-span-8 lg:space-y-6">
-        <Photo
-          state="Before"
-          src={garageBefore}
-          srcSet={`${garageBeforeSmall} 800w, ${garageBefore} 1440w`}
-          sizes="(min-width: 1024px) 800px, 100vw"
-          width={1440}
-          height={1200}
-          alt="Garage cleanout before: boxes, a mattress, toys and tools piled across the floor"
-        />
-        <Photo
-          state="After"
-          src={garageAfter}
-          srcSet={`${garageAfterSmall} 800w, ${garageAfter} 1440w`}
-          sizes="(min-width: 1024px) 800px, 100vw"
-          width={1440}
-          height={1200}
-          alt="The same garage after the cleanout: empty and swept"
-        />
-      </div>
+      ))}
     </div>
 
     <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-10">
