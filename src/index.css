@@ -426,3 +426,24 @@ All colors MUST be HSL.
   height: 100%;
   border: 0;
 }
+/* Trustindex reviews. The widget can leave its three desktop columns in place
+   on a phone, which crushes the cards and makes the page scroll sideways. */
+@media (max-width: 1023px) {
+  #trustindex-widget .ti-widget .ti-review-item.ti-review-item {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+}
+@media (max-width: 639px) {
+  #trustindex-widget .ti-widget .ti-review-item.ti-review-item {
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+  }
+  /* Stacked, all twelve would be a very long scroll. */
+  #trustindex-widget .ti-widget .ti-col-3 .ti-review-item:nth-child(n + 5) {
+    display: none !important;
+  }
+  #trustindex-widget {
+    overflow-x: clip;
+  }
+}

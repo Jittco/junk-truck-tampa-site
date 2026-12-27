@@ -4,6 +4,7 @@ import HeroVideo from "./HeroVideo";
 import heroMainImage from "@/assets/hero-main-page.webp";
 import heroPoster from "@/assets/hero-crew-poster.webp";
 import { ReviewRating } from "./brand";
+import TrustindexWidget from "@/components/TrustindexWidget";
 import { VOICE_PHONE, buildTelHref } from "@/config/hero";
 
 const REASSURANCE = ["Free Quotes", "Upfront Pricing", "No Obligation"];
@@ -98,7 +99,13 @@ const HeroRedesign = () => {
           {/* Proof sits with the text, not over the footage: the video ends on
               the verse painted on the truck, and a box there covered it. */}
           <div className="mt-7 flex max-w-md items-center gap-3 border-t min-[375px]:gap-4 border-hero-text/25 pt-5 text-hero-text sm:gap-8">
-            <ReviewRating />
+            {/* Live Google rating. Our own stars hold the spot until it loads;
+                the min height matches the badge so nothing jumps. */}
+            <TrustindexWidget
+              widgetId="db02508885bb5979d0866161d56"
+              fallback={<ReviewRating />}
+              className="grid min-h-[100px] min-w-0 content-center sm:min-h-20"
+            />
             <p className="border-l border-hero-text/25 pl-3 min-[375px]:pl-4 sm:pl-8">
               <span className="block whitespace-nowrap font-hero text-base font-black min-[375px]:text-lg italic leading-none sm:text-2xl">
                 Same day
