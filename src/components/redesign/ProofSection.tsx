@@ -33,7 +33,7 @@ interface Story {
   wording is his. Keep it that way: no illustrations here. The two photos of a
   pair are cropped to the same shape so the place lines up.
 */
-const [GARAGE, ...REVEALS]: Story[] = [
+const [LEAD, ...MORE]: Story[] = [
   {
     name: "Garage cleanout",
     width: 1440,
@@ -119,64 +119,38 @@ const StoryName = ({ children }: { children: string }) => (
   <h3 className="mb-6 font-inter text-base font-semibold text-hero-muted sm:text-lg">{children}</h3>
 );
 
-/** Both photos at full size, one after the other. */
-const OpenStory = ({ story }: { story: Story }) => (
-  <div>
-    <StoryName>{story.name}</StoryName>
-    <div className="space-y-12 lg:space-y-6">
-      {STATES.map((state) => {
-        const step = story[state];
-        return (
-          <div key={state} className="grid gap-5 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-40">
-                <StoryText step={step} state={state} />
-              </div>
-            </div>
-            <div className="relative overflow-hidden rounded-xl bg-hero-bg lg:col-span-8">
-              <img
-                src={step.src}
-                srcSet={step.srcSet}
-                sizes={step.srcSet && "(min-width: 1024px) 800px, 100vw"}
-                width={story.width}
-                height={story.height}
-                alt={step.alt}
-                className="block h-auto w-full"
-                loading="lazy"
-                decoding="async"
-              />
-              <StateTag state={state} />
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-);
-
 /**
  * Starts on the problem; a tap anywhere on the photo swaps in the after.
- * Both texts share one grid cell so the card never changes height.
+ * Both texts share one grid cell so the card never changes height. The lead
+ * story puts its text beside a larger photo on desktop.
  */
-const RevealStory = ({ story }: { story: Story }) => {
+const RevealStory = ({ story, lead = false }: { story: Story; lead?: boolean }) => {
   const [state, setState] = useState<State>("before");
   const other = state === "before" ? "after" : "before";
 
   return (
-    <div className="flex flex-col">
-      <StoryName>{story.name}</StoryName>
-      <div className="mb-5 grid" aria-live="polite">
+    <div className={lead ? "grid lg:grid-cols-12 lg:gap-x-12" : "flex flex-col"}>
+      <div className={lead ? "lg:col-span-12" : ""}>
+        <StoryName>{story.name}</StoryName>
+      </div>
+      <div className={`mb-5 grid ${lead ? "content-start lg:col-span-4" : ""}`} aria-live="polite">
         {STATES.map((s) => (
           <div key={s} className={`col-start-1 row-start-1 ${s === state ? "" : "invisible"}`}>
             <StoryText step={story[s]} state={s} />
           </div>
         ))}
       </div>
-      <div className="relative mt-auto aspect-[3/2] overflow-hidden rounded-xl bg-hero-bg">
+      <div
+        className={`relative aspect-[3/2] overflow-hidden rounded-xl bg-hero-bg ${
+          lead ? "lg:col-span-8" : "mt-auto"
+        }`}
+      >
         {STATES.map((s) => (
           <img
             key={s}
             src={story[s].src}
+            srcSet={story[s].srcSet}
+            sizes={story[s].srcSet && "(min-width: 1024px) 800px, 100vw"}
             width={story.width}
             height={story.height}
             alt={story[s].alt}
@@ -213,8 +187,8 @@ const RevealStory = ({ story }: { story: Story }) => {
 /**
  * Before/after. The only one on the home page.
  *
- * The owner asked for no slider. The garage shows both photos in full so nobody
- * misses the payoff; the other jobs open on a tap to keep the page short.
+ * The owner asked for no slider. Every job starts on the problem and a tap
+ * shows the after, which also keeps the page short.
  */
 const ProofSection = () => (
   <Section tone="sand">
@@ -225,10 +199,10 @@ const ProofSection = () => (
       </p>
     </SectionHeading>
 
-    <OpenStory story={GARAGE} />
+    <RevealStory story={LEAD} lead />
 
     <div className="mt-20 grid gap-16 md:grid-cols-2 md:gap-8 lg:mt-28 lg:gap-12">
-      {REVEALS.map((story) => (
+      {MORE.map((story) => (
         <RevealStory key={story.name} story={story} />
       ))}
     </div>
