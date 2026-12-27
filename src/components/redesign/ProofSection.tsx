@@ -1,37 +1,23 @@
-import BeforeAfterSlider from "./BeforeAfterSlider";
-import { Section, SectionHeading } from "./brand";
-import garageBefore from "@/assets/garage-before.jpg";
-import garageAfter from "@/assets/generated/garage-after-matched.jpg";
+import type { ImgHTMLAttributes } from "react";
+import { Section, SectionHeading, cardTitle } from "./brand";
+import garageBefore from "@/assets/garage-job-before-1440.webp";
+import garageBeforeSmall from "@/assets/garage-job-before-800.webp";
+import garageAfter from "@/assets/garage-job-after-1440.webp";
+import garageAfterSmall from "@/assets/garage-job-after-800.webp";
 import yardBefore from "@/assets/yard-before.jpg";
 import yardAfter from "@/assets/generated/yard-after-matched.jpg";
 import shedBefore from "@/assets/shed-before-new.jpg";
 import shedAfter from "@/assets/generated/shed-after-matched.jpg";
 
 /*
-  About these "after" images.
+  The garage pair is a real job: the owner's own photos, cropped to the same
+  shape so the garage lines up, with the shipping labels blurred.
 
-  The originals were two independently generated pictures per pair, so the
-  before and after showed different rooms - the slider made that obvious the
-  moment both frames sat in one view.
-
-  These afters are retouches of the actual before frames (Gemini
-  gemini-3-pro-image, image-to-image), with the prompt locking camera position,
-  exposure, white balance and existing wear so only the junk is removed. That is
-  why they register under the handle instead of jumping.
-
-  They are still illustrations of the service, not documentation of specific
-  jobs, so the copy below does not claim otherwise. Swap in Carlos's real phone
-  photos when he sends them - the component takes any matched pair.
+  The yard and shed "after" pictures are retouches of the before frames, not
+  documented jobs, so the copy says so. Replace them with the owner's photos
+  when he sends them, then drop the note.
 */
-
-const JOBS = [
-  {
-    before: garageBefore,
-    after: garageAfter,
-    alt: "Two-car garage cleanout",
-    title: "Garage Cleanout",
-    detail: "Clean, open space ready to use again",
-  },
+const EXAMPLES = [
   {
     before: yardBefore,
     after: yardAfter,
@@ -48,40 +34,94 @@ const JOBS = [
   },
 ];
 
+const Photo = ({
+  state,
+  className = "",
+  ...img
+}: ImgHTMLAttributes<HTMLImageElement> & { state: "Before" | "After" }) => (
+  <div className="relative overflow-hidden rounded-xl bg-hero-bg">
+    <img
+      {...img}
+      className={`block w-full object-cover ${className}`}
+      loading="lazy"
+      decoding="async"
+    />
+    <span
+      className={`absolute left-3 top-3 rounded-md px-3 py-1.5 font-hero text-sm font-black uppercase italic sm:left-4 sm:top-4 sm:text-base ${
+        state === "Before" ? "bg-hero-bg text-hero-text" : "bg-hero-cta text-hero-bg"
+      }`}
+    >
+      {state}
+    </span>
+  </div>
+);
+
 /**
- * Before/after. The only one on the page: a second carousel of the same three
- * pairs used to sit further down and was merged into this.
+ * Before/after. The only one on the home page.
  *
- * The first pair gets the full width because one convincing image beats three
- * small ones; the other two sit in a row underneath.
+ * The owner asked for no slider: show the before at full size, then let the
+ * visitor scroll into the after. On desktop the title stays put beside the
+ * photos while they pass.
  */
-const ProofSection = () => {
-  const [lead, ...rest] = JOBS;
-
-  return (
-    <Section tone="sand">
-      <SectionHeading
-        eyebrow="Before & after"
-        title="Imagine your space without the junk."
-      >
-        {/* Copy describes the service, not the provenance of the photographs. */}
-        <p>
-          Garage, yard or full teardown — we clear it out so you can take back
-          your space. Drag the handle to see the difference.
-        </p>
-      </SectionHeading>
-
-      <BeforeAfterSlider {...lead} />
-      <div className="mt-10 grid gap-10 md:grid-cols-2">
-        {rest.map((job) => (
-          <BeforeAfterSlider key={job.title} {...job} />
-        ))}
-      </div>
-      <p className="mt-8 text-sm text-hero-muted">
-        Images illustrate the service.
+const ProofSection = () => (
+  <Section tone="sand">
+    <SectionHeading eyebrow="Before & after" title="Imagine your space without the junk.">
+      <p>
+        Garage, yard or full teardown — we clear it out so you can take back
+        your space.
       </p>
-    </Section>
-  );
-};
+    </SectionHeading>
+
+    <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-4">
+        <div className="border-t-2 border-hero-bg pt-5 lg:sticky lg:top-40">
+          <h3 className="font-hero text-2xl font-black uppercase italic leading-tight tracking-[-0.02em] lg:text-3xl">
+            Garage Cleanout
+          </h3>
+          <p className="mt-2 text-base leading-relaxed text-hero-muted sm:text-lg">
+            Clean, open space ready to use again. Real photos from one of our
+            jobs.
+          </p>
+        </div>
+      </div>
+      <div className="space-y-4 lg:col-span-8 lg:space-y-6">
+        <Photo
+          state="Before"
+          src={garageBefore}
+          srcSet={`${garageBeforeSmall} 800w, ${garageBefore} 1440w`}
+          sizes="(min-width: 1024px) 800px, 100vw"
+          width={1440}
+          height={1200}
+          alt="Garage cleanout before: boxes, a mattress, toys and tools piled across the floor"
+        />
+        <Photo
+          state="After"
+          src={garageAfter}
+          srcSet={`${garageAfterSmall} 800w, ${garageAfter} 1440w`}
+          sizes="(min-width: 1024px) 800px, 100vw"
+          width={1440}
+          height={1200}
+          alt="The same garage after the cleanout: empty and swept"
+        />
+      </div>
+    </div>
+
+    <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-10">
+      {EXAMPLES.map((job) => (
+        <div key={job.title}>
+          <div className="space-y-4">
+            <Photo state="Before" src={job.before} alt={`${job.alt} — before`} className="aspect-[3/2]" />
+            <Photo state="After" src={job.after} alt={`${job.alt} — after`} className="aspect-[3/2]" />
+          </div>
+          <h3 className={`mt-4 ${cardTitle}`}>{job.title}</h3>
+          <p className="mt-1 text-base text-hero-muted">{job.detail}</p>
+        </div>
+      ))}
+    </div>
+    <p className="mt-8 text-sm text-hero-muted">
+      Yard and shed images illustrate the service.
+    </p>
+  </Section>
+);
 
 export default ProofSection;

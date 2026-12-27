@@ -107,11 +107,11 @@ Redesigned pieces live in `src/components/redesign/`:
   `Section` (paper, sand or dark), `SectionHeading`, `BrandButton`, `cardTitle`,
   `ReviewRating`. Change type, colour, buttons or spacing here, not per section.
 - **`PriceRail`** — Real price tiers, straight after the hero.
-- **`BeforeAfterSlider`** — Drag-to-compare, in `ProofSection`, the only
-  before/after on the home page. (`BeforeAfter`, the old carousel, is still used
-  by the residential page.) Uses pointer events so touch and pen
-  work for free, and `clipPath: inset()` rather than animating width, because
-  animating width scales one image and breaks alignment.
+- **`ProofSection`** — The only before/after on the home page. No slider, at the
+  owner's request: the before is shown at full size and visitors scroll into the
+  after. The garage pair is a real job; the yard and shed pairs are
+  illustrations and are labelled as such. (`BeforeAfter`, the old carousel, is
+  still used by the residential page.)
 - **`TextPhotoButton`** — Opens a text to the business with the message prefilled;
   the customer attaches the photo in Messages. No `sms:` link can carry an
   attachment; that is a platform limit, not a bug.
