@@ -1,9 +1,10 @@
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
+import { preloadable } from "@/lib/preloadable";
 import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import HeroRedesign from "@/components/redesign/HeroRedesign";
 import PriceRail from "@/components/redesign/PriceRail";
-const ProofSection = lazy(() => import("@/components/redesign/ProofSection"));
+const ProofSection = preloadable(() => import("@/components/redesign/ProofSection"));
 import TrustStrip from "@/components/TrustStrip";
 import Services from "@/components/Services";
 
@@ -17,18 +18,18 @@ import estimateImg from "@/assets/step-quote.webp";
 import haulImg from "@/assets/step-couch.webp";
 
 // Lazy load components below the fold
-const HowItWorks = lazy(() => import("@/components/HowItWorks"));
-const ServiceAreaSection = lazy(() => import("@/components/ServiceAreaSection"));
-const WhatWeTake = lazy(() => import("@/components/WhatWeTake"));
-const WhoWeHelp = lazy(() => import("@/components/WhoWeHelp"));
-const CustomerReviews = lazy(() => import("@/components/CustomerReviews"));
-const DumpsterVsJunkRemoval = lazy(() => import("@/components/DumpsterVsJunkRemoval"));
-const WhyChooseUs = lazy(() => import("@/components/WhyChooseUs"));
-const BrandStory = lazy(() => import("@/components/BrandStory"));
-const ChristianValues = lazy(() => import("@/components/ChristianValues"));
-const FAQ = lazy(() => import("@/components/FAQ"));
-const Contact = lazy(() => import("@/components/Contact"));
-const Footer = lazy(() => import("@/components/Footer"));
+const HowItWorks = preloadable(() => import("@/components/HowItWorks"));
+const ServiceAreaSection = preloadable(() => import("@/components/ServiceAreaSection"));
+const WhatWeTake = preloadable(() => import("@/components/WhatWeTake"));
+const WhoWeHelp = preloadable(() => import("@/components/WhoWeHelp"));
+const CustomerReviews = preloadable(() => import("@/components/CustomerReviews"));
+const DumpsterVsJunkRemoval = preloadable(() => import("@/components/DumpsterVsJunkRemoval"));
+const WhyChooseUs = preloadable(() => import("@/components/WhyChooseUs"));
+const BrandStory = preloadable(() => import("@/components/BrandStory"));
+const ChristianValues = preloadable(() => import("@/components/ChristianValues"));
+const FAQ = preloadable(() => import("@/components/FAQ"));
+const Contact = preloadable(() => import("@/components/Contact"));
+const Footer = preloadable(() => import("@/components/Footer"));
 
 const Index = () => {
   const websiteSchema = {
@@ -107,6 +108,14 @@ const Index = () => {
         </Suspense>
       </main>
     </div>
+  );
+};
+
+Index.preload = async () => {
+  await Promise.all(
+    [ProofSection, HowItWorks, ServiceAreaSection, WhatWeTake, WhoWeHelp, CustomerReviews, DumpsterVsJunkRemoval, WhyChooseUs, BrandStory, ChristianValues, FAQ, Contact, Footer].map((section) =>
+      section.preload(),
+    ),
   );
 };
 

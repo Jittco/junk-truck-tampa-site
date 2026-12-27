@@ -38,6 +38,12 @@ const AccordionTrigger = React.forwardRef<
 ))
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
 
+// Closed answers are normally left out of the page entirely. While the build
+// writes each page's HTML (scripts/prerender.mjs) they are kept in, hidden, so
+// search and AI tools that only read the HTML can see them.
+const prerenderProps = () =>
+  (globalThis as { __PRERENDER__?: boolean }).__PRERENDER__ ? { forceMount: true as const, hidden: true } : {}
+
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
@@ -45,6 +51,7 @@ const AccordionContent = React.forwardRef<
   <AccordionPrimitive.Content
     ref={ref}
     className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    {...prerenderProps()}
     {...props}
   >
     <div className={cn("pb-4 pt-0", className)}>{children}</div>

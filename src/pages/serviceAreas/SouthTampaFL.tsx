@@ -1,8 +1,6 @@
-import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import ServiceAreaTemplate from "@/components/ServiceAreaTemplate";
 import { serviceAreas } from "@/data/serviceAreas";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const PAGE_URL = "https://www.junkinthetruckco.com/service-areas/south-tampa-fl/";
 const PAGE_TITLE =
@@ -33,6 +31,15 @@ const southTampaFaqs = [
   },
 ];
 
+const southTampaArea = serviceAreas.find((area) => area.slug === "south-tampa");
+
+// One list: this page's own questions, then the rest from the shared data.
+// The shared same-day question is left out because the one above covers it.
+const allFaqs = [
+  ...southTampaFaqs,
+  ...(southTampaArea?.faq ?? []).filter((f) => !/same-day/i.test(f.question)),
+];
+
 /**
  * This page used to declare a second LocalBusiness here, under @id "#business",
  * alongside the site-wide one that ServiceAreaTemplate already renders through
@@ -52,7 +59,7 @@ const southTampaFaqs = [
 const southTampaSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: southTampaFaqs.map((f) => ({
+  mainEntity: allFaqs.map((f) => ({
     "@type": "Question",
     name: f.question,
     acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -73,57 +80,25 @@ const customHead = (
 );
 
 const SouthTampaFL = () => {
-  const southTampaArea = serviceAreas.find((area) => area.slug === "south-tampa");
-
   if (!southTampaArea) {
     return <div>Service area not found</div>;
   }
 
   return (
-    <>
-      <ServiceAreaTemplate area={southTampaArea} customHead={customHead} />
-
-      {/* Neighborhoods + ZIPs */}
-      <section className="py-12 bg-background border-t border-border">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <h2 className="text-2xl md:text-3xl font-anton text-heading-color mb-2 text-center">
+    <ServiceAreaTemplate area={{ ...southTampaArea, faq: allFaqs }} customHead={customHead}>
+      <section className="py-16">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 className="text-3xl font-anton text-heading-color mb-6 text-center">
             South Tampa Neighborhoods We Serve
           </h2>
-          <p className="text-muted-foreground text-center">
+          <p className="text-muted-foreground text-center leading-relaxed">
             Proudly serving Hyde Park, Palma Ceia, Davis Islands, Bayshore Beautiful,
             Ballast Point, Westshore and surrounding South Tampa communities, including
             ZIP codes 33606, 33609, 33611, 33616, and 33629.
           </p>
         </div>
       </section>
-
-      {/* Visible South Tampa FAQ */}
-      <section className="py-16 bg-muted/30 border-t border-border">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-3xl font-anton text-heading-color mb-8 text-center">
-            South Tampa Junk Removal: Frequently Asked Questions
-          </h2>
-          <Accordion type="single" collapsible className="space-y-3">
-            {southTampaFaqs.map((item, index) => (
-              <AccordionItem
-                key={index}
-                value={`stfaq-${index}`}
-                className="border border-border rounded-lg px-6 bg-background"
-              >
-                <AccordionTrigger className="text-left font-semibold py-5">
-                  <h3 className="text-lg font-semibold text-heading-color m-0">
-                    {item.question}
-                  </h3>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
-                  <SmsText>{item.answer}</SmsText>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-    </>
+    </ServiceAreaTemplate>
   );
 };
 

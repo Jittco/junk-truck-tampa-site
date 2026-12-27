@@ -1,9 +1,7 @@
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet-async";
-
-const Footer = lazy(() => import("@/components/Footer"));
 
 const TermsOfService = () => {
   return (
@@ -94,9 +92,7 @@ const TermsOfService = () => {
           </div>
         </div>
       </div>
-      <Suspense fallback={<div className="h-20" />}>
-        <Footer />
-      </Suspense>
+      <Footer />
     </div>
   );
 };

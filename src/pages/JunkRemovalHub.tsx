@@ -167,7 +167,7 @@ const JunkRemovalHub: React.FC = () => {
               <Button 
                 size="lg" 
                 variant="outline"
-                className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
                 onClick={() => window.open('tel:844-858-6546', '_self')}
               >
                 <Phone className="w-4 h-4 mr-2" />

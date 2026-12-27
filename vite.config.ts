@@ -14,7 +14,9 @@ export default defineConfig(({ mode }) => ({
     sourcemap: true,
     cssCodeSplit: true,
     modulePreload: true,
-    minify: "esbuild"
+    minify: "esbuild",
+    // Read, then deleted, by scripts/prerender.mjs.
+    manifest: true
   },
   esbuild: {
     target: "es2020",

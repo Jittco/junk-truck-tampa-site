@@ -151,7 +151,7 @@ const DumpsterRental = () => {
                 Call to Rent a Dumpster
               </a>
             </Button>
-            <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-foreground px-8 py-3 text-lg" asChild>
+            <Button size="lg" variant="outline" className="bg-transparent bg-transparent border-white text-white hover:bg-white hover:text-foreground px-8 py-3 text-lg" asChild>
               <a href={TEXT_HREF}>
                 Text for Dumpster Availability
               </a>

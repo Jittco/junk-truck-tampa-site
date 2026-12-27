@@ -1,5 +1,5 @@
 /**
- * Build-time prerender of the HTML <head>.
+ * Build-time prerender of every page: the HTML <head> and the page content.
  *
  * WHY THIS EXISTS
  *
@@ -19,10 +19,13 @@
  * so /services/dumpster-rental/ now returns its own HTML with no change to the
  * URL and no change to the 124 redirect rules.
  *
- * The <body> is untouched — still an empty #root that React fills, exactly as
- * before. That keeps hydration risk at zero. It does mean AI crawlers that do
- * not run JavaScript still see an empty page body; fixing that is a separate,
- * larger job.
+ * The page's own content goes into #root the same way, so search and AI tools
+ * that do not run JavaScript can read it. In the browser React does not hydrate
+ * it: main.tsx loads the page's code, then replaces the content with an
+ * identical copy. That way a small mismatch can never break a page.
+ *
+ * Addresses with no page of their own (old links, typos) get app-shell.html,
+ * which has an empty #root, so they never flash the homepage.
  *
  * WHY HARVEST RATHER THAN RE-DECLARE
  *
@@ -110,7 +113,7 @@ async function readRoutes() {
 
   const componentToModule = new Map();
   const lazyPattern =
-    /(?:const|let)\s+(\w+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\(\s*["']([^"']+)["']\s*\)\s*\)/g;
+    /(?:const|let)\s+(\w+)\s*=\s*preloadable\(\s*\(\)\s*=>\s*import\(\s*["']([^"']+)["']\s*\)\s*\)/g;
   for (const m of src.matchAll(lazyPattern)) {
     componentToModule.set(m[1], m[2]);
   }
@@ -161,6 +164,28 @@ function canonicalFor(routePath) {
   return routePath === "/" ? SITE_ORIGIN + "/" : SITE_ORIGIN + routePath;
 }
 
+/**
+ * Makes rendered page content safe to ship as plain HTML.
+ */
+async function finishBody(body, assets) {
+  // Images are named after their source files here; the site needs the built names.
+  const missing = [];
+  const sources = new Set(body.match(/\/src\/assets\/[^"'\s,)&]+/g) || []);
+  for (const src of [...sources].sort((a, b) => b.length - a.length)) {
+    const built = assets[src.slice(1)];
+    if (built) body = body.replaceAll(src, "/" + built.file);
+    else missing.push(src);
+  }
+  if (missing.length) throw new Error("no built file for " + missing.join(", "));
+
+  return (
+    body
+      // React loads maps and forms when it starts. Loading them here too would
+      // fetch each one twice.
+      .replace(/(<iframe[^>]*?)\ssrc="[^"]*"/gi, "$1")
+  );
+}
+
 async function renderHead(ctx, route) {
   const { vite, React, ReactDOMServer, Helmet, Router, ReactQuery } = ctx;
 
@@ -169,6 +194,8 @@ async function renderHead(ctx, route) {
   if (!Page) {
     throw new Error(route.module + " has no default-exported component");
   }
+
+  if (Page.preload) await Page.preload();
 
   const context = {};
   const client = new ReactQuery.QueryClient({
@@ -189,10 +216,11 @@ async function renderHead(ctx, route) {
     )
   );
 
-  ReactDOMServer.renderToStaticMarkup(tree);
+  const body = ReactDOMServer.renderToStaticMarkup(tree);
 
   const helmet = context.helmet;
   return {
+    body: await finishBody(body, ctx.assets),
     title: helmet && helmet.title ? helmet.title.toString() : "",
     meta: helmet && helmet.meta ? helmet.meta.toString() : "",
     link: helmet && helmet.link ? helmet.link.toString() : "",
@@ -336,10 +364,16 @@ function buildHtml(template, route, head) {
     .filter(Boolean)
     .join("\n    ");
 
+  html = html.replace(
+    '<div id="root"></div>',
+    () => '<div id="root">' + head.body + "</div>"
+  );
+
   return {
     // A function, not a string: in a replacement string "$$" means a single
     // "$", which was turning the "$$" price range in the schema into "$".
     html: html.replace("</head>", () => "  " + injected + "\n  </head>"),
+    body: head.body,
     title,
     description,
     canonical,
@@ -357,6 +391,8 @@ function outputFileFor(routePath) {
 /* ------------------------------------------------------------------ */
 async function main() {
   installDom();
+  // Read by the accordion, so closed FAQ answers are included.
+  globalThis.__PRERENDER__ = true;
 
   const vite = await createServer({
     root: ROOT,
@@ -396,6 +432,12 @@ async function main() {
     ReactQuery: await import("@tanstack/react-query"),
   };
 
+  const manifestDir = path.join(DIST, ".vite");
+  ctx.assets = JSON.parse(
+    await fs.readFile(path.join(manifestDir, "manifest.json"), "utf8")
+  );
+  await fs.rm(manifestDir, { recursive: true });
+
   const routes = await readRoutes();
   const template = await fs.readFile(path.join(DIST, "index.html"), "utf8");
 
@@ -409,6 +451,10 @@ async function main() {
       const outFile = outputFileFor(route.path);
       await fs.mkdir(path.dirname(outFile), { recursive: true });
       await fs.writeFile(outFile, built.html, "utf8");
+      if (route.path === "/") {
+        const shell = buildHtml(template, route, { ...head, body: "" });
+        await fs.writeFile(path.join(DIST, "app-shell.html"), shell.html, "utf8");
+      }
       results.push(Object.assign({ route: route.path, outFile }, built));
     } catch (err) {
       failures.push({ route: route.path, error: (err && err.message) || String(err) });
@@ -428,6 +474,9 @@ async function main() {
     (r) => r.title === FALLBACK_TITLE && r.route !== "/"
   );
   const withFaq = results.filter((r) => /"@type"\s*:\s*"FAQPage"/.test(r.schema));
+  const words = (r) =>
+    r.body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const thin = results.filter((r) => words(r) < 150);
   const noCanonicalSource = results.filter((r) => !r.canonical);
 
   console.log("\nPrerendered " + results.length + "/" + routes.length + " routes");
@@ -449,6 +498,11 @@ async function main() {
   if (duplicateTitles.length) {
     console.log("\n  !! duplicate titles:");
     for (const e of duplicateTitles) console.log("     " + e[1] + "x  " + e[0]);
+    process.exitCode = 1;
+  }
+  if (thin.length) {
+    console.log("\n  !! almost no page text in the HTML:");
+    for (const r of thin) console.log("     " + words(r) + " words  " + r.route);
     process.exitCode = 1;
   }
   if (noCanonicalSource.length) {

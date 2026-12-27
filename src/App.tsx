@@ -1,65 +1,58 @@
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, createRoutesFromElements, matchRoutes } from "react-router-dom";
+import { preloadable } from "@/lib/preloadable";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
 import RedirectComponent from "./components/RedirectComponent";
 
 // Lazy-load all non-homepage routes for code splitting
-const Services = lazy(() => import("./pages/Services"));
-const ServicesHub = lazy(() => import("./pages/ServicesHub"));
-const ResidentialJunkRemoval = lazy(() => import("./pages/ResidentialJunkRemoval"));
-const CommercialJunkRemoval = lazy(() => import("./pages/CommercialJunkRemoval"));
-const DemolitionServices = lazy(() => import("./pages/DemolitionServices"));
-const DumpsterRental = lazy(() => import("./pages/DumpsterRental"));
-const Pricing = lazy(() => import("./pages/Pricing"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const ResidentialJunkRemovalService = lazy(() => import("./pages/ResidentialJunkRemovalService"));
-const CommercialJunkRemovalService = lazy(() => import("./pages/CommercialJunkRemovalService"));
-const ApplianceRemovalService = lazy(() => import("./pages/ApplianceRemovalService"));
-const CleanOutService = lazy(() => import("./pages/CleanOutService"));
-const GarageCleanOutService = lazy(() => import("./pages/GarageCleanOutService"));
-const EstateCleanOutService = lazy(() => import("./pages/EstateCleanOutService"));
-const FurnitureRemovalService = lazy(() => import("./pages/FurnitureRemovalService"));
-const CouchDisposalService = lazy(() => import("./pages/CouchDisposalService"));
-const HotTubRemovalService = lazy(() => import("./pages/HotTubRemovalService"));
-const YardWasteRemovalService = lazy(() => import("./pages/YardWasteRemovalService"));
-const ShedRemovalService = lazy(() => import("./pages/ShedRemovalService"));
-const PlaysetRemovalService = lazy(() => import("./pages/PlaysetRemovalService"));
-const HoarderCleanupService = lazy(() => import("./pages/HoarderCleanupService"));
-const HomelessEncampmentCleanupService = lazy(() => import("./pages/HomelessEncampmentCleanupService"));
-const JunkRemovalHub = lazy(() => import("./pages/JunkRemovalHub"));
-const ServiceAreaHub = lazy(() => import("./pages/ServiceAreaHub"));
-const BrandonFL = lazy(() => import("./pages/serviceAreas/BrandonFL"));
-const CarrollwoodFL = lazy(() => import("./pages/serviceAreas/CarrollwoodFL"));
-const TempleTerraceFL = lazy(() => import("./pages/serviceAreas/TempleTerraceFL"));
-const SouthTampaFL = lazy(() => import("./pages/serviceAreas/SouthTampaFL"));
-const TownNCountryFL = lazy(() => import("./pages/serviceAreas/TownNCountryFL"));
-const RiverviewFL = lazy(() => import("./pages/serviceAreas/RiverviewFL"));
-const ValricoFL = lazy(() => import("./pages/serviceAreas/ValricoFL"));
-const ApolloBeachFL = lazy(() => import("./pages/serviceAreas/ApolloBeachFL"));
-const OurStory = lazy(() => import("./pages/OurStory"));
-const Partners = lazy(() => import("./pages/Partners"));
-const FAQPage = lazy(() => import("./pages/FAQPage"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
-const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const Services = preloadable(() => import("./pages/Services"));
+const ServicesHub = preloadable(() => import("./pages/ServicesHub"));
+const ResidentialJunkRemoval = preloadable(() => import("./pages/ResidentialJunkRemoval"));
+const CommercialJunkRemoval = preloadable(() => import("./pages/CommercialJunkRemoval"));
+const DemolitionServices = preloadable(() => import("./pages/DemolitionServices"));
+const DumpsterRental = preloadable(() => import("./pages/DumpsterRental"));
+const Pricing = preloadable(() => import("./pages/Pricing"));
+const NotFound = preloadable(() => import("./pages/NotFound"));
+const ResidentialJunkRemovalService = preloadable(() => import("./pages/ResidentialJunkRemovalService"));
+const CommercialJunkRemovalService = preloadable(() => import("./pages/CommercialJunkRemovalService"));
+const ApplianceRemovalService = preloadable(() => import("./pages/ApplianceRemovalService"));
+const CleanOutService = preloadable(() => import("./pages/CleanOutService"));
+const GarageCleanOutService = preloadable(() => import("./pages/GarageCleanOutService"));
+const EstateCleanOutService = preloadable(() => import("./pages/EstateCleanOutService"));
+const FurnitureRemovalService = preloadable(() => import("./pages/FurnitureRemovalService"));
+const CouchDisposalService = preloadable(() => import("./pages/CouchDisposalService"));
+const HotTubRemovalService = preloadable(() => import("./pages/HotTubRemovalService"));
+const YardWasteRemovalService = preloadable(() => import("./pages/YardWasteRemovalService"));
+const ShedRemovalService = preloadable(() => import("./pages/ShedRemovalService"));
+const PlaysetRemovalService = preloadable(() => import("./pages/PlaysetRemovalService"));
+const HoarderCleanupService = preloadable(() => import("./pages/HoarderCleanupService"));
+const HomelessEncampmentCleanupService = preloadable(() => import("./pages/HomelessEncampmentCleanupService"));
+const JunkRemovalHub = preloadable(() => import("./pages/JunkRemovalHub"));
+const ServiceAreaHub = preloadable(() => import("./pages/ServiceAreaHub"));
+const BrandonFL = preloadable(() => import("./pages/serviceAreas/BrandonFL"));
+const CarrollwoodFL = preloadable(() => import("./pages/serviceAreas/CarrollwoodFL"));
+const TempleTerraceFL = preloadable(() => import("./pages/serviceAreas/TempleTerraceFL"));
+const SouthTampaFL = preloadable(() => import("./pages/serviceAreas/SouthTampaFL"));
+const TownNCountryFL = preloadable(() => import("./pages/serviceAreas/TownNCountryFL"));
+const RiverviewFL = preloadable(() => import("./pages/serviceAreas/RiverviewFL"));
+const ValricoFL = preloadable(() => import("./pages/serviceAreas/ValricoFL"));
+const ApolloBeachFL = preloadable(() => import("./pages/serviceAreas/ApolloBeachFL"));
+const OurStory = preloadable(() => import("./pages/OurStory"));
+const Partners = preloadable(() => import("./pages/Partners"));
+const FAQPage = preloadable(() => import("./pages/FAQPage"));
+const PrivacyPolicy = preloadable(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = preloadable(() => import("./pages/TermsOfService"));
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <HelmetProvider>
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Suspense fallback={<div className="min-h-screen" />}>
-        <Routes>
+const pages = (
+  <>
           <Route path="/" element={<Index />} />
           <Route path="/our-story" element={<OurStory />} />
           <Route path="/partners" element={<Partners />} />
@@ -201,6 +194,27 @@ const App = () => (
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
+  </>
+);
+
+/** Loads the code for the page at this address, before the first render. */
+export async function preloadRoute(pathname: string) {
+  const match = matchRoutes(createRoutesFromElements(pages), pathname)?.pop();
+  const element = match?.route.element as { type?: { preload?: () => Promise<void> } } | undefined;
+  await element?.type?.preload?.();
+}
+
+const App = () => (
+  <HelmetProvider>
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <ScrollToTop />
+        <Suspense fallback={<div className="min-h-screen" />}>
+        <Routes>
+          {pages}
         </Routes>
         </Suspense>
       </BrowserRouter>

@@ -1,3 +1,4 @@
+import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Clock, CheckCircle, Users, Award, Leaf, Star, ChevronRight, Home } from "lucide-react";
@@ -14,6 +15,8 @@ import { residentialServices } from "@/data/services";
 interface ServiceAreaTemplateProps {
   area: ServiceArea;
   customHead?: React.ReactNode;
+  /** Extra section, shown just above the FAQ. */
+  children?: React.ReactNode;
 }
 
 
@@ -22,7 +25,7 @@ const PHONE_TEL = "tel:+18448586546";
 const BOOK_URL =
   "https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae";
 
-const ServiceAreaTemplate = ({ area, customHead }: ServiceAreaTemplateProps) => {
+const ServiceAreaTemplate = ({ area, customHead, children }: ServiceAreaTemplateProps) => {
   const url = `https://www.junkinthetruckco.com/service-areas/${area.slug}-${area.state.toLowerCase()}/`;
   const pageTitle = area.metaTitle ?? `Junk Removal in ${area.name}, ${area.state}`;
   const metaDescription =
@@ -348,6 +351,8 @@ const ServiceAreaTemplate = ({ area, customHead }: ServiceAreaTemplateProps) => 
           </div>
         </section>
 
+        {children}
+
         {/* FAQ */}
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -358,7 +363,7 @@ const ServiceAreaTemplate = ({ area, customHead }: ServiceAreaTemplateProps) => 
               {area.faq.map((item, index) => (
                 <AccordionItem key={index} value={`f-${index}`} className="border border-border rounded-lg px-6">
                   <AccordionTrigger className="text-left font-semibold py-5">{item.question}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">{item.answer}</AccordionContent>
+                  <AccordionContent className="text-muted-foreground pb-5 leading-relaxed"><SmsText>{item.answer}</SmsText></AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

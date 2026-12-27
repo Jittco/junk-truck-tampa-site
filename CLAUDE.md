@@ -59,11 +59,11 @@ site now uses `react-helmet-async`.)
 
 The script renders each of the 33 real routes in Node, harvests what
 react-helmet-async would put in the head, and writes `dist/<route>/index.html`
-with that head baked in. Vercel serves a matching static file *before* it
+with that head and the page's own text baked in. Vercel serves a matching static file *before* it
 applies the rewrite, so this changes no URLs and touches none of the 124
 redirects.
 
-Two things to know:
+Three things to know:
 
 - **It fails the build on purpose.** If a route stops rendering, loses its
   title, or two pages end up with the same title, the script exits non-zero and
@@ -72,6 +72,11 @@ Two things to know:
 - **Metadata is harvested, never re-declared.** Page titles and descriptions
   still live in each page's `<Helmet>` and in the data files. The prerender
   reads them. Do not add a second list of titles somewhere — they would drift.
+
+- **Page text is in the HTML for search and AI tools.** The browser then swaps in
+  the live version without a flicker. That depends on `preloadable()` in
+  `src/lib/preloadable.tsx`: use it, not `React.lazy`, for pages and page
+  sections. Old or mistyped addresses get `app-shell.html`, an empty page.
 
 To check the output yourself after a build:
 
@@ -161,6 +166,9 @@ in December 2026. Only publish a job, customer or result Carlos has confirmed.
 five South Tampa neighborhood pages were removed in December 2026: made-up claims
 and no search clicks. Their URLs redirect to the main service pages and the South
 Tampa page. Do not recreate them.
+
+**No biohazard work.** The crew is not trained for needles, human waste, or bodily
+fluids, and does not sanitize (Carlos, December 2026). Never claim it anywhere.
 
 **Licensed and insured. NOT bonded.** Do not let a city-page template or any
 other copy reintroduce a bonded claim.

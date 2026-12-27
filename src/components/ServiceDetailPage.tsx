@@ -539,7 +539,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               <Button size="lg" variant="secondary" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
                 Book Online in 60 Seconds
               </Button>
-              <Button size="lg" variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" onClick={() => window.open('tel:844-858-6546', '_self')}>
+              <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" onClick={() => window.open('tel:844-858-6546', '_self')}>
                 <Phone className="w-4 h-4 mr-2" />
                 Call 844-858-6546
               </Button>
