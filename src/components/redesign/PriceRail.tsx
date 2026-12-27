@@ -43,7 +43,7 @@ const PriceRail = () => (
     </div>
 
     <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
-      <BrandButton href={buildTelHref(VOICE_PHONE)}>Get your number now</BrandButton>
+      <BrandButton href={buildTelHref(VOICE_PHONE)}>Get my free quote</BrandButton>
       <p className="text-base text-hero-muted">
         Free estimate. No obligation. Most quotes take under two minutes on the
         phone.
