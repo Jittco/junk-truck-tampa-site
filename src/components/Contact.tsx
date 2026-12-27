@@ -1,29 +1,31 @@
-import { Button } from "@/components/ui/button";
-const Contact = () => {
-  return <section className="py-16 md:py-24 bg-white">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-anton mb-6 text-foreground">
-            Book Your Service Online
-          </h2>
-          <p className="text-lg text-foreground max-w-3xl mx-auto leading-relaxed mb-8">
-            Fast, easy scheduling in seconds. Fill out the form below or call us at{" "}
-            <a href="tel:844-858-6546" className="font-semibold hover:text-primary transition-colors">
-              844-858-6546
-            </a>.
-          </p>
-          
-          {/* Sticky CTA Button */}
-          <Button size="lg" className="bg-cta-green hover:bg-cta-green-hover text-white font-semibold mb-8" asChild>
-            <a href="#hcp-lead-iframe">📅 Request a Free Quote</a>
-          </Button>
-        </div>
+import { CalendarDays } from "lucide-react";
+import { BrandButton, Section, SectionHeading, inlineLink } from "@/components/redesign/brand";
 
-        {/* Housecall Pro Form */}
-        <div className="w-full">
-          <iframe id="hcp-lead-iframe" src="https://book.housecallpro.com/lead-form/Junk-in-the-Truck-Co-Junk-Removal/b44873c13a744f49a3fa39fa83e5fa88" className="border-0 w-full min-h-[750px] md:min-h-[750px]" loading="lazy" scrolling="yes" title="Book Junk Removal Service" />
-        </div>
-      </div>
-    </section>;
-};
+const Contact = () => (
+  <Section tone="sand">
+    <SectionHeading title="Book Your Service Online">
+      <p>
+        Fast, easy scheduling in seconds. Fill out the form below or call us at{" "}
+        <a href="tel:844-858-6546" className={`text-hero-bg ${inlineLink}`}>
+          844-858-6546
+        </a>.
+      </p>
+      <BrandButton href="#hcp-lead-iframe" className="mt-6 w-full sm:w-auto">
+        <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
+        Request a Free Quote
+      </BrandButton>
+    </SectionHeading>
+
+    {/* Housecall Pro Form */}
+    <iframe
+      id="hcp-lead-iframe"
+      src="https://book.housecallpro.com/lead-form/Junk-in-the-Truck-Co-Junk-Removal/b44873c13a744f49a3fa39fa83e5fa88"
+      className="block min-h-[750px] w-full scroll-mt-32 rounded-xl border-0 bg-white"
+      loading="lazy"
+      scrolling="yes"
+      title="Book Junk Removal Service"
+    />
+  </Section>
+);
+
 export default Contact;

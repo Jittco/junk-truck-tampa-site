@@ -1,4 +1,5 @@
 import SmsText from "@/components/SmsText";
+import { Section, SectionHeading } from "@/components/redesign/brand";
 import {
   Accordion,
   AccordionContent,
@@ -7,35 +8,27 @@ import {
 } from "@/components/ui/accordion";
 import { homepageFaqs } from "@/data/homepageFaqs";
 
-const FAQ = () => {
-  return (
-    <section className="py-16 md:py-24 bg-white">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-anton mb-6 text-foreground">
-            Tampa Junk Removal FAQs
-          </h2>
-        </div>
+const FAQ = () => (
+  <Section tone="paper">
+    <SectionHeading title="Tampa Junk Removal FAQs" />
 
-        <Accordion type="single" collapsible className="w-full space-y-4">
-          {homepageFaqs.map((faq, index) => (
-            <AccordionItem
-              key={index}
-              value={`item-${index}`}
-              className="border border-border rounded-lg px-6"
-            >
-              <AccordionTrigger className="text-left text-foreground hover:no-underline py-6 font-normal">
-                <h3 className="text-lg font-semibold m-0">{faq.question}</h3>
-              </AccordionTrigger>
-              <AccordionContent className="text-foreground pb-6 font-inter">
-                <SmsText>{faq.answer}</SmsText>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    </section>
-  );
-};
+    <Accordion type="single" collapsible className="w-full border-t-2 border-hero-bg">
+      {homepageFaqs.map((faq, index) => (
+        <AccordionItem
+          key={faq.question}
+          value={`item-${index}`}
+          className="border-b border-hero-bg/20"
+        >
+          <AccordionTrigger className="gap-6 py-5 text-left hover:text-hero-banner hover:no-underline">
+            <h3 className="m-0 font-inter text-lg font-bold sm:text-xl">{faq.question}</h3>
+          </AccordionTrigger>
+          <AccordionContent className="max-w-3xl pb-6 text-base leading-relaxed text-hero-muted sm:text-lg">
+            <SmsText>{faq.answer}</SmsText>
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  </Section>
+);
 
 export default FAQ;

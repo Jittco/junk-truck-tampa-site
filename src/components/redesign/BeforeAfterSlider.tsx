@@ -1,21 +1,16 @@
 import { useCallback, useRef, useState } from "react";
+import { cardTitle } from "./brand";
 
 interface BeforeAfterSliderProps {
   before: string;
   after: string;
   alt: string;
-  /** Short label for the job, e.g. "Two-car garage · South Tampa" */
-  caption: string;
-  /** How long the job took, e.g. "3 hours" */
-  duration?: string;
+  title: string;
+  detail: string;
 }
 
 /**
- * Draggable before/after comparison.
- *
- * The existing BeforeAfter component puts these pairs in a carousel, which
- * shows one state at a time and asks the visitor to remember the other. For
- * junk removal the transformation IS the product, so the two states need to be
+ * Draggable before/after comparison. For junk removal the transformation IS the product, so the two states need to be
  * in the same frame at the same moment. Dragging the handle is also the single
  * most engaging thing on the page — it invites a hand.
  *
@@ -25,8 +20,8 @@ const BeforeAfterSlider = ({
   before,
   after,
   alt,
-  caption,
-  duration,
+  title,
+  detail,
 }: BeforeAfterSliderProps) => {
   const [pct, setPct] = useState(55);
   const [dragging, setDragging] = useState(false);
@@ -75,7 +70,7 @@ const BeforeAfterSlider = ({
     <figure className="group">
       <div
         ref={frameRef}
-        className="relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden bg-ink-900 md:aspect-[16/10]"
+        className="relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden rounded-xl bg-hero-bg md:aspect-[16/10]"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -107,10 +102,10 @@ const BeforeAfterSlider = ({
           />
         </div>
 
-        <span className="pointer-events-none absolute left-4 top-4 bg-ink-900/85 px-3 py-1 font-display text-xs uppercase tracking-[0.18em] text-sand-50">
+        <span className="pointer-events-none absolute left-4 top-4 rounded-md bg-hero-bg px-3 py-1.5 font-hero text-xs font-black uppercase italic text-hero-text">
           Before
         </span>
-        <span className="pointer-events-none absolute right-4 top-4 bg-brand-green px-3 py-1 font-display text-xs uppercase tracking-[0.18em] text-ink-900">
+        <span className="pointer-events-none absolute right-4 top-4 rounded-md bg-hero-cta px-3 py-1.5 font-hero text-xs font-black uppercase italic text-hero-bg">
           After
         </span>
 
@@ -123,13 +118,13 @@ const BeforeAfterSlider = ({
           aria-valuemax={100}
           aria-valuenow={Math.round(pct)}
           onKeyDown={onKeyDown}
-          className="absolute inset-y-0 z-10 w-1 -translate-x-1/2 bg-sand-50 shadow-[0_0_0_1px_rgba(26,22,20,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+          className="absolute inset-y-0 z-10 w-1 -translate-x-1/2 bg-hero-paper shadow-[0_0_0_1px_rgba(26,22,20,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-orange"
           style={{ left: `${pct}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sand-50 shadow-lg transition-transform duration-200 ease-out group-hover:scale-105">
+          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-hero-paper shadow-lg transition-transform duration-200 ease-out group-hover:scale-105">
             <svg
               viewBox="0 0 24 24"
-              className="h-5 w-5 text-ink-900"
+              className="h-5 w-5 text-hero-bg"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.5"
@@ -143,13 +138,9 @@ const BeforeAfterSlider = ({
         </div>
       </div>
 
-      <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink-900/15 pt-3">
-        <span className="font-display text-sm uppercase tracking-[0.14em] text-ink-900">
-          {caption}
-        </span>
-        {duration && (
-          <span className="text-sm text-ink-500">Cleared in {duration}</span>
-        )}
+      <figcaption className="mt-4">
+        <h3 className={cardTitle}>{title}</h3>
+        <p className="mt-1 text-base text-hero-muted">{detail}</p>
       </figcaption>
     </figure>
   );

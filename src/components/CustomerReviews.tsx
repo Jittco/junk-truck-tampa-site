@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ReviewRating, Section, SectionHeading } from "@/components/redesign/brand";
 
 const CustomerReviews = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -36,20 +37,16 @@ const CustomerReviews = () => {
   }, []);
 
   return (
-    <section className="py-16 md:py-20" style={{ backgroundColor: '#f9f9f9' }}>
-      <div className="container mx-auto px-4 max-w-6xl text-center">
-        <h2 className="text-3xl md:text-4xl font-anton mb-4" style={{ color: '#444444' }}>
-          5-Star Junk Removal in Tampa Bay — Verified Customer Reviews
-        </h2>
-        <p className="font-inter text-lg mb-12 max-w-3xl mx-auto" style={{ color: '#444444' }}>
-          Real reviews from homeowners, contractors, and businesses across Tampa Bay.
-        </p>
-        
-        <div ref={containerRef} className="max-w-4xl mx-auto" id="trustindex-widget">
-          {/* TrustIndex widget will be loaded here */}
-        </div>
+    <Section tone="sand">
+      <SectionHeading title="5-Star Junk Removal in Tampa Bay — Verified Customer Reviews">
+        <ReviewRating className="mb-4 text-hero-bg" />
+        <p>Real reviews from homeowners, contractors, and businesses across Tampa Bay.</p>
+      </SectionHeading>
+
+      <div ref={containerRef} id="trustindex-widget">
+        {/* TrustIndex widget will be loaded here */}
       </div>
-    </section>
+    </Section>
   );
 };
 

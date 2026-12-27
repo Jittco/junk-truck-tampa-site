@@ -1,4 +1,5 @@
 import BeforeAfterSlider from "./BeforeAfterSlider";
+import { Section, SectionHeading } from "./brand";
 import garageBefore from "@/assets/garage-before.jpg";
 import garageAfter from "@/assets/generated/garage-after-matched.jpg";
 import yardBefore from "@/assets/yard-before.jpg";
@@ -28,75 +29,58 @@ const JOBS = [
     before: garageBefore,
     after: garageAfter,
     alt: "Two-car garage cleanout",
-    caption: "Two-car garage · Tampa",
-    duration: "3 hours",
+    title: "Garage Cleanout",
+    detail: "Clean, open space ready to use again",
   },
   {
     before: yardBefore,
     after: yardAfter,
     alt: "Yard debris haul-off",
-    caption: "Yard debris · Brandon",
-    duration: "half a day",
+    title: "Yard Debris Removal",
+    detail: "Branches and debris cleared away",
   },
   {
     before: shedBefore,
     after: shedAfter,
     alt: "Backyard shed demolition and removal",
-    caption: "Shed teardown · Riverview",
-    duration: "one visit",
+    title: "Shed Demolition",
+    detail: "Complete demolition and site cleanup",
   },
 ];
 
 /**
- * Before/after proof.
+ * Before/after. The only one on the page: a second carousel of the same three
+ * pairs used to sit further down and was merged into this.
  *
- * Moved high on the page on purpose. For junk removal the transformation is
- * the entire product, and photographic proof outperforms any amount of copy
- * about being licensed and insured. The existing site buries these below four
- * sections of text and hides them in a carousel.
- *
- * The first pair is given the full width because one convincing image beats
- * three small ones; the remaining two sit in a row underneath.
+ * The first pair gets the full width because one convincing image beats three
+ * small ones; the other two sit in a row underneath.
  */
 const ProofSection = () => {
   const [lead, ...rest] = JOBS;
 
   return (
-    <section className="bg-sand-100 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-3 font-display text-[0.7rem] uppercase tracking-[0.3em] text-brand-orange">
-              <span className="h-px w-8 bg-brand-orange" aria-hidden="true" />
-              Real jobs, real crews
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2rem,5vw,3.5rem)] uppercase leading-[0.95] text-ink-900">
-              Drag it. That&apos;s
-              <br className="hidden sm:block" /> the whole pitch.
-            </h2>
-          </div>
-          {/* Copy describes the SERVICE, not the provenance of the photographs.
-              The earlier draft claimed these were jobs the crew cleared, which
-              was not true and is not a claim worth making on a real
-              contractor's site. */}
-          <p className="max-w-sm text-ink-500">
-            Same spot, same angle, junk gone. Drag the handle on any of them to
-            see what a cleared garage, yard or teardown actually looks like when
-            we&apos;re done.
-          </p>
-        </div>
+    <Section tone="sand">
+      <SectionHeading
+        eyebrow="Before & after"
+        title="Imagine your space without the junk."
+      >
+        {/* Copy describes the service, not the provenance of the photographs. */}
+        <p>
+          Garage, yard or full teardown — we clear it out so you can take back
+          your space. Drag the handle to see the difference.
+        </p>
+      </SectionHeading>
 
-        <div className="mt-14">
-          <BeforeAfterSlider {...lead} />
-        </div>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          {rest.map((job) => (
-            <BeforeAfterSlider key={job.caption} {...job} />
-          ))}
-        </div>
+      <BeforeAfterSlider {...lead} />
+      <div className="mt-10 grid gap-10 md:grid-cols-2">
+        {rest.map((job) => (
+          <BeforeAfterSlider key={job.title} {...job} />
+        ))}
       </div>
-    </section>
+      <p className="mt-8 text-sm text-hero-muted">
+        Images illustrate the service.
+      </p>
+    </Section>
   );
 };
 

@@ -1,49 +1,30 @@
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import YouTubeLite from './YouTubeLite';
+import { BrandButton, Section, SectionHeading } from "@/components/redesign/brand";
+import YouTubeLite from "./YouTubeLite";
 
-const BrandStory = () => {
-  return (
-    <section className="py-16 md:py-20 bg-background">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-anton mb-6 text-foreground">
-            Brand Story: Junk in the Truck Co.
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            Learn who we are, why we serve, and what makes us Tampa Bay's trusted junk removal company. Get to know our journey, our values, and what you can expect when you work with Junk in the Truck Co. Watch our short brand video to see how we combine hard work, integrity, and faith-driven service to make junk removal stress-free.
-          </p>
-        </div>
+const BrandStory = () => (
+  <Section tone="sand">
+    <SectionHeading title="Brand Story: Junk in the Truck Co.">
+      <p>
+        Learn who we are, why we serve, and what makes us Tampa Bay's trusted junk removal company. Get to know our journey, our values, and what you can expect when you work with Junk in the Truck Co. Watch our short brand video to see how we combine hard work, integrity, and faith-driven service to make junk removal stress-free.
+      </p>
+    </SectionHeading>
 
-        {/* YouTube Video Embed */}
-        <div className="mb-12 max-w-4xl mx-auto">
-          <YouTubeLite 
-            id="e52h_dQO0R4" 
-            title="Junk in the Truck Co — Overview" 
-          />
-        </div>
-
-        {/* Story Excerpt */}
-        <div className="text-center mb-8 max-w-3xl mx-auto">
-          <p className="text-lg text-muted-foreground italic leading-relaxed font-light">
-            "In 2019, our founder started Junk in the Truck Co. with just a Chevy S10 and a trailer — hauling away items for neighbors while working shifts at Barnes & Noble. What began as a side hustle quickly became a calling: to serve the community with integrity, fair pricing, and a helping hand."
-          </p>
-        </div>
-
-        {/* CTA Button */}
-        <div className="text-center">
-          <Button 
-            size="lg" 
-            className="px-8 py-4 text-lg font-semibold"
-            onClick={() => window.location.href = '/our-story'}
-          >
-            Learn More About Our Story
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
-        </div>
+    <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-7">
+        <YouTubeLite id="e52h_dQO0R4" title="Junk in the Truck Co — Overview" />
       </div>
-    </section>
-  );
-};
+      <div className="lg:col-span-5">
+        <blockquote className="text-lg font-medium leading-relaxed sm:text-xl">
+          "In 2019, our founder started Junk in the Truck Co. with just a Chevy S10 and a trailer — hauling away items for neighbors while working shifts at Barnes & Noble. What began as a side hustle quickly became a calling: to serve the community with integrity, fair pricing, and a helping hand."
+        </blockquote>
+        <BrandButton href="/our-story" className="mt-8 w-full sm:w-auto">
+          Learn More About Our Story
+          <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+        </BrandButton>
+      </div>
+    </div>
+  </Section>
+);
 
 export default BrandStory;

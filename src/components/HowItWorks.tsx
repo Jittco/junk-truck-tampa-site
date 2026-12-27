@@ -1,18 +1,16 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
+import { CalendarDays, Phone } from "lucide-react";
+import { BrandButton, Section, SectionHeading, cardTitle } from "@/components/redesign/brand";
 type HowItWorksProps = {
   step1Img: string; // book/schedule
   step2Img: string; // on-site estimate
   step3Img: string; // hauling/clean result
-  className?: string;
 };
 const BOOK_URL = "https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae";
 const PHONE = "844-858-6546";
 export default function HowItWorks({
   step1Img,
   step2Img,
-  step3Img,
-  className = ""
+  step3Img
 }: HowItWorksProps) {
   const steps = [{
     title: "Book Your Tampa Haul",
@@ -45,58 +43,57 @@ export default function HowItWorks({
       "telephone": PHONE
     }
   };
-  return <section className={`w-full py-12 md:py-16 lg:py-20 bg-background ${className}`} aria-labelledby="how-it-works-heading">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 id="how-it-works-heading" className="font-anton text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            3 Simple Steps to Professional Junk Removal in Tampa Bay
-          </h2>
+  return (
+    <Section tone="dark" labelledBy="how-it-works-heading">
+      <SectionHeading
+        dark
+        id="how-it-works-heading"
+        title="3 Simple Steps to Professional Junk Removal in Tampa Bay"
+      >
+        <p>
+          From residential cleanouts to commercial hauling across the Tampa Bay area, Junk in the Truck Co makes clearing clutter fast and stress-free. Our local crews provide reliable, eco-conscious junk removal on your schedule.
+        </p>
+      </SectionHeading>
 
-          <p className="font-inter text-lg text-foreground/80 max-w-2xl mx-auto">
-            From residential cleanouts to commercial hauling across the Tampa Bay area, Junk in the Truck Co makes clearing clutter fast and stress-free. Our local crews provide reliable, eco-conscious junk removal on your schedule.
-          </p>
+      <ol className="grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
+        {steps.map((step, idx) => (
+          <li key={step.title}>
+            <img
+              src={step.img}
+              alt={step.title}
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+              width="512"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            />
+            <p className="mt-5 text-sm font-semibold text-hero-accent">Step {idx + 1}</p>
+            <h3 className={`mt-1 ${cardTitle}`}>{step.title}</h3>
+            <p className="mt-2 text-base leading-relaxed text-hero-text/85">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-12 border-t border-hero-text/20 pt-10">
+        <p className={cardTitle}>Ready to get rid of your junk today?</p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <BrandButton href={`tel:${PHONE.replace(/[^0-9]/g, "")}`}>
+            <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+            Call Now Get a Quote in 60 Seconds
+          </BrandButton>
+          <BrandButton variant="outlineLight" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+            <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
+            Request Your Free Quote Online
+          </BrandButton>
         </div>
-
-        <ol className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12">
-          {steps.map((step, idx) => <li key={idx} className="flex flex-col items-center text-center">
-              <div className="rounded-full overflow-hidden shadow-sm ring-1 ring-border/20 mb-6">
-                <div className="h-[104px] w-[104px] lg:h-32 lg:w-32">
-                  <img src={step.img} alt={step.title} className="h-full w-full object-cover" width="400" height="300" loading={idx > 1 ? "lazy" : "eager"} decoding="async" />
-                </div>
-              </div>
-
-              <h3 className="font-anton text-xl md:text-2xl text-foreground mb-3">{step.title}</h3>
-              <p className="font-inter text-sm text-foreground/80 leading-relaxed mb-4">{step.desc}</p>
-
-              <span className="inline-flex items-center rounded-full border border-border/20 px-3 py-1 text-xs text-foreground/60 bg-background/50">
-                Step {idx + 1}
-              </span>
-            </li>)}
-        </ol>
-
-        <div className="text-center">
-          <p className="font-anton text-xl md:text-2xl text-foreground mb-6">
-            Ready to get rid of your junk today?
-          </p>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-4">
-            <div className="flex flex-col items-center">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href={`tel:${PHONE.replace(/[^0-9]/g, "")}`}>
-                  📞 Call Now Get a Quote in 60 Seconds
-                </a>
-              </Button>
-              <span className="font-inter text-xs text-foreground/60 mt-1">Fast response • No obligation</span>
-            </div>
-            <Button variant="outline" asChild size="lg" className="w-full sm:w-auto">
-              <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">📅 Request Your Free Quote Online</a>
-            </Button>
-          </div>
-          <p className="font-inter text-sm text-foreground/60">
-            Proudly serving: Tampa • St. Petersburg • Clearwater • Brandon • Riverview • Town 'n' Country • Westchase
-          </p>
-        </div>
-
-        <script type="application/ld+json">{JSON.stringify(howToJsonLd)}</script>
+        <p className="mt-5 text-base text-hero-text/85">
+          Fast response • No obligation
+          <br />
+          Proudly serving: Tampa • St. Petersburg • Clearwater • Brandon • Riverview • Town 'n' Country • Westchase
+        </p>
       </div>
-    </section>;
+
+      <script type="application/ld+json">{JSON.stringify(howToJsonLd)}</script>
+    </Section>
+  );
 }

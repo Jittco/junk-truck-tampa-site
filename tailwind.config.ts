@@ -27,7 +27,7 @@ export default {
 				// than which typeface it happens to be. Points at Anton, which is
 				// already loaded and already the site's display face.
 				'display': ['Anton', 'Impact', 'sans-serif'],
-				// Home hero only. Always pair with font-black italic: that is the
+				// Home page headlines and buttons. Always pair with font-black italic: that is the
 				// one cut of Montserrat the site ships.
 				'hero': ['Montserrat', 'Montserrat Fallback', 'Arial Black', 'sans-serif'],
 			},
@@ -61,7 +61,7 @@ export default {
 					green: '#18D13D',       // existing CTA green
 					'green-deep': '#12A82F',
 				},
-				// Home hero and site header.
+				// Home page, site header and footer.
 				hero: {
 					bg: '#141A16',      // deep charcoal: header, hero
 					text: '#F7F5EF',    // warm white
@@ -70,6 +70,10 @@ export default {
 					'cta-deep': '#1E9549',
 					banner: '#126B36',  // announcement bar
 					orange: '#E88B32',  // graphic accent only, never text or buttons
+					paper: '#F7F5EF',   // light section background
+					sand: '#ECE8DD',    // alternate light section background
+					muted: '#4A534C',   // secondary text on light backgrounds
+					gold: '#F5B52E',    // review stars only
 				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',

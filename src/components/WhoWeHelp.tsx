@@ -1,5 +1,5 @@
-import { Home, Building, Wrench, Key, Briefcase, Heart, Truck, MapPin, Hammer, TreePine, Users, Church } from "lucide-react";
-import { Button } from "./ui/button";
+import { Home, Building, Wrench, Key, Briefcase, Heart, Truck, MapPin, Hammer, TreePine, Church } from "lucide-react";
+import { BrandButton, Section, SectionHeading, cardTitle } from "@/components/redesign/brand";
 const WhoWeHelp = () => {
   const situations = [{
     icon: <Truck className="h-6 w-6" />,
@@ -42,75 +42,46 @@ const WhoWeHelp = () => {
     icon: <Church className="h-6 w-6" />,
     text: "Community organizations, churches & nonprofits"
   }];
-  return <section className="py-16 bg-[#222222]">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-anton mb-4 text-slate-50">
-            Who We Help in Tampa Bay & When We Can Help
-          </h2>
-          <p className="text-lg max-w-5xl mx-auto text-slate-50">
-            Whether you live in Tampa, St. Petersburg, Clearwater, or anywhere across Hillsborough and Pinellas County, Junk in the Truck Co. provides fast, reliable junk removal. From one-time cleanouts to ongoing property support, here are the most common people and situations we help every day.
-          </p>
-        </div>
+  const groups = [
+    { title: "Situations We Handle in Tampa Bay", items: situations },
+    { title: "Who Uses Our Junk Removal Services", items: whoUsesUs },
+  ];
+  return (
+    <Section tone="paper">
+      <SectionHeading title="Who We Help in Tampa Bay & When We Can Help">
+        <p>
+          Whether you live in Tampa, St. Petersburg, Clearwater, or anywhere across Hillsborough and Pinellas County, Junk in the Truck Co. provides fast, reliable junk removal. From one-time cleanouts to ongoing property support, here are the most common people and situations we help every day.
+        </p>
+      </SectionHeading>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-          {/* Situations We Handle */}
-          <div className="bg-card rounded-lg border p-6">
-            <div className="flex items-center mb-6">
-              <div className="bg-primary/10 p-2 rounded-full mr-3">
-                <Wrench className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="text-2xl font-normal text-foreground">Situations We Handle in Tampa Bay</h3>
-            </div>
-            
-            <div className="space-y-4">
-              {situations.map((situation, index) => <div key={index} className="flex items-start">
-                  <div className="text-primary mr-3 mt-0.5 flex-shrink-0">
-                    {situation.icon}
-                  </div>
-                  <span className="text-muted-foreground">{situation.text}</span>
-                </div>)}
-            </div>
+      <div className="grid gap-12 lg:grid-cols-2">
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h3 className={`border-b-2 border-hero-bg pb-4 ${cardTitle}`}>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item.text} className="flex items-start gap-4 border-b border-hero-bg/15 py-3.5 text-base leading-relaxed">
+                  <span className="shrink-0 text-hero-cta-deep" aria-hidden="true">{item.icon}</span>
+                  {item.text}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {/* Who Uses Our Services */}
-          <div className="bg-card rounded-lg border p-6">
-            <div className="flex items-center mb-6">
-              <div className="bg-primary/10 p-2 rounded-full mr-3">
-                <Users className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="text-2xl font-normal text-foreground">Who Uses Our Junk Removal Services</h3>
-            </div>
-            
-            <div className="space-y-4">
-              {whoUsesUs.map((user, index) => <div key={index} className="flex items-start">
-                  <div className="text-primary mr-3 mt-0.5 flex-shrink-0">
-                    {user.icon}
-                  </div>
-                  <span className="text-muted-foreground">{user.text}</span>
-                </div>)}
-            </div>
-          </div>
-        </div>
-
-        <div className="text-center mt-12">
-          <p className="text-lg mb-6 text-slate-50">
-            No matter where you are in Tampa Bay, if you've got junk — we've got the truck.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8">
-              <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
-                Book Junk Removal
-              </a>
-            </Button>
-            <Button variant="outline" size="lg" className="text-lg px-8">
-              <a href="tel:844-858-6546">
-                Call Us: 844-858-6546
-              </a>
-            </Button>
-          </div>
-        </div>
+        ))}
       </div>
-    </section>;
+
+      <p className="mt-10 text-base font-semibold sm:text-lg">
+        No matter where you are in Tampa Bay, if you've got junk — we've got the truck.
+      </p>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <BrandButton href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+          Book Junk Removal
+        </BrandButton>
+        <BrandButton variant="outline" href="tel:844-858-6546">
+          Call Us: 844-858-6546
+        </BrandButton>
+      </div>
+    </Section>
+  );
 };
 export default WhoWeHelp;

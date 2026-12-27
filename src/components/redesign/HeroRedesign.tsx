@@ -3,7 +3,8 @@ import TextPhotoButton from "./TextPhotoButton";
 import HeroVideo from "./HeroVideo";
 import heroMainImage from "@/assets/hero-main-page.webp";
 import heroPoster from "@/assets/hero-crew-poster.webp";
-import { VOICE_PHONE, REVIEW_PROOF, buildTelHref } from "@/config/hero";
+import { ReviewRating } from "./brand";
+import { VOICE_PHONE, buildTelHref } from "@/config/hero";
 
 const REASSURANCE = ["Free Quotes", "Upfront Pricing", "No Obligation"];
 
@@ -47,7 +48,7 @@ const HeroRedesign = () => {
       {/* Top padding clears the two-tier fixed nav (~128px). The old layout got
           this via pt-32 on <main>, which pushed the hero photo below the nav
           instead of letting it run behind it. */}
-      <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-36 sm:px-8 lg:pb-14 lg:pt-40">
+      <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-36 sm:px-8 lg:pb-20 lg:pt-44">
         <div className="max-w-3xl">
           <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-hero-text sm:text-sm">
             <span className="flex gap-1" aria-hidden="true">
@@ -66,13 +67,9 @@ const HeroRedesign = () => {
             Take your space back.
           </p>
 
-          <p className="mt-6 text-lg font-semibold leading-snug text-hero-text sm:text-xl">
-            Your space. Your choice.{" "}
-            <span className="block sm:inline">Our heavy lifting.</span>
-          </p>
-          <p className="mt-2 max-w-lg text-base leading-relaxed text-hero-text sm:text-lg">
-            You decide what goes. We handle the lifting, loading, hauling and
-            cleanup — all with upfront pricing.
+          <p className="mt-6 max-w-xl text-lg font-semibold leading-snug text-hero-text sm:text-xl">
+            You decide what goes. You approve the price.{" "}
+            <span className="sm:block">We handle the rest.</span>
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -100,20 +97,15 @@ const HeroRedesign = () => {
 
           {/* Proof sits with the text, not over the footage: the video ends on
               the verse painted on the truck, and a box there covered it. */}
-          <dl className="mt-7 flex max-w-md justify-between gap-4 border-t border-hero-text/25 pt-5 sm:justify-start sm:gap-10">
-            {[
-              { n: REVIEW_PROOF, l: "Google reviews" },
-              { n: "5.0", l: "Star average" },
-              { n: "Same day", l: "Most jobs" },
-            ].map((s) => (
-              <div key={s.l} className="flex flex-col-reverse">
-                <dt className="mt-1.5 text-xs text-hero-text/85 sm:text-sm">{s.l}</dt>
-                <dd className="whitespace-nowrap font-hero text-xl font-black italic leading-none text-hero-text sm:text-2xl">
-                  {s.n}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-7 flex max-w-md items-center gap-3 border-t min-[375px]:gap-4 border-hero-text/25 pt-5 text-hero-text sm:gap-8">
+            <ReviewRating />
+            <p className="border-l border-hero-text/25 pl-3 min-[375px]:pl-4 sm:pl-8">
+              <span className="block whitespace-nowrap font-hero text-base font-black min-[375px]:text-lg italic leading-none sm:text-2xl">
+                Same day
+              </span>
+              <span className="mt-1.5 block text-xs font-semibold sm:text-sm leading-none">Most jobs</span>
+            </p>
+          </div>
         </div>
       </div>
 

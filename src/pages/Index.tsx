@@ -20,7 +20,6 @@ import haulImg from "@/assets/how-it-works-haul.jpg";
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));
 const ServiceAreaSection = lazy(() => import("@/components/ServiceAreaSection"));
 const WhatWeTake = lazy(() => import("@/components/WhatWeTake"));
-const BeforeAfter = lazy(() => import("@/components/BeforeAfter"));
 const WhoWeHelp = lazy(() => import("@/components/WhoWeHelp"));
 const CustomerReviews = lazy(() => import("@/components/CustomerReviews"));
 const DumpsterVsJunkRemoval = lazy(() => import("@/components/DumpsterVsJunkRemoval"));
@@ -60,53 +59,50 @@ const Index = () => {
             below four sections of copy. */}
         <HeroRedesign />
         <PriceRail />
-        <Suspense fallback={<div className="h-96 bg-sand-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-96 bg-hero-sand animate-pulse" />}>
           <ProofSection />
         </Suspense>
         <TrustStrip />
         <Services />
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <HowItWorks
             step1Img={scheduleImg}
             step2Img={estimateImg}
             step3Img={haulImg}
           />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <CustomerReviews />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <ServiceAreaSection />
         </Suspense>
         
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <WhatWeTake />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
-          <BeforeAfter />
-        </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <WhoWeHelp />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <DumpsterVsJunkRemoval />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <WhyChooseUs />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <BrandStory />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <ChristianValues />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <FAQ />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <Contact />
         </Suspense>
-        <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Suspense fallback={<div className="h-20 bg-hero-sand animate-pulse" />}>
           <Footer />
         </Suspense>
       </main>

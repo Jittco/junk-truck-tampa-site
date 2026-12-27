@@ -9,8 +9,8 @@ new work matches what is already there instead of drifting.
 
 This is a family junk removal company, not a national franchise. The design
 should feel like a real local crew: warm, direct, a bit loud, never corporate.
-Bright green for action, orange from the truck logo, warm off-white paper rather
-than clinical white.
+Signature green for action, deep charcoal, orange from the truck logo as an
+accent, warm off-white paper rather than clinical white.
 
 The homepage is ordered around what an anxious customer actually wants to know,
 in order: **can you come today** (hero), **what will it cost** (price rail),
@@ -20,6 +20,24 @@ sit below four sections of marketing copy. They do not any more. Keep that order
 ## Colour
 
 Defined in `tailwind.config.ts` and `src/index.css`.
+
+**Home page, header and footer: the `hero-*` tokens.** The owner approved this
+palette and wants the whole home page to use it.
+
+| Token | Hex | Use |
+|---|---|---|
+| `hero-bg` | `#141A16` | Charcoal: hero, dark sections, footer, text on light. |
+| `hero-text` / `hero-paper` | `#F7F5EF` | Warm white: text on dark, light sections. |
+| `hero-sand` | `#ECE8DD` | Alternate light section. |
+| `hero-muted` | `#4A534C` | Secondary text on light. |
+| `hero-cta` | `#23A954` | Primary buttons, with charcoal text. |
+| `hero-accent` | `#53D76C` | Bright green, on charcoal only. |
+| `hero-banner` | `#126B36` | Announcement bar, trust band, prices and links on light. |
+| `hero-orange` | `#E88B32` | Graphic accent only: slashes, rules. Never text or buttons. |
+| `hero-gold` | `#F5B52E` | Review stars only. |
+
+**Other pages** still use the older palette below. Do not bring it back to the
+home page, neon `#18D13D` and Anton in particular.
 
 **Brand**
 
@@ -57,7 +75,8 @@ at a glance. Do not use it anywhere else.
 
 | Role | Typeface | Notes |
 |---|---|---|
-| Display / headings | **Anton** | Also aliased as `font-display`. Condensed, heavy, shouty in a good way. |
+| Home page headlines, buttons | **Montserrat Black Italic** | `font-hero font-black italic uppercase`. Self-hosted. Also the footer. |
+| Display / headings, other pages | **Anton** | Also aliased as `font-display`. Condensed, heavy, shouty in a good way. |
 | Body | **Inter** | Everything readable. |
 | Alternates | Changa One, Poppins | Present in the config, used sparingly. |
 
@@ -70,7 +89,7 @@ when the site is edited there and would silently strip it.
 Redesigned pieces live in `src/components/redesign/`:
 
 - **`HeroRedesign`** — Montserrat Black Italic (`font-hero font-black italic`,
-  self-hosted, home hero only) over deep charcoal. Colours are the `hero-*`
+  self-hosted) over deep charcoal. Colours are the `hero-*`
   tokens in `tailwind.config.ts`, shared with the site header. Orange is a
   graphic accent there, never text or buttons. The owner chose the
   text colours on `hero-cta`: charcoal on the hero button, bold white on the
@@ -84,8 +103,13 @@ Redesigned pieces live in `src/components/redesign/`:
   photo and never download the video. The rate card on the clipboard is
   blurred in the video files; do not swap in the raw footage. Keep boxes off the
   footage: it ends on the verse painted on the truck.
+- **`brand.tsx`** — The shared pieces every home page section is built from:
+  `Section` (paper, sand or dark), `SectionHeading`, `BrandButton`, `cardTitle`,
+  `ReviewRating`. Change type, colour, buttons or spacing here, not per section.
 - **`PriceRail`** — Real price tiers, straight after the hero.
-- **`BeforeAfterSlider`** — Drag-to-compare. Uses pointer events so touch and pen
+- **`BeforeAfterSlider`** — Drag-to-compare, in `ProofSection`, the only
+  before/after on the home page. (`BeforeAfter`, the old carousel, is still used
+  by the residential page.) Uses pointer events so touch and pen
   work for free, and `clipPath: inset()` rather than animating width, because
   animating width scales one image and breaks alignment.
 - **`TextPhotoButton`** — Opens a text to the business with the message prefilled;
@@ -98,7 +122,7 @@ Plain, specific, and never salesy. Concrete numbers beat adjectives.
 
 Good, and actually on the site:
 
-> Most garage cleanouts run $400–$800.
+> Most garage cleanouts run $400–$950.
 
 > Snap a photo of your pile, text it to 813-531-9858, and we'll text a price
 > back within 24 hours — no walkthrough, no sales call.
