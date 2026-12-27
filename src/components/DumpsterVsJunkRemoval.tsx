@@ -8,7 +8,7 @@ const options = [
       ["Best For:", "DIY projects, renovations, yard cleanups"],
       ["Cost-Effectiveness:", "Most affordable option for larger loads"],
       ["Labor:", "You load it yourself"],
-      ["Flexibility:", "3, 7, 14 or 30 day rentals"],
+      ["Flexibility:", "3, 7 or 14 day rentals"],
       ["Included:", "1 ton of disposal, driveway-friendly placement"],
     ],
     href: "/services/dumpster-rental/",

@@ -50,7 +50,6 @@ const DUMPSTER_SIZES = [
       { days: "3 days", price: "$400" },
       { days: "7 days", price: "$450" },
       { days: "14 days", price: "$475" },
-      { days: "30 days", price: "$500" },
     ],
   },
   {
@@ -60,7 +59,6 @@ const DUMPSTER_SIZES = [
       { days: "3 days", price: "$450" },
       { days: "7 days", price: "$525" },
       { days: "14 days", price: "$550" },
-      { days: "30 days", price: "$600" },
     ],
   },
 ] as const;
@@ -71,11 +69,11 @@ const PAGE_CRUMBS = [
   { name: "Dumpster Rental", url: "/services/dumpster-rental/" },
 ];
 
-const BADGES = ["Same-Day Available", "Flat, Upfront Pricing", "1 Ton Included"];
+const BADGES = ["Same-Day Available", "Flat, Upfront Pricing", "1 Ton Included", "Residential & Commercial"];
 
 const INCLUDED = [
   ["Flat, transparent pricing", "No hidden fees"],
-  ["Flexible rental periods", "3, 7, 14 or 30 days"],
+  ["Flexible rental periods", "3, 7 or 14 days"],
   ["Same-day delivery available", "When you need it fast"],
   ["First ton of disposal included", "Covers most projects"],
   ["Driveway-friendly placement", "We protect your property"],
@@ -87,7 +85,7 @@ const REASONS = [
   ["Transparent, flat-rate pricing", "No surprises or hidden fees"],
   ["Driveway-friendly dumpster delivery", "Professional placement that protects your property"],
   ["Courteous, reliable team", "Professional service you can count on"],
-  ["Flexible scheduling to fit your project", "3, 7, 14 or 30 day rentals with same-day delivery available"],
+  ["Flexible scheduling to fit your project", "3, 7 or 14 day rentals with same-day delivery available"],
 ];
 
 const PROJECTS = [
@@ -139,7 +137,7 @@ const STEPS = [
   },
   {
     title: "Fill Your Dumpster",
-    body: "Take 3, 7, 14 or 30 days to load household junk, construction debris, or renovation materials at your own pace",
+    body: "Take 3, 7 or 14 days to load household junk, construction debris, or renovation materials at your own pace",
   },
   {
     title: "Professional Pickup & Disposal",
@@ -156,7 +154,17 @@ const FAQS = [
   {
     id: "cost",
     question: "How much does it cost to rent a dumpster?",
-    answer: <>A 15-yard dumpster is $400 for 3 days, $450 for 7 days, $475 for 14 days, or $500 for 30 days. A 20-yard is $450 for 3 days, $525 for 7 days, $550 for 14 days, or $600 for 30 days. Every rental includes 1 ton of disposal, with additional weight at $0.06 per lb over the first ton. No hidden fees or surprises.</>,
+    answer: <>A 15-yard dumpster is $400 for 3 days, $450 for 7 days, or $475 for 14 days. A 20-yard is $450 for 3 days, $525 for 7 days, or $550 for 14 days. Every rental includes 1 ton of disposal, with additional weight at $0.06 per lb over the first ton. No hidden fees or surprises.</>,
+  },
+  {
+    id: "longer",
+    question: "Can I keep the dumpster longer than 14 days?",
+    answer: <>Sometimes. Longer rentals depend on availability, so call us at <CallLink /> and we'll tell you what we can do.</>,
+  },
+  {
+    id: "commercial",
+    question: "Do you rent dumpsters to businesses?",
+    answer: <>Yes. We rent dumpsters to both residential and commercial customers in Hillsborough and Pinellas County.</>,
   },
   {
     id: "same-day",
@@ -185,7 +193,7 @@ const DumpsterRental = () => {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Dumpster Rental Tampa Bay",
-    "description": "Dumpster rental in Tampa with 15-yard and 20-yard roll-off dumpsters. Same-day delivery, flat-rate 3, 7, 14 and 30 day pricing, 1 ton included. Serving Hillsborough & Pinellas County.",
+    "description": "Dumpster rental in Tampa with 15-yard and 20-yard roll-off dumpsters. Same-day delivery, flat-rate 3, 7 and 14 day pricing, 1 ton included. For homes and businesses in Hillsborough & Pinellas County.",
     // Reference the one canonical business entity rather than restating a
     // partial copy of it. The full LocalBusiness — with the confirmed hours,
     // phone and address — is emitted once per page by the build's prerender
@@ -201,7 +209,7 @@ const DumpsterRental = () => {
     "offers": {
       "@type": "AggregateOffer",
       "lowPrice": "400",
-      "highPrice": "600",
+      "highPrice": "550",
       "priceCurrency": "USD",
       "offerCount": DUMPSTER_SIZES.reduce((n, size) => n + size.rates.length, 0),
       "offers": DUMPSTER_SIZES.flatMap((size) => size.rates.map((rate) => ({
@@ -216,14 +224,14 @@ const DumpsterRental = () => {
     <>
       <Helmet>
         <title>Dumpster Rental Tampa | 15 & 20 Yard Roll-Off | Same-Day Delivery</title>
-        <meta name="description" content="Dumpster rental Tampa: 15-yard and 20-yard roll-off dumpsters from $400. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included. Call 844-858-6546." />
+        <meta name="description" content="Dumpster rental Tampa for homes and businesses: 15 and 20-yard roll-offs from $400 for 3, 7 or 14 days, 1 ton included. Same-day delivery. Call 844-858-6546." />
         <link rel="canonical" href="https://www.junkinthetruckco.com/services/dumpster-rental/" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.junkinthetruckco.com/services/dumpster-rental/" />
         <meta property="og:title" content="Dumpster Rental Tampa | 15 & 20 Yard Roll-Off | Same-Day Delivery" />
-        <meta property="og:description" content="Dumpster rental Tampa: 15-yard and 20-yard roll-off dumpsters. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included." />
+        <meta property="og:description" content="Dumpster rental Tampa: 15-yard and 20-yard roll-off dumpsters. Same-day delivery, flat rates for 3, 7 or 14 days, 1 ton included." />
         <meta property="og:site_name" content="Junk in the Truck Co" />
 
         <script type="application/ld+json">
@@ -268,7 +276,7 @@ const DumpsterRental = () => {
                 15 &amp; 20 yard. From $400.
               </p>
               <p className="mt-6 max-w-xl text-lg font-semibold leading-snug sm:text-xl">
-                Clean 15-yard and 20-yard roll-off dumpsters with same-day delivery available, flat-rate pricing for 3, 7, 14 or 30 days, and local service you can trust.
+                Clean 15-yard and 20-yard roll-off dumpsters with same-day delivery available, flat-rate pricing for 3, 7 or 14 days, and local service you can trust.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -327,8 +335,9 @@ const DumpsterRental = () => {
         <Section tone="paper">
           <SectionHeading eyebrow="What it costs" title="Dumpster Sizes & Pricing">
             <p>
-              Two sizes, flat rates, and your choice of 3, 7, 14 or 30 days. Every
-              rental includes 1 ton of disposal.
+              Two sizes, flat rates, and your choice of 3, 7 or 14 days. Every
+              rental includes 1 ton of disposal. Need it longer? Call us. Longer
+              rentals depend on availability.
             </p>
           </SectionHeading>
 
@@ -401,7 +410,7 @@ const DumpsterRental = () => {
         <Section tone="sand">
           <SectionHeading title="A Dumpster for Every Project in Tampa">
             <p>
-              No matter your project, our <strong>15-yard and 20-yard roll-off dumpsters</strong> make cleanup fast and stress-free.
+              We rent to both <strong>residential and commercial</strong> customers. No matter your project, our <strong>15-yard and 20-yard roll-off dumpsters</strong> make cleanup fast and stress-free.
             </p>
           </SectionHeading>
           <ul className="grid gap-x-10 border-t-2 border-hero-bg sm:grid-cols-2 lg:grid-cols-3">

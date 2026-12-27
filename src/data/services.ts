@@ -194,7 +194,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     name: "Dumpster Rental",
     slug: "dumpster-rental",
-    intro: "Roll-off dumpster rental across Tampa Bay in 15-yard and 20-yard sizes. Flat-rate for 3, 7, 14 or 30 days, from $400 with 1 ton of disposal included.",
+    intro: "Roll-off dumpster rental across Tampa Bay in 15-yard and 20-yard sizes. For homes and businesses. Flat-rate for 3, 7 or 14 days, from $400 with 1 ton of disposal included.",
     heroImage: "/lovable-uploads/d27a78b7-3af2-41cc-9a86-cd4c76bfa10d.png",
     order: 3,
     /**
@@ -207,7 +207,7 @@ export const serviceCategories: ServiceCategory[] = [
      *
      * Its copy was also wrong in ways that could not simply be patched: it
      * published unverified dimensions, described a 7-day standard period with a
-     * per-day surcharge that contradicts the flat 3/7/14/30-day pricing, and
+     * per-day surcharge that contradicts the flat 3/7/14-day pricing, and
      * listed tires and appliances as refused when both are accepted (with a call
      * first). Removing the sub-service deletes all of that and leaves
      * /services/dumpster-rental/ as the single real dumpster page.

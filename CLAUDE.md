@@ -148,10 +148,14 @@ internally is deliberately not published anywhere on the site.
 
 **Dumpster rental** — a separate service from the junk truck. Two sizes:
 
-| | 3 days | 7 days | 14 days | 30 days |
-|---|---|---|---|---|
-| 15-yard | $400 | $450 | $475 | $500 |
-| 20-yard | $450 | $525 | $550 | $600 |
+| | 3 days | 7 days | 14 days |
+|---|---|---|---|
+| 15-yard | $400 | $450 | $475 |
+| 20-yard | $450 | $525 | $550 |
+
+No 30-day rental is offered or priced (Carlos, December 2026). Longer than 14 days
+depends on availability, by phone. Residential and commercial customers are both
+served.
 
 Every period includes 1 ton; overage is $0.06 per pound. There is no 18-yard
 dumpster — that was an old listing and has been removed sitewide.

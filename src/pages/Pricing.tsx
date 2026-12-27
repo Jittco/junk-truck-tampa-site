@@ -284,7 +284,7 @@ const Pricing = () => {
                       <Check className="h-4 w-4 text-primary" />
                       Flexibility
                     </h4>
-                    <p className="text-muted-foreground text-sm">Keep it 3, 7, 14 or 30 days, load at your pace</p>
+                    <p className="text-muted-foreground text-sm">Keep it 3, 7 or 14 days, load at your pace</p>
                   </div>
                   
                   <div>
@@ -319,7 +319,6 @@ const Pricing = () => {
                             <th className="font-medium text-foreground pb-1 px-1 text-right">3 d</th>
                             <th className="font-medium text-foreground pb-1 px-1 text-right">7 d</th>
                             <th className="font-medium text-foreground pb-1 px-1 text-right">14 d</th>
-                            <th className="font-medium text-foreground pb-1 pl-1 text-right">30 d</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -328,14 +327,12 @@ const Pricing = () => {
                             <td className="py-1 px-1 text-right">$400</td>
                             <td className="py-1 px-1 text-right">$450</td>
                             <td className="py-1 px-1 text-right">$475</td>
-                            <td className="py-1 pl-1 text-right">$500</td>
                           </tr>
                           <tr className="border-t border-border">
                             <td className="py-1 pr-2 whitespace-nowrap">20-yard</td>
                             <td className="py-1 px-1 text-right">$450</td>
                             <td className="py-1 px-1 text-right">$525</td>
                             <td className="py-1 px-1 text-right">$550</td>
-                            <td className="py-1 pl-1 text-right">$600</td>
                           </tr>
                         </tbody>
                       </table>
