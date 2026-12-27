@@ -42,11 +42,6 @@ const TownNCountryFL = lazy(() => import("./pages/serviceAreas/TownNCountryFL"))
 const RiverviewFL = lazy(() => import("./pages/serviceAreas/RiverviewFL"));
 const ValricoFL = lazy(() => import("./pages/serviceAreas/ValricoFL"));
 const ApolloBeachFL = lazy(() => import("./pages/serviceAreas/ApolloBeachFL"));
-const HydePark = lazy(() => import("./pages/neighborhoods/HydePark"));
-const BeachPark = lazy(() => import("./pages/neighborhoods/BeachPark"));
-const PalmaCeia = lazy(() => import("./pages/neighborhoods/PalmaCeia"));
-const DavisIslands = lazy(() => import("./pages/neighborhoods/DavisIslands"));
-const SunsetPark = lazy(() => import("./pages/neighborhoods/SunsetPark"));
 const OurStory = lazy(() => import("./pages/OurStory"));
 const Partners = lazy(() => import("./pages/Partners"));
 const FAQPage = lazy(() => import("./pages/FAQPage"));
@@ -107,12 +102,6 @@ const App = () => (
           <Route path="/service-areas/valrico-fl/" element={<ValricoFL />} />
           <Route path="/service-areas/apollo-beach-fl/" element={<ApolloBeachFL />} />
 
-          {/* South Tampa neighborhood pages */}
-          <Route path="/service-areas/south-tampa/hyde-park" element={<HydePark />} />
-          <Route path="/service-areas/south-tampa/beach-park" element={<BeachPark />} />
-          <Route path="/service-areas/south-tampa/palma-ceia" element={<PalmaCeia />} />
-          <Route path="/service-areas/south-tampa/davis-islands" element={<DavisIslands />} />
-          <Route path="/service-areas/south-tampa/sunset-park" element={<SunsetPark />} />
 
           {/* Service × Location combo pages (Batch 3) */}
           
@@ -202,7 +191,7 @@ const App = () => (
           <Route path="/services/junk-removal/commercial-junk-removal/" element={<RedirectComponent to="/services/junk-removal/commercial/" />} />
           <Route path="/services/junk-removal/office-clean-out/" element={<RedirectComponent to="/services/junk-removal/commercial/" />} />
           {/* Service Areas redirects */}
-          <Route path="/service-areas/davis-islands-fl/" element={<RedirectComponent to="/service-areas/south-tampa/davis-islands" />} />
+          <Route path="/service-areas/davis-islands-fl/" element={<RedirectComponent to="/service-areas/south-tampa-fl/" />} />
           <Route path="/service-areas/clearwater-fl/" element={<RedirectComponent to="/service-areas/" />} />
           <Route path="/service-areas/citrus-park-fl/" element={<RedirectComponent to="/service-areas/" />} />
           <Route path="/service-areas/tampa-palms-fl/" element={<RedirectComponent to="/service-areas/" />} />

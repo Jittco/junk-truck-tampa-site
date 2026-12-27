@@ -1,10 +1,8 @@
-// RelatedContent: auto cross-links neighborhoods in the same parent city, and nearby city service areas.
-// Drop into any neighborhood or service-area page.
+// RelatedContent: links a service-area page to the nearby city pages.
 
 import { Link } from "react-router-dom";
-import { MapPin, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { southTampaNeighborhoods } from "@/data/neighborhoods";
 
 // City slug → service-area page path
 const cityAreaPaths: Record<string, { name: string; href: string }> = {
@@ -35,10 +33,6 @@ const cityAdjacency: Record<string, string[]> = {
 interface Props {
   /** Slug of the current city, e.g. "south-tampa" */
   citySlug?: string;
-  /** Current neighborhood slug — set on neighborhood pages to exclude self */
-  neighborhoodSlug?: string;
-  /** Parent city for neighborhood pages — e.g. "south-tampa" */
-  parentCitySlug?: string;
   /** Heading override */
   heading?: string;
 }
@@ -71,28 +65,15 @@ const PillLink: React.FC<{
 
 const RelatedContent = ({
   citySlug,
-  neighborhoodSlug,
-  parentCitySlug,
   heading = "Related Services & Areas",
 }: Props) => {
-  const effectiveCity = citySlug || parentCitySlug;
-
-  // 1. Neighborhoods within parent city (for neighborhood pages or South Tampa city pages)
-  const showNeighborhoods =
-    effectiveCity === "south-tampa" || parentCitySlug === "south-tampa";
-  const neighborhoodLinks = showNeighborhoods
-    ? southTampaNeighborhoods.filter((n) => n.slug !== neighborhoodSlug)
-    : [];
-
-  // 2. Nearby cities
-  const nearbyCities = effectiveCity
-    ? (cityAdjacency[effectiveCity] || [])
+  const nearbyCities = citySlug
+    ? (cityAdjacency[citySlug] || [])
         .map((c) => cityAreaPaths[c])
         .filter(Boolean)
     : [];
 
   const hasAnything =
-    neighborhoodLinks.length > 0 ||
     nearbyCities.length > 0;
 
   if (!hasAnything) return null;
@@ -106,22 +87,6 @@ const RelatedContent = ({
         <h2 className="text-2xl md:text-3xl font-bold mb-6">{heading}</h2>
         <Card>
           <CardContent className="p-6 space-y-6">
-            {neighborhoodLinks.length > 0 && (
-              <Section title="South Tampa neighborhoods we serve">
-                <div className="flex flex-wrap gap-2">
-                  {neighborhoodLinks.map((n) => (
-                    <PillLink
-                      key={n.slug}
-                      to={`/service-areas/south-tampa/${n.slug}`}
-                      icon={<MapPin className="h-3.5 w-3.5" />}
-                    >
-                      {n.name}
-                    </PillLink>
-                  ))}
-                </div>
-              </Section>
-            )}
-
             {nearbyCities.length > 0 && (
               <Section title="Nearby service areas">
                 <div className="flex flex-wrap gap-2">

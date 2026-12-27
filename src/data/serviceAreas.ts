@@ -377,7 +377,7 @@ export const serviceAreas: ServiceArea[] = [
     description:
       "South Tampa is our home, from Bayshore Boulevard to MacDill, from Hyde Park Village to Westshore. We've worked every street here, from 1920s historic bungalows to new-build waterfront estates.",
     whatMakesItUnique:
-      "South Tampa is a patchwork of distinct neighborhoods, each with its own housing stock, access challenges, and job types. We have dedicated landing pages for Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park because they each need a different approach.",
+      "South Tampa is a patchwork of distinct neighborhoods, each with its own housing stock, access challenges, and job types. Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park each need a different approach.",
     homeAndPropertyTypes: [
       "Historic bungalows and Mediterranean homes (Hyde Park, Davis Islands)",
       "Mid-century ranches on oversized lots (Beach Park, Sunset Park)",
@@ -448,11 +448,6 @@ export const serviceAreas: ServiceArea[] = [
           "We serve 33606, 33609, 33611, 33616, and 33629, covering all of South Tampa from Bayshore to MacDill to Westshore.",
       },
       {
-        question: "Do you have dedicated pages for South Tampa neighborhoods?",
-        answer:
-          "Yes. Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park each have their own page with neighborhood-specific FAQs, job examples, and logistics notes.",
-      },
-      {
         question: "Can you remove items from a high-rise condo?",
         answer:
           "Yes. We coordinate freight elevator times with building management and protect common areas.",
@@ -475,7 +470,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Can you work with our renovation contractor?",
         answer:
-          "Yes. We regularly partner with South Tampa renovation contractors for recurring jobsite cleanouts.",
+          "Yes. We can haul away renovation debris and schedule pickups around your contractor.",
       },
     ],
   },

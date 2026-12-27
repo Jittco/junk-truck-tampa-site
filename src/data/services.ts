@@ -544,7 +544,7 @@ export const residentialServices: SubService[] = [
     name: "Homeless Encampment Cleanup",
     slug: "homeless-encampment-cleanup", 
     shortDescription: "Safe, respectful cleanup of abandoned homeless camps.",
-    longDescription: `We understand that homeless encampment cleanups are about more than removing trash. They require compassion, professionalism, and strict safety standards. At Junk in the Truck Co., we provide homeless encampment cleanup services in Tampa Bay, helping property owners, businesses, and municipalities restore spaces safely and respectfully.
+    longDescription: `We understand that homeless encampment cleanups are about more than removing trash. They require compassion, professionalism, and strict safety standards. At Junk in the Truck Co., we provide homeless encampment cleanup services in Tampa Bay, helping property owners and businesses restore spaces safely and respectfully.
 
 As a faith-based, locally owned company, we approach every cleanup with a servant's heart. Our promise is simple: handle every site with dignity, follow all safety protocols, and recycle or donate whenever possible to care for our community.
 
@@ -566,7 +566,6 @@ Homeless encampments can pose risks beyond visible debris, including biohazards 
 - Commercial property owners
 - Apartment & HOA managers
 - Business owners
-- Municipalities & city agencies
 - Churches & nonprofits
 
 ## Our Safe & Respectful Process
@@ -594,8 +593,8 @@ If you need homeless encampment cleanup in Tampa, Brandon, Riverview, Apollo Bea
         answer: "Yes. Our team is trained and equipped to safely remove biohazards including needles, bodily fluids, and hazardous materials. We follow all OSHA guidelines and provide complete sanitization of affected areas."
       },
       {
-        question: "Can you work with property managers or cities?",
-        answer: "Absolutely. We regularly partner with municipalities, businesses, HOAs, and property management companies to provide professional encampment cleanup services throughout Tampa Bay."
+        question: "Can you work with property managers?",
+        answer: "Yes. We work with property managers, HOAs, and businesses throughout Tampa Bay."
       },
       {
         question: "How quickly can you respond?",

@@ -2,9 +2,6 @@ import SmsText from "@/components/SmsText";
 import { Helmet } from "react-helmet-async";
 import ServiceAreaTemplate from "@/components/ServiceAreaTemplate";
 import { serviceAreas } from "@/data/serviceAreas";
-import { southTampaNeighborhoods } from "@/data/neighborhoods";
-import { Link } from "react-router-dom";
-import { MapPin } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const PAGE_URL = "https://www.junkinthetruckco.com/service-areas/south-tampa-fl/";
@@ -92,23 +89,11 @@ const SouthTampaFL = () => {
           <h2 className="text-2xl md:text-3xl font-anton text-heading-color mb-2 text-center">
             South Tampa Neighborhoods We Serve
           </h2>
-          <p className="text-muted-foreground text-center mb-6">
+          <p className="text-muted-foreground text-center">
             Proudly serving Hyde Park, Palma Ceia, Davis Islands, Bayshore Beautiful,
             Ballast Point, Westshore and surrounding South Tampa communities, including
             ZIP codes 33606, 33609, 33611, 33616, and 33629.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {southTampaNeighborhoods.map((n) => (
-              <Link
-                key={n.slug}
-                to={`/service-areas/south-tampa/${n.slug}`}
-                className="flex items-center gap-2 p-4 border border-border rounded-lg hover:border-primary hover:shadow-md transition-all"
-              >
-                <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
-                <span className="font-medium">{n.name} Junk Removal</span>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
