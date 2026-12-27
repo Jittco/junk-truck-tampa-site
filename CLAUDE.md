@@ -170,6 +170,9 @@ Tampa page. Do not recreate them.
 **No biohazard work.** The crew is not trained for needles, human waste, or bodily
 fluids, and does not sanitize (Carlos, December 2026). Never claim it anywhere.
 
+**Hoarder cleanup is experience, not training.** The crew has worked with hoarders
+and their families, but has no training in psychology or sensitivity.
+
 **Licensed and insured. NOT bonded.** Do not let a city-page template or any
 other copy reintroduce a bonded claim.
 

@@ -519,19 +519,23 @@ export const residentialServices: SubService[] = [
   {
     name: "Hoarder Cleanup",
     slug: "hoarder-cleanup",
-    shortDescription: "Compassionate, discreet hoarding cleanup services. Professional team with sensitivity training.",
-    longDescription: "Our hoarder cleanup service provides compassionate, non-judgmental assistance for hoarding situations. Our trained team works with sensitivity and discretion to restore homes safely while respecting the emotional challenges involved.",
+    shortDescription: "Respectful, private hoarder cleanup from a crew with real experience helping families clear the clutter.",
+    longDescription: "We have experience working with hoarders and their families, clearing out the clutter and helping decide what should go and what should stay. We work respectfully, privately, and without judgment.",
     heroImage: "/lovable-uploads/8b5f4ced-15c4-433d-99b4-17d901e8fb67.png",
     metaTitle: "Hoarder Cleanup Tampa Bay | Junk in the Truck Co",
-    metaDescription: "Compassionate hoarder cleanup in Tampa Bay. Discreet, professional service with sensitivity training and complete discretion.",
+    metaDescription: "Respectful, private hoarder cleanup in Tampa Bay. Our crew has experience helping families clear the clutter and decide what goes and what stays.",
     faq: [
       {
         question: "How do you handle sensitive hoarder cleanup situations?",
-        answer: "Our team is specially trained in compassionate communication and hoarding psychology. We work at the client's pace, maintain complete discretion, and focus on creating a safe, judgment-free environment throughout the process."
+        answer: "We have experience working with hoarders and their families. We work at your pace, help you decide what should go and what should stay, and then clear out the clutter. We keep it private, and we don't judge."
       },
       {
         question: "Do you work with families or property managers?",
-        answer: "Yes, we work with family members, property managers, social workers, and healthcare professionals. We understand that hoarding cleanups often involve multiple stakeholders and coordinate accordingly."
+        answer: "Yes. We have experience working with families through these cleanups, and we can coordinate with property managers too."
+      },
+      {
+        question: "Do you handle biohazards in a hoarder home?",
+        answer: "No. We do not remove human waste, needles, or bodily fluids, and we do not sanitize. If the home has them, a biohazard cleanup company needs to clear those first. Then we can haul away the rest."
       },
       {
         question: "Can you provide same-day hoarder cleanup?",
