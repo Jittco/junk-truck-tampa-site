@@ -26,7 +26,7 @@ const features = [
 
 const WhyChooseUs = () => (
   <Section tone="paper">
-    <SectionHeading title="Why Tampa Bay Chooses Junk in the Truck Co">
+    <SectionHeading title="Why Tampa Chooses Junk in the Truck Co">
       <p>Experience the difference with Tampa Bay's most trusted junk removal company.</p>
     </SectionHeading>
 

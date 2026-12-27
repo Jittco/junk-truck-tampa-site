@@ -7,9 +7,9 @@
 export const SITE_ORIGIN = "https://www.junkinthetruckco.com";
 
 export const FALLBACK_TITLE =
-  "Tampa Bay Junk Removal | Same-Day Service | Junk in the Truck Co";
+  "Junk Removal Tampa, FL | Same-Day Service & Upfront Prices";
 export const FALLBACK_DESCRIPTION =
-  "Tampa Bay's trusted locally owned, Christian-based junk removal. Same-day service, upfront pricing. South Tampa. Call 844-858-6546.";
+  "Junk removal in Tampa from a local, Christian-owned crew. Single items from $99, full truck $700–$950. Call 844-858-6546 or text a photo for a price.";
 export const OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 
 /**

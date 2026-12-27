@@ -30,7 +30,7 @@ const options = [
 
 const DumpsterVsJunkRemoval = () => (
   <Section tone="sand">
-    <SectionHeading title="Dumpster Rental vs. Junk Removal in Tampa Bay: Which Is Right for You?">
+    <SectionHeading title="Dumpster Rental vs. Junk Removal in Tampa: Which Is Right for You?">
       <p>
         Wondering whether to book a dumpster rental in Tampa or go with full-service junk removal?
         Both options save you time and hassle. It just depends on your project. Here's a side-by-side comparison:

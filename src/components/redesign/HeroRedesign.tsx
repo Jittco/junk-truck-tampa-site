@@ -60,7 +60,7 @@ const HeroRedesign = () => {
                   <span key={n} className="h-4 w-1.5 -skew-x-[20deg] bg-hero-orange" />
                 ))}
               </span>
-              Tampa Bay&apos;s local junk removal team
+              Tampa&apos;s local junk removal team
             </span>{" "}
             <span className="mt-5 block font-hero text-[clamp(2.25rem,12.2vw,5.5rem)] font-black uppercase italic leading-[0.92] tracking-[-0.03em] text-hero-text lg:text-[clamp(4.5rem,6.6vw,6.25rem)]">
               Junk

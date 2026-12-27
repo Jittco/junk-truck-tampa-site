@@ -7,6 +7,8 @@ export interface SubService {
   name: string;
   slug: string;
   shortDescription: string;
+  /** Page heading, when it should not be "<name> in Tampa Bay". */
+  heading?: string;
   longDescription: string;
   heroImage: string;
   icon?: string;
@@ -281,12 +283,17 @@ export const residentialServices: SubService[] = [
   {
     name: "Furniture Removal",
     slug: "furniture-removal",
+    heading: "Furniture & Couch Removal in Tampa",
     shortDescription: "Complete furniture removal service. From single pieces to entire room sets, we'll haul away any unwanted furniture.",
     longDescription: "Our furniture removal service handles everything from single pieces to complete room sets. We'll remove sofas, chairs, tables, beds, dressers, and any other furniture items from your home. We prioritize donation and recycling to keep furniture out of landfills.",
     heroImage: "/lovable-uploads/683f36db-cf67-4418-a899-c0ee94ca3ce8.png",
-    metaTitle: "Furniture Removal Tampa Bay | Junk in the Truck Co",
-    metaDescription: "Professional furniture removal in Tampa Bay. Same-day & next-day service for all types of furniture removal.",
+    metaTitle: "Furniture & Couch Removal Tampa, FL | Junk in the Truck Co",
+    metaDescription: "Furniture and couch removal in Tampa. Single items from $99, hauled out of the room for you. Same-day and next-day service. Call 844-858-6546.",
     faq: [
+      {
+        question: "How much does couch removal cost in Tampa?",
+        answer: "Single items like a couch start at $99. The price depends on your location and where the couch is, such as upstairs. You get the price before we start."
+      },
       {
         question: "Do you take all types of furniture?",
         answer: "Yes! We remove all types of furniture including sofas, chairs, tables, beds, dressers, entertainment centers, office furniture, and outdoor furniture. No piece is too big or too small."

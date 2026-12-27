@@ -34,7 +34,7 @@ const services = [{
 
 const Services = () => (
   <Section tone="paper">
-    <SectionHeading title="Junk Removal Services in Tampa Bay">
+    <SectionHeading title="Junk Removal Services in Tampa">
       <p>
         From single-item pickups to full property cleanouts, Junk in the Truck Co
         provides fast, reliable junk removal services for homes and businesses

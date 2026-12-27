@@ -77,11 +77,12 @@ const CommercialJunkRemovalService: React.FC = () => {
   const service = {
     name: "Commercial Junk Removal",
     slug: "commercial-junk-removal",
+    heading: "Commercial Junk Removal in Tampa",
     shortDescription: "Professional commercial cleanouts for offices, retail spaces, warehouses, and construction sites in Tampa Bay.",
     longDescription: "Our commercial junk removal service helps businesses clear out unwanted items efficiently. Perfect for office moves, retail renovations, warehouse cleanouts, and construction debris removal.",
     heroImage: "/lovable-uploads/39d5fc41-5246-40fa-85e0-39c712a42e89.png",
-    metaTitle: "Commercial Junk Removal Tampa Bay | Junk in the Truck Co",
-    metaDescription: "Professional commercial junk removal in Tampa Bay. Same-day & next-day service with upfront pricing and eco-friendly disposal.",
+    metaTitle: "Commercial Junk Removal Tampa, FL | Junk in the Truck Co",
+    metaDescription: "Commercial junk removal in Tampa for offices, stores, warehouses, and job sites. Upfront pricing, same-day and next-day service. Call 844-858-6546.",
     faq: [
       {
         question: "Do you work with businesses of all sizes?",

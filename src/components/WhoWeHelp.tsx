@@ -48,7 +48,7 @@ const WhoWeHelp = () => {
   ];
   return (
     <Section tone="paper">
-      <SectionHeading title="Who We Help in Tampa Bay & When We Can Help">
+      <SectionHeading title="Who We Help in Tampa & When We Can Help">
         <p>
           Whether you live in Tampa, St. Petersburg, Clearwater, or anywhere across Hillsborough and Pinellas County, Junk in the Truck Co. provides fast, reliable junk removal. From one-time cleanouts to ongoing property support, here are the most common people and situations we help every day.
         </p>
