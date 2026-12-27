@@ -260,8 +260,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   {service.shortDescription}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                    Book Online in 60 Seconds
+                  <Button size="lg" className="cta-button" asChild>
+                    <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                      Book Online in 60 Seconds
+                    </a>
                   </Button>
                   <Button variant="outline" size="lg" asChild>
                     <a href="tel:844-858-6546">
@@ -538,8 +540,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               Get your free estimate now and schedule your service today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                Book Online in 60 Seconds
+              <Button size="lg" variant="secondary" asChild>
+                <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                  Book Online in 60 Seconds
+                </a>
               </Button>
               <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" asChild>
                 <a href="tel:844-858-6546">

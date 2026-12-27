@@ -85,7 +85,7 @@
     </script>
 
     <!--
-      Click-to-call and click-to-text tracking.
+      Click-to-call, click-to-text and booking tracking.
 
       Done as one delegated listener in index.html rather than handlers on each
       link, for two reasons: the phone number is hardcoded across ~32 component
@@ -95,15 +95,21 @@
 
       This is the metric that actually matters here - phone calls are how this
       business closes work, and nothing has ever measured them.
+
+      click_to_book counts people opening the Housecall Pro booking page. It is
+      not a finished booking: that happens on their site, where this cannot see.
     -->
     <script>
       document.addEventListener('click', function (e) {
         var el = e.target && e.target.closest
-          ? e.target.closest('a[href^="tel:"], a[href^="sms:"]')
+          ? e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="https://book.housecallpro.com/"]')
           : null;
         if (!el || typeof gtag !== 'function') return;
         var href = el.getAttribute('href') || '';
-        gtag('event', href.indexOf('tel:') === 0 ? 'click_to_call' : 'click_to_text', {
+        var name = href.indexOf('tel:') === 0 ? 'click_to_call'
+          : href.indexOf('sms:') === 0 ? 'click_to_text'
+          : 'click_to_book';
+        gtag('event', name, {
           link_url: href,
           page_path: location.pathname,
           link_text: (el.textContent || '').trim().slice(0, 100)

@@ -92,8 +92,10 @@ const ResidentialJunkRemovalService: React.FC = () => {
                 hauling, and responsible disposal - you just point and relax.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                  Book Online Now
+                <Button size="lg" className="cta-button" asChild>
+                  <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                    Book Online Now
+                  </a>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
                   <a href="tel:844-858-6546">

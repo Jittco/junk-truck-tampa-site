@@ -50,8 +50,10 @@ const GarageCleanOutService: React.FC = () => {
             <div className="mt-8">
               <p className="text-muted-foreground mb-4">By incorporating the services of Junk in the Truck Co, you can streamline the cleanout process and achieve an organized garage space more effectively.</p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                  Book Online Now
+                <Button size="lg" asChild>
+                  <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                    Book Online Now
+                  </a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
                   <a href="tel:844-858-6546">

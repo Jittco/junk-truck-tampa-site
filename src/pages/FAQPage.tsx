@@ -363,11 +363,11 @@ const FAQPage = () => {
                 <Button 
                   size="lg" 
                   variant="outline"
-                  className="px-8 py-4 text-lg font-semibold"
-                  onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}
-                >
-                  <Calendar className="w-5 h-5 mr-2" />
-                  Book Online
+                  className="px-8 py-4 text-lg font-semibold" asChild>
+                  <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                    <Calendar className="w-5 h-5 mr-2" />
+                    Book Online
+                  </a>
                 </Button>
               </div>
             </div>

@@ -137,8 +137,10 @@ const ShedRemovalService: React.FC = () => {
               </div>
               
               <div className="text-center">
-                <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                  Get Your Free Estimate
+                <Button size="lg" className="cta-button" asChild>
+                  <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                    Get Your Free Estimate
+                  </a>
                 </Button>
               </div>
             </div>
@@ -178,8 +180,10 @@ const ShedRemovalService: React.FC = () => {
                   We always provide accurate quotes upfront so you know exactly what you're paying for. Call today to schedule your appointment and get a customized estimate for your project.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                    Get Free Estimate
+                  <Button size="lg" className="cta-button" asChild>
+                    <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                      Get Free Estimate
+                    </a>
                   </Button>
                   <Button variant="outline" size="lg" asChild>
                     <a href="tel:844-858-6546">
@@ -263,8 +267,10 @@ const ShedRemovalService: React.FC = () => {
                 If any of these sound familiar, it's time for shed removal in Tampa Bay. Our team handles the heavy lifting, demolition, and disposal so you can reclaim your outdoor space stress-free.
               </p>
               <div className="text-center">
-                <Button size="lg" className="cta-button" onClick={() => window.open('https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae', '_blank')}>
-                  Schedule Your Shed Removal
+                <Button size="lg" className="cta-button" asChild>
+                  <a href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+                    Schedule Your Shed Removal
+                  </a>
                 </Button>
               </div>
             </div>
