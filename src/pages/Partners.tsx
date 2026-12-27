@@ -54,7 +54,7 @@ const Partners = () => {
           name="description"
           content="Junk in the Truck Co works alongside DND Demolition across Tampa Bay. We handle everyday teardowns and haul-away; DND takes on mobile homes, full structures and large commercial demolition."
         />
-        <link rel="canonical" href="https://www.junkinthetruckco.com/partners/" />
+        <link rel="canonical" href="https://www.junkinthetruckco.com/partners" />
       </Helmet>
 
       <Navigation />

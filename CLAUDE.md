@@ -9,8 +9,8 @@ file exists so neither he nor Claude has to remember any of it.
 ## The business
 
 Junk in the Truck Co. Junk removal, dumpster rental, and small demolition across
-Tampa Bay. Family owned, Christian-based, roughly six years in business, around
-485 Google reviews. Based in South Tampa, serving Hillsborough and Pinellas
+Tampa Bay. Family owned, Christian-based, roughly six years in business, 500+
+Google reviews. Based in South Tampa, serving Hillsborough and Pinellas
 counties.
 
 Sister company: **DND Demolition** (`dnddemolition.com`), same owner. Junk in the
@@ -109,6 +109,10 @@ use `www`. Do not flip this.
 **Do not put passwords or API keys in the code.** They belong in Vercel's
 Environment Variables screen. Anything committed to the repo is permanent, even
 if deleted later.
+
+**Sitemap dates (`public/sitemap.xml`).** `lastmod` is each page's last real
+content change. When you change what a page says, update that page's date only.
+Do not bump every page at once: search engines learn to ignore the dates.
 
 **MX and email DNS records at GoDaddy are Google Workspace.** Nothing on this
 website touches email. If a DNS change is ever proposed, the MX records and the

@@ -43,7 +43,7 @@ const PriceRail = () => (
     </div>
 
     <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
-      <BrandButton href="#hcp-lead-iframe">Get my free quote</BrandButton>
+      <BrandButton href="#hcp-lead-iframe" aria-label="Get my free quote: go to the junk removal request form on this page">Get my free quote</BrandButton>
       <p className="text-base text-hero-muted">
         Free estimate. No obligation. Or call{" "}
         <a href={buildTelHref(VOICE_PHONE)} className={`whitespace-nowrap text-hero-bg ${inlineLink}`}>

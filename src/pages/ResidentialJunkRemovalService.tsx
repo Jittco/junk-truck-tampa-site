@@ -76,7 +76,7 @@ const ResidentialJunkRemovalService: React.FC = () => {
       <Breadcrumbs items={[
         { name: 'Home', url: '/' },
         { name: 'Services', url: '/services/' },
-        { name: 'Residential Junk Removal', url: '/services/junk-removal/residential-junk-removal/' },
+        { name: 'Residential Junk Removal', url: '/services/junk-removal/residential/' },
       ]} />
 
       {/* Hero Section */}

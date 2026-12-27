@@ -337,7 +337,9 @@ function buildHtml(template, route, head) {
     .join("\n    ");
 
   return {
-    html: html.replace("</head>", "  " + injected + "\n  </head>"),
+    // A function, not a string: in a replacement string "$$" means a single
+    // "$", which was turning the "$$" price range in the schema into "$".
+    html: html.replace("</head>", () => "  " + injected + "\n  </head>"),
     title,
     description,
     canonical,

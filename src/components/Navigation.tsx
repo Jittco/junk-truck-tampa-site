@@ -186,11 +186,11 @@ const Navigation = () => {
               </DropdownMenu>
 
               {isDumpsterPage ? (
-                <a href={DUMPSTER_CALL_HREF} className="cta-button whitespace-nowrap !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep" aria-label="Call 844-858-6546 to rent a dumpster">
+                <a href={DUMPSTER_CALL_HREF} className="cta-button whitespace-nowrap !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep" aria-label="Call to rent a dumpster: 844-858-6546">
                   Call to Rent a Dumpster
                 </a>
               ) : (
-                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button whitespace-nowrap !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep" aria-label="Get a free quote for junk removal and demolition">
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button whitespace-nowrap !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep" aria-label="Get free quote: book junk removal or demolition online with Junk in the Truck Co (opens in a new tab)">
                   GET FREE QUOTE!
                 </a>
               )}
@@ -198,7 +198,7 @@ const Navigation = () => {
 
             {/* Mobile phone number and menu button */}
             <div className="lg:hidden flex items-center gap-4">
-              <a href="tel:844-858-6546" className="flex items-center gap-2 px-3 py-2 border-2 border-hero-accent text-hero-accent hover:bg-hero-accent hover:text-hero-bg transition-all duration-200 rounded-lg font-semibold text-sm animate-breathe-3s">
+              <a href="tel:844-858-6546" aria-label="Call Junk in the Truck Co at 844-858-6546" className="flex items-center gap-2 px-3 py-2 border-2 border-hero-accent text-hero-accent hover:bg-hero-accent hover:text-hero-bg transition-all duration-200 rounded-lg font-semibold text-sm animate-breathe-3s">
                 <Phone className="h-4 w-4" />
                 844-858-6546
               </a>
@@ -308,19 +308,19 @@ const Navigation = () => {
               and covering the hero CTA), and keeps both tap targets over 44px. */}
           {isDumpsterPage ? (
             <>
-              <a href={DUMPSTER_CALL_HREF} className="cta-button !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep flex-1 justify-center text-center text-xs leading-tight px-2 py-2" aria-label="Call 844-858-6546 to rent a dumpster">
+              <a href={DUMPSTER_CALL_HREF} className="cta-button !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep flex-1 justify-center text-center text-xs leading-tight px-2 py-2" aria-label="Call to rent a dumpster: 844-858-6546">
                 Call to Rent a Dumpster
               </a>
-              <a href={DUMPSTER_TEXT_HREF} className="flex items-center justify-center px-2 py-2 border-2 border-hero-banner text-hero-banner hover:bg-hero-banner hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1 text-center text-xs leading-tight" aria-label="Text 813-531-9858 for dumpster availability">
+              <a href={DUMPSTER_TEXT_HREF} className="flex items-center justify-center px-2 py-2 border-2 border-hero-banner text-hero-banner hover:bg-hero-banner hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1 text-center text-xs leading-tight" aria-label="Text for dumpster availability: 813-531-9858">
                 Text for Dumpster Availability
               </a>
             </>
           ) : (
             <>
-              <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep flex-1 justify-center" aria-label="Get a free quote for junk removal and demolition">
+              <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="cta-button !bg-hero-cta !text-white !font-bold hover:!bg-hero-cta-deep flex-1 justify-center" aria-label="Get free quote: book junk removal or demolition online with Junk in the Truck Co (opens in a new tab)">
                 Get Free Quote
               </a>
-              <a href={buildSmsHref(SMS_PHONE ?? "", SMS_BODY)} className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-hero-banner text-hero-banner hover:bg-hero-banner hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1" aria-label="Text a photo to 813-531-9858 for a price">
+              <a href={buildSmsHref(SMS_PHONE ?? "", SMS_BODY)} className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-hero-banner text-hero-banner hover:bg-hero-banner hover:text-white transition-all duration-200 rounded-lg font-semibold flex-1" aria-label="Text a photo of your junk to Junk in the Truck Co at 813-531-9858 for a price">
                 <MessageSquare className="h-4 w-4" />
                 Text a Photo
               </a>

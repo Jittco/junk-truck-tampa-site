@@ -66,6 +66,12 @@
       a clean 404 into a parse error.
     -->
 
+    <!-- Trustindex: keep the visible review widgets, skip the hidden rating
+         markup they inject. It labelled the business as a "Product", with a
+         review count that was months out of date. Its script does nothing when
+         this flag is already set. -->
+    <script>window.tiSnippet = true;</script>
+
     <!-- Google Analytics 4.
          The property (Junk in the Truck Co / junkinthetruckco.com) already
          existed but the tag had never been installed, so it had recorded zero

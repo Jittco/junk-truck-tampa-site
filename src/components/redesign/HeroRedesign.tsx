@@ -51,18 +51,21 @@ const HeroRedesign = () => {
           instead of letting it run behind it. */}
       <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-36 sm:px-8 lg:pb-20 lg:pt-44">
         <div className="max-w-3xl">
-          <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-hero-text sm:text-sm">
-            <span className="flex gap-1" aria-hidden="true">
-              {[0, 1, 2].map((n) => (
-                <span key={n} className="h-4 w-1.5 -skew-x-[20deg] bg-hero-orange" />
-              ))}
+          {/* The line above the headline is part of the h1, so the page's main
+              heading says what we do and where. It looks the same as before. */}
+          <h1>
+            <span className="flex items-center gap-3 font-inter text-[0.7rem] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-hero-text sm:text-sm">
+              <span className="flex gap-1" aria-hidden="true">
+                {[0, 1, 2].map((n) => (
+                  <span key={n} className="h-4 w-1.5 -skew-x-[20deg] bg-hero-orange" />
+                ))}
+              </span>
+              Tampa Bay&apos;s local junk removal team
+            </span>{" "}
+            <span className="mt-5 block font-hero text-[clamp(2.25rem,12.2vw,5.5rem)] font-black uppercase italic leading-[0.92] tracking-[-0.03em] text-hero-text lg:text-[clamp(4.5rem,6.6vw,6.25rem)]">
+              Junk
+              <br /> gotta go?
             </span>
-            Tampa Bay&apos;s local junk removal team
-          </p>
-
-          <h1 className="mt-5 font-hero text-[clamp(2.25rem,12.2vw,5.5rem)] font-black uppercase italic leading-[0.92] tracking-[-0.03em] text-hero-text lg:text-[clamp(4.5rem,6.6vw,6.25rem)]">
-            Junk
-            <br /> gotta go?
           </h1>
           <p className="mt-4 font-hero text-[clamp(1.25rem,6.3vw,2.75rem)] font-black uppercase italic leading-none tracking-[-0.02em] text-hero-accent lg:text-[clamp(2.25rem,3.3vw,3.1rem)]">
             Take your space back.
@@ -76,6 +79,7 @@ const HeroRedesign = () => {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a
               href={buildTelHref(VOICE_PHONE)}
+              aria-label={`Get started today: call Junk in the Truck Co at ${VOICE_PHONE} for a free quote`}
               className="group inline-flex items-center justify-center gap-3 rounded-xl border-2 border-hero-cta bg-hero-cta px-6 lg:px-5 xl:px-6 py-4 font-hero text-base font-black uppercase italic text-hero-bg transition-colors duration-200 hover:border-hero-accent hover:bg-hero-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Phone

@@ -42,7 +42,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Business NAP + Hours with Schema Markup */}
-          <div itemScope itemType="https://schema.org/LocalBusiness">
+          <div itemScope itemType="https://schema.org/LocalBusiness" itemID="https://www.junkinthetruckco.com/#organization">
             <h3 className="font-hero font-black uppercase italic text-xl mb-6">Contact</h3>
             <div className="space-y-3 text-sm">
               <div>
@@ -132,7 +132,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-hero-accent transition-colors underline-offset-4 hover:underline"
-                  aria-label="Read our five-star Google reviews"
+                  aria-label="5-Star Rated on Google: read our reviews"
                 >
                   5-Star Rated on Google
                 </a>

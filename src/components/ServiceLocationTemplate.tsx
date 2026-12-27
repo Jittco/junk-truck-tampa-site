@@ -67,7 +67,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
-      lowPrice: s.pricing[0]?.price?.replace(/[^0-9]/g, "").slice(0, 3) || "99",
+      lowPrice: s.pricing[0]?.price?.match(/[\d,]+/)?.[0].replace(/,/g, "") || "99",
     },
     url,
   };

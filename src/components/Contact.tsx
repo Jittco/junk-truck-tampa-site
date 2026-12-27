@@ -10,7 +10,7 @@ const Contact = () => (
           844-858-6546
         </a>.
       </p>
-      <BrandButton href="#hcp-lead-iframe" className="mt-6 w-full sm:w-auto">
+      <BrandButton href="#hcp-lead-iframe" aria-label="Request a free quote: go to the junk removal request form below" className="mt-6 w-full sm:w-auto">
         <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
         Request a Free Quote
       </BrandButton>

@@ -26,6 +26,7 @@ const TextPhotoButton = ({ className = "" }: TextPhotoButtonProps) => {
   return (
     <a
       href={buildSmsHref(SMS_PHONE, SMS_BODY)}
+      aria-label={`Text a photo. Get a price. Texts Junk in the Truck Co at ${SMS_PHONE}`}
       className={`inline-flex items-center justify-center gap-3 rounded-xl border-2 border-white px-4 py-4 sm:px-6 lg:px-5 xl:px-6 font-hero text-[0.95rem] font-black sm:text-base uppercase italic text-white transition-colors duration-200 hover:bg-white hover:text-hero-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${className}`}
     >
       <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />

@@ -79,8 +79,9 @@ const DumpsterRental = () => {
     }],
     "serviceType": "Dumpster Rental",
     "offers": {
-      "@type": "Offer",
-      "priceRange": "$400-$600",
+      "@type": "AggregateOffer",
+      "lowPrice": "400",
+      "highPrice": "600",
       "priceCurrency": "USD"
     }
   };
@@ -107,7 +108,7 @@ const DumpsterRental = () => {
       <Breadcrumbs items={[
         { name: "Home", url: "/" },
         { name: "Services", url: "/services/" },
-        { name: "Dumpster Rental", url: "/dumpster-rental/" },
+        { name: "Dumpster Rental", url: "/services/dumpster-rental/" },
       ]} />
 
       {/* Hero Section */}

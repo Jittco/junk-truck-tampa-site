@@ -74,10 +74,10 @@ const WhoWeHelp = () => {
         No matter where you are in Tampa Bay, if you've got junk, we've got the truck.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <BrandButton href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">
+        <BrandButton href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer" aria-label="Book junk removal online with Junk in the Truck Co (opens in a new tab)">
           Book Junk Removal
         </BrandButton>
-        <BrandButton variant="outline" href="tel:844-858-6546">
+        <BrandButton variant="outline" href="tel:844-858-6546" aria-label="Call us: 844-858-6546, Junk in the Truck Co">
           Call Us: 844-858-6546
         </BrandButton>
       </div>

@@ -80,11 +80,11 @@ export default function HowItWorks({
       <div className="mt-12 border-t border-hero-text/20 pt-10">
         <p className={cardTitle}>Ready to get rid of your junk today?</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <BrandButton href={`tel:${PHONE.replace(/[^0-9]/g, "")}`}>
+          <BrandButton href={`tel:${PHONE.replace(/[^0-9]/g, "")}`} aria-label={`Call now get a quote in 60 seconds: Junk in the Truck Co, ${PHONE}`}>
             <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
             Call Now Get a Quote in 60 Seconds
           </BrandButton>
-          <BrandButton variant="outlineLight" href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+          <BrandButton variant="outlineLight" href={BOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Request your free quote online from Junk in the Truck Co (opens in a new tab)">
             <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
             Request Your Free Quote Online
           </BrandButton>

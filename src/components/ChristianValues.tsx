@@ -24,7 +24,7 @@ const ChristianValues = () => (
       </p>
     </div>
 
-    <BrandButton href="tel:8448586546" className="mt-10 w-full sm:w-auto">
+    <BrandButton href="tel:8448586546" aria-label="Call a local junk removal team: Junk in the Truck Co, 844-858-6546" className="mt-10 w-full sm:w-auto">
       <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
       Call a Local Junk Removal Team
     </BrandButton>

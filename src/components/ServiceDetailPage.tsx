@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './
 import LocalBusinessSchema from './LocalBusinessSchema';
 import BreadcrumbSchema from './BreadcrumbSchema';
 import ServiceAreasLinks from './ServiceAreasLinks';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 interface WhoWeServeItem {
   category: string;
   description: string;
@@ -91,6 +91,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     title: "Responsible Disposal",
     description: "We donate, recycle, and dispose of items responsibly."
   }];
+  // The page's real address. Not built from service.slug: four slugs differ from
+  // their live URL (garage-clean-out vs garage-cleanout), which pointed the
+  // canonical and breadcrumbs at addresses that only redirect.
+  const pagePath = `${useLocation().pathname.replace(/\/+$/, "")}/`;
+
   const structuredData = service.slug === 'appliance-removal' ? {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -199,7 +204,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       <LocalBusinessSchema 
         serviceName={service.name}
         serviceDescription={service.metaDescription}
-        serviceUrl={`https://www.junkinthetruckco.com/services/${categorySlug}/${service.slug}/`}
+        serviceUrl={`https://www.junkinthetruckco.com${pagePath}`}
       />
       <Helmet>
         <title>{service.metaTitle}</title>
@@ -207,8 +212,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         <meta property="og:title" content={service.metaTitle} />
         <meta property="og:description" content={service.metaDescription} />
         <meta property="og:image" content={service.heroImage} />
-        <meta property="og:url" content={`https://www.junkinthetruckco.com/services/${categorySlug}/${service.slug}/`} />
-        <link rel="canonical" href={`https://www.junkinthetruckco.com/services/${categorySlug}/${service.slug}/`} />
+        <meta property="og:url" content={`https://www.junkinthetruckco.com${pagePath}`} />
+        <link rel="canonical" href={`https://www.junkinthetruckco.com${pagePath}`} />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
         </script>
@@ -221,7 +226,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           { name: "Home", url: "/" },
           { name: "Services", url: "/services" },
           { name: categoryName, url: `/services/${categorySlug}/` },
-          { name: service.name, url: `/services/${categorySlug}/${service.slug}/` },
+          { name: service.name, url: pagePath },
         ]}
       />
 
