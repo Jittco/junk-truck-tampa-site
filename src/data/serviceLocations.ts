@@ -171,9 +171,8 @@ export const serviceLocations: ServiceLocation[] = [
     whyHere:
       "Brandon's housing stock is dominated by 1990s–2010s tract homes with oversized garages that turn into long-term storage. We run two to three Brandon garage cleanouts a week, mostly in Bloomingdale, Providence Lakes, Brandon Pointe, and the FishHawk corridor along Lithia-Pinecrest Road.",
     pricing: [
-      { label: "Single-car garage", price: "$350–$550", notes: "Standard contents, no hazardous materials." },
-      { label: "2-car garage", price: "$550–$900", notes: "Most Brandon HOA-community jobs land here." },
-      { label: "3-car or oversized", price: "$900–$1,500", notes: "Includes overhead racks, workbenches, and tool wall." },
+      { label: "Garage that fills about half the truck", price: "$400–$650", notes: "Priced by how much truck you fill." },
+      { label: "Garage that fills the truck", price: "$700–$950", notes: "Our truck holds 20 cubic yards." },
     ],
     process: [
       { step: "Free on-site or text-photo quote", detail: "Text us a few photos and we'll send a flat quote, usually within an hour during business hours." },
@@ -187,7 +186,7 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "How much does a garage cleanout cost in Brandon FL?",
         answer:
-          "A garage cleanout in Brandon, FL typically costs $350–$550 for a single-car garage, $550–$900 for a standard 2-car garage, and $900–$1,500 for a 3-car or oversized garage. Pricing is flat per-job and includes loading, donation routing, hazmat hand-off, and a broom-clean slab, with no per-pound charges.",
+          "A garage cleanout in Brandon, FL usually costs $400–$950. Most fill between half a truck ($400–$650) and a full truck ($700–$950). You get a flat price before we start, and it includes loading, donation routing, hazmat hand-off, and a broom-clean slab, with no per-pound charges.",
       },
       {
         question: "What can you take out of a Brandon garage?",
@@ -233,10 +232,7 @@ export const serviceLocations: ServiceLocation[] = [
     whyHere:
       "Riverview's master-planned communities (Summerfield, Panther Trace, Rivercrest, South Fork, Triple Creek) were built fast in the 2000s with builder-grade resin and wood sheds. Twenty years of Florida sun and humidity has those failing on schedule. We tear down four to six sheds a month between US-301 and Big Bend Road.",
     pricing: [
-      { label: "Resin / plastic shed (Rubbermaid, Suncast)", price: "$350–$550", notes: "Including slab sweep." },
-      { label: "Metal shed (Arrow, Lifetime)", price: "$400–$650", notes: "Sharp-edge disposal included." },
-      { label: "Wood shed up to 10x12", price: "$650–$1,100", notes: "Most common Riverview job." },
-      { label: "Wood shed 12x16+ or with loft", price: "$1,100–$1,800", notes: "Two-day job possible." },
+      { label: "Shed removal", price: "$200–$2,000", notes: "Depends on size, location, and construction type." },
     ],
     process: [
       { step: "Quote with one photo", detail: "Text a photo of the shed and a measurement. We send a flat quote and confirm gate access." },
@@ -250,7 +246,7 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "How much does shed removal cost in Riverview FL?",
         answer:
-          "Shed removal in Riverview, FL ranges from $350 for a small resin shed to $1,800 for a 12x16 wood shed with a loft. The most common 8x10 or 10x12 wood shed runs $650–$1,100, including full demolition, haul-away, anchor removal, and a magnet-swept clean footprint.",
+          "Shed removal in Riverview, FL ranges from $200 to $2,000, depending on size, location, and construction type. You get the price before we start, and it includes full demolition, haul-away, anchor removal, and a magnet-swept clean footprint.",
       },
       {
         question: "Do I need a permit to remove a shed in Riverview?",
@@ -296,7 +292,7 @@ export const serviceLocations: ServiceLocation[] = [
     whyHere:
       "South Tampa's mix of 1920s bungalows and modern high-rises means appliance removal here is rarely simple. Tight kitchen doorways in Hyde Park, freight-elevator coordination on Bayshore, and saltwater-corroded units from Davis Islands keep our crews busy. We pick up 10–15 South Tampa appliances every week.",
     pricing: [
-      { label: "Single appliance (fridge, washer, dryer, oven)", price: "$99–$175", notes: "Curbside or first-floor pickup." },
+      { label: "Single appliance (fridge, washer, dryer, oven)", price: "From $89", notes: "Depends on your location and where the appliance is in the home." },
       { label: "Bundle of 2–3 appliances", price: "$175–$295", notes: "Most common kitchen swap-out." },
       { label: "Full kitchen / laundry strip", price: "$295–$550", notes: "Fridge + range + dishwasher + microwave + W/D." },
       { label: "Bayshore high-rise pickup", price: "+$50–$100", notes: "Covers freight elevator + dock booking." },
@@ -313,7 +309,7 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "How much does appliance removal cost in South Tampa?",
         answer:
-          "Appliance removal in South Tampa costs $99–$175 for a single fridge, washer, dryer, or oven, and $175–$295 for a bundle of two or three. Full kitchen strip-outs run $295–$550. Bayshore high-rise pickups add $50–$100 to cover freight-elevator and loading-dock coordination.",
+          "Appliance removal in South Tampa starts at $89 for a single fridge, washer, dryer, or oven, depending on your location and where the appliance is in the home. A bundle of two or three runs $175–$295. Full kitchen strip-outs run $295–$550. Bayshore high-rise pickups add $50–$100 to cover freight-elevator and loading-dock coordination.",
       },
       {
         question: "Do you take refrigerators in South Tampa?",

@@ -823,7 +823,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does shed removal cost in Valrico?",
         answer:
-          "Shed removal is a demolition job rather than a straight truck-fill, so it is quoted individually. As an example, most Valrico sheds land around $400–$900 depending on size, material, and access. We disassemble in place and haul everything, leaving the pad clean.",
+          "Shed removal is a demolition job rather than a straight truck-fill, so it is quoted individually. Shed removal ranges from $200 to $2,000, depending on size, location, and construction type. We disassemble in place and haul everything, leaving the pad clean.",
       },
       {
         question: "Can you handle FishHawk-adjacent neighborhoods?",

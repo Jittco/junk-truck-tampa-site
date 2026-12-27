@@ -134,7 +134,9 @@ They live in `src/config/hero.ts` and `src/pages/DumpsterRental.tsx`.
 **Junk removal** — the truck is 20 cubic yards. Public pricing is the four-tier
 framework, and nothing else: single item $99, small load (1/4 truck) $175–$289,
 half truck $400–$650, full truck $700–$950. A garage cleanout spans half to full
-truck, so it is quoted $400–$950. The detailed fractional pricing used
+truck, so it is quoted $400–$950, on every page including Brandon. Shed removal
+is $200–$2,000 everywhere. A single appliance starts at $89, depending on the
+address and where the appliance is in the home (Carlos, December 2026). The detailed fractional pricing used
 internally is deliberately not published anywhere on the site.
 
 **Dumpster rental** — a separate service from the junk truck. Two sizes:
