@@ -1,3 +1,4 @@
+import TrustindexWidget from "@/components/TrustindexWidget";
 import { Phone, MapPin, ExternalLink, Facebook, Instagram, Building, Clock, ShieldCheck, Leaf, Award } from "lucide-react";
 
 const serviceAreas = [
@@ -25,7 +26,7 @@ const services = [
 
 const Footer = () => {
   return (
-    <footer className="border-t-[6px] border-hero-orange bg-hero-bg text-hero-text py-16 md:py-20">
+    <footer className="border-t-[6px] border-hero-orange bg-hero-bg text-hero-text pt-16 pb-36 md:pt-20 lg:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
         {/* Tagline / authority line */}
@@ -161,16 +162,23 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-8 pt-6 border-t border-hero-text/20 text-center space-y-3">
-          <div className="flex justify-center gap-4 text-sm">
-            <a href="/privacy-policy" className="font-inter hover:text-hero-accent transition-colors opacity-70 hover:opacity-100">Privacy Policy</a>
-            <span className="opacity-40" aria-hidden="true">|</span>
-            <a href="/terms-of-service" className="font-inter hover:text-hero-accent transition-colors opacity-70 hover:opacity-100">Terms of Service</a>
+        {/* Google "Top Rated" badge bottom left, copyright centred beside it */}
+        <div className="mt-8 grid items-center gap-8 border-t border-hero-text/20 pt-6 lg:grid-cols-[1fr_auto_1fr]">
+          <TrustindexWidget
+            widgetId="61013c888c32598587061069ce4"
+            lazy
+            className="order-last min-h-20 min-w-0 lg:order-none lg:w-[286px]"
+          />
+          <div className="space-y-3 text-center">
+            <div className="flex justify-center gap-4 text-sm">
+              <a href="/privacy-policy" className="font-inter hover:text-hero-accent transition-colors opacity-70 hover:opacity-100">Privacy Policy</a>
+              <span className="opacity-40" aria-hidden="true">|</span>
+              <a href="/terms-of-service" className="font-inter hover:text-hero-accent transition-colors opacity-70 hover:opacity-100">Terms of Service</a>
+            </div>
+            <p className="font-inter text-sm opacity-70">
+              © {new Date().getFullYear()} Junk in the Truck Co. All rights reserved.
+            </p>
           </div>
-          <p className="font-inter text-sm opacity-70">
-            © {new Date().getFullYear()} Junk in the Truck Co. All rights reserved.
-          </p>
         </div>
       </div>
     </footer>

@@ -6,6 +6,8 @@ interface TrustindexWidgetProps {
   /** Shown until the live widget appears, and kept if it never does. */
   fallback?: ReactNode;
   className?: string;
+  /** Wait until the visitor scrolls near it. Use for anything below the fold. */
+  lazy?: boolean;
 }
 
 /**
@@ -13,7 +15,7 @@ interface TrustindexWidgetProps {
  * script tag, so the tag has to be added inside our container after mount
  * rather than written into the page.
  */
-const TrustindexWidget = ({ widgetId, fallback, className }: TrustindexWidgetProps) => {
+const TrustindexWidget = ({ widgetId, fallback, className, lazy = false }: TrustindexWidgetProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -29,8 +31,8 @@ const TrustindexWidget = ({ widgetId, fallback, className }: TrustindexWidgetPro
     resize.observe(container);
 
     const src = `https://cdn.trustindex.io/loader.js?${widgetId}`;
-    // Small delay improves reliability when the widget is near the top.
-    const timer = window.setTimeout(() => {
+    let timer: number | undefined;
+    const load = () => {
       // Prevent duplicate loads (React StrictMode / remounts)
       if (container.querySelector("script, .ti-widget")) return;
       const script = document.createElement("script");
@@ -39,13 +41,26 @@ const TrustindexWidget = ({ widgetId, fallback, className }: TrustindexWidgetPro
       script.async = true;
       script.onerror = () => console.error("[TrustIndex] loader failed to load");
       container.appendChild(script);
-    }, 250);
+    };
+
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        load();
+      },
+      { rootMargin: "600px" },
+    );
+    if (lazy) near.observe(container);
+    // Small delay improves reliability when the widget is near the top.
+    else timer = window.setTimeout(load, 250);
 
     return () => {
       window.clearTimeout(timer);
+      near.disconnect();
       resize.disconnect();
     };
-  }, [widgetId]);
+  }, [widgetId, lazy]);
 
   return (
     <div className={className}>
