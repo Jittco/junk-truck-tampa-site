@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ChevronDown, Menu, X, Phone, ChevronRight, MessageSquare } from "lucide-react";
@@ -31,6 +31,26 @@ const Navigation = () => {
   const isDumpsterPage =
     pathname.replace(/\/+$/, "").toLowerCase() === DUMPSTER_PATH;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // On the home page the hero has its own buttons, so the phone button bar
+  // waits until the hero has scrolled up behind the header. Other pages have no
+  // #home-hero and show the bar from the start.
+  const isHome = pathname === "/";
+  const [isPastHero, setIsPastHero] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const hero = document.getElementById("home-hero");
+    if (!hero) {
+      setIsPastHero(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsPastHero(!entry.isIntersecting),
+      { rootMargin: "-112px 0px 0px 0px" }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [isHome]);
+  const showButtonBar = !isHome || isPastHero;
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
   const [isDemolitionDropdownOpen, setIsDemolitionDropdownOpen] = useState(false);
   const [isJunkRemovalDropdownOpen, setIsJunkRemovalDropdownOpen] = useState(false);
@@ -281,7 +301,7 @@ const Navigation = () => {
       </header>
 
       {/* Mobile Sticky Buttons */}
-      <div className={`lg:hidden fixed bottom-0 left-0 right-0 z-50 ${isDumpsterPage ? "p-3" : "p-4"} bg-white border-t`}>
+      <div className={`lg:hidden fixed bottom-0 left-0 right-0 z-50 ${isDumpsterPage ? "p-3" : "p-4"} bg-white border-t transition-[transform,visibility] duration-300 motion-reduce:transition-none ${showButtonBar ? "visible translate-y-0" : "invisible translate-y-full"}`}>
         <div className="flex gap-3">
           {/* Two lines, not one. At 375px each button gets 165px, and "Text for
               Dumpster Availability" needs 200px on one line at 14px — it only

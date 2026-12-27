@@ -16,7 +16,7 @@ const REASSURANCE = ["Free Quotes", "Upfront Pricing", "No Obligation"];
  */
 const HeroRedesign = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-hero-bg">
+    <section id="home-hero" className="relative isolate overflow-hidden bg-hero-bg">
       {/* Photo bleeds from the right. On mobile it sits behind everything at
           low contrast; from lg up it occupies its own column so the headline
           never has to fight the image for legibility. */}
