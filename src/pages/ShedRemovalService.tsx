@@ -20,7 +20,7 @@ const ShedRemovalService: React.FC = () => {
   // Custom Why Choose Us section for shed removal
   const whyChooseUsFeatures = [
     { icon: Shield, text: "Licensed & insured professionals" },
-    { icon: DollarSign, text: "Free, upfront estimates — no hidden fees" },
+    { icon: DollarSign, text: "Free, upfront estimates, no hidden fees" },
     { icon: Recycle, text: "Eco-friendly disposal & recycling practices" },
     { icon: Clock, text: "Same-day or next-day appointments" },
     { icon: ThumbsUp, text: "Friendly, local team you can trust" }
@@ -155,7 +155,7 @@ const ShedRemovalService: React.FC = () => {
                   When you book shed demolition and removal with Junk in the Truck Co, we handle everything from start to finish. Our team will disassemble, break down, and clean up the debris left behind from your old shed.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  We know pricing matters, which is why we provide free, no-obligation estimates so you can plan your project without stress. Our upfront pricing includes taxes, labor, and disposal fees — no hidden costs, no surprises.
+                  We know pricing matters, which is why we provide free, no-obligation estimates so you can plan your project without stress. Our upfront pricing includes taxes, labor, and disposal fees, no hidden costs, no surprises.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   Upon arrival, we confirm your estimate before starting. Once approved, our crew gets to work immediately and hauls away every piece of debris. All you need to do is sit back and enjoy your newly cleared space.

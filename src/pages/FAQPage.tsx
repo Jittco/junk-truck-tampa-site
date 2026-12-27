@@ -68,7 +68,7 @@ const faqCategories = [
       },
       {
         question: "What if the donation center won't accept my items?",
-        answer: "No problem. Our fee-based donation service includes disposal if your items are declined — so nothing is left behind."
+        answer: "No problem. Our fee-based donation service includes disposal if your items are declined, so nothing is left behind."
       },
       {
         question: "Can I get a donation receipt?",
@@ -98,15 +98,15 @@ const faqCategories = [
       },
       {
         question: "Do you provide upfront pricing?",
-        answer: "Yes. We're committed to transparency — you'll always know the final price before we begin."
+        answer: "Yes. We're committed to transparency. You'll always know the final price before we begin."
       },
       {
         question: "How do I book an appointment?",
-        answer: "You can book online anytime, or call our main line at 844-858-6546. You can also call or text 813-531-9858 — send a photo of your pile to that number and we'll text a price back."
+        answer: "You can book online anytime, or call our main line at 844-858-6546. You can also call or text 813-531-9858. Send a photo of your pile to that number and we'll text a price back."
       },
       {
         question: "Why should I choose Junk in the Truck Co. over a national brand?",
-        answer: "As a locally owned and faith-driven company, we take pride in serving our community with integrity, personalized service, and fair prices — something you don't always get from large national chains."
+        answer: "As a locally owned and faith-driven company, we take pride in serving our community with integrity, personalized service, and fair prices, something you don't always get from large national chains."
       }
     ]
   }
@@ -116,17 +116,17 @@ const FAQPage = () => {
   return (
     <>
       <Helmet>
-        <title>Junk Removal FAQs – Junk in the Truck Co.</title>
+        <title>Junk Removal FAQs | Junk in the Truck Co.</title>
         <meta 
           name="description" 
-          content="Answers to common Tampa Bay junk removal questions — pricing, scheduling, what we take, donations, and our Hillsborough & Pinellas service areas." 
+          content="Answers to common Tampa Bay junk removal questions: pricing, scheduling, what we take, donations, and our Hillsborough & Pinellas service areas." 
         />
         <meta name="keywords" content="junk removal FAQ, Tampa Bay junk removal questions, pricing, scheduling, donations, service areas" />
         <link rel="canonical" href="https://www.junkinthetruckco.com/faq" />
         
         {/* Open Graph */}
-        <meta property="og:title" content="Junk Removal FAQs – Junk in the Truck Co." />
-        <meta property="og:description" content="Answers to common Tampa Bay junk removal questions — pricing, scheduling, what we take, donations, and service areas." />
+        <meta property="og:title" content="Junk Removal FAQs | Junk in the Truck Co." />
+        <meta property="og:description" content="Answers to common Tampa Bay junk removal questions: pricing, scheduling, what we take, donations, and service areas." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.junkinthetruckco.com/faq" />
         
@@ -269,7 +269,7 @@ const FAQPage = () => {
                 "name": "How do I book an appointment?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Book online at https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae, or call our main line at 844-858-6546. You can also call or text 813-531-9858 — send a photo of your pile to that number and we'll text a price back."
+                  "text": "Book online at https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae, or call our main line at 844-858-6546. You can also call or text 813-531-9858. Send a photo of your pile to that number and we'll text a price back."
                 }
               },
               {
@@ -277,7 +277,7 @@ const FAQPage = () => {
                 "name": "Why should I choose Junk in the Truck Co. over a national brand?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "We're a local, faith-driven team focused on integrity, personalized service, and fair pricing—backed by great reviews from Tampa Bay customers."
+                  "text": "We're a local, faith-driven team focused on integrity, personalized service, and fair pricing, backed by great reviews from Tampa Bay customers."
                 }
               }
             ]
@@ -298,7 +298,7 @@ const FAQPage = () => {
             <div className="container mx-auto px-4 max-w-4xl">
               <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-anton mb-6 text-foreground">
-                  Junk Removal FAQs – Junk in the Truck Co.
+                  Junk Removal FAQs | Junk in the Truck Co.
                 </h1>
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                   Have questions about junk removal in Tampa Bay? You're not alone. We've collected the most common questions from our customers across Hillsborough and Pinellas counties to make booking easy and stress-free. From pricing and scheduling to donations and disposal, here's everything you need to know.

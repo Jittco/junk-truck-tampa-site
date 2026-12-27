@@ -25,7 +25,7 @@ const ServiceAreas = () => {
 
         <div className="text-center">
           <p className="mb-6 text-lg text-slate-50">
-            Don't see your city? Call us at <a href="tel:844-858-6546" className="text-foreground font-semibold hover:text-primary transition-colors">844-858-6546</a> — chances are we're already nearby.
+            Don't see your city? Call us at <a href="tel:844-858-6546" className="text-foreground font-semibold hover:text-primary transition-colors">844-858-6546</a>. Chances are we're already nearby.
           </p>
           <Button size="lg" className="bg-white hover:bg-gray-100 text-black font-semibold" asChild>
             <Link to="/service-areas">👉 AREAS WE COVER</Link>

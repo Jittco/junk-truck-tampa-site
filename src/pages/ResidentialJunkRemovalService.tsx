@@ -291,7 +291,7 @@ const ResidentialJunkRemovalService: React.FC = () => {
               <div className="border rounded-lg p-4 bg-green-50">
                 <h4 className="mb-2 font-medium text-xl text-slate-950">Small Load</h4>
                 <p className="text-2xl font-bold text-primary mb-2">$175-$289</p>
-                <p className="text-sm text-slate-950">1/4 truck — a closet or a pile in the garage</p>
+                <p className="text-sm text-slate-950">1/4 truck: a closet or a pile in the garage</p>
               </div>
               <div className="border rounded-lg p-4 bg-green-50">
                 <h4 className="mb-2 font-medium text-xl text-slate-950">Half Truck</h4>

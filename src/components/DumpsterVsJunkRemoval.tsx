@@ -30,10 +30,10 @@ const options = [
 
 const DumpsterVsJunkRemoval = () => (
   <Section tone="sand">
-    <SectionHeading title="Dumpster Rental vs. Junk Removal in Tampa Bay — Which Is Right for You?">
+    <SectionHeading title="Dumpster Rental vs. Junk Removal in Tampa Bay: Which Is Right for You?">
       <p>
         Wondering whether to book a dumpster rental in Tampa or go with full-service junk removal?
-        Both options save you time and hassle — it just depends on your project. Here's a side-by-side comparison:
+        Both options save you time and hassle. It just depends on your project. Here's a side-by-side comparison:
       </p>
     </SectionHeading>
 
@@ -62,7 +62,7 @@ const DumpsterVsJunkRemoval = () => (
 
     <p className="mt-10 text-base sm:text-lg">
       <strong>Not sure which option is right for your project?</strong>{" "}
-      Call us at <a href="tel:844-858-6546" className={inlineLink}>844-858-6546</a> — we'll recommend the most affordable and convenient choice for you.
+      Call us at <a href="tel:844-858-6546" className={inlineLink}>844-858-6546</a> and we'll recommend the most affordable and convenient choice for you.
     </p>
   </Section>
 );

@@ -84,7 +84,7 @@ const Pricing = () => {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.junkinthetruckco.com/pricing" />
         <meta property="og:title" content="Junk Removal Pricing | Pay by Truck Space | Tampa Bay" />
-        <meta property="og:description" content="Transparent junk removal pricing in Tampa Bay. Pay only for the truck space you use — no hidden fees." />
+        <meta property="og:description" content="Transparent junk removal pricing in Tampa Bay. Pay only for the truck space you use, no hidden fees." />
         <script type="application/ld+json">{JSON.stringify(pricingFaqSchema)}</script>
       </Helmet>
 
@@ -164,7 +164,7 @@ const Pricing = () => {
                 <div className="border rounded-lg p-4 bg-green-50">
                   <h4 className="mb-2 font-medium text-xl text-slate-950">Small Load</h4>
                   <p className="text-2xl font-bold text-primary mb-2">$175-$289</p>
-                  <p className="text-sm text-slate-950">1/4 truck — a closet, a small shed, a pile in the garage</p>
+                  <p className="text-sm text-slate-950">1/4 truck: a closet, a small shed, a pile in the garage</p>
                 </div>
                 <div className="border rounded-lg p-4 bg-green-50">
                   <h4 className="mb-2 font-medium text-xl text-slate-950">Half Truck</h4>
@@ -195,7 +195,7 @@ const Pricing = () => {
                 What You Can Expect from Junk in the Truck Co.
               </h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
-                See how our team makes junk removal simple, stress-free, and affordable. From start to finish, we handle everything — so you can relax knowing the job's done right.
+                See how our team makes junk removal simple, stress-free, and affordable. From start to finish, we handle everything, so you can relax knowing the job's done right.
               </p>
             </div>
 
@@ -225,7 +225,7 @@ const Pricing = () => {
 
             <div className="text-center mt-8">
               <p className="text-lg font-medium text-foreground">
-                Experience the difference with Junk in the Truck Co. — we make junk removal easy!
+                Experience the difference with Junk in the Truck Co. We make junk removal easy!
               </p>
             </div>
           </div>
@@ -242,7 +242,7 @@ const Pricing = () => {
                 Dumpster vs. Junk Removal: Which is Right for You?
               </h2>
               <p className="text-lg max-w-4xl mx-auto text-slate-50">
-                Many Tampa Bay homeowners ask: "Is it cheaper to rent a dumpster or hire a junk removal company?" The truth is — it depends on your project. Both options save you trips to the dump, but they serve different needs. Here's a simple comparison to help you decide.
+                Many Tampa Bay homeowners ask: "Is it cheaper to rent a dumpster or hire a junk removal company?" The truth is, it depends on your project. Both options save you trips to the dump, but they serve different needs. Here's a simple comparison to help you decide.
               </p>
             </div>
 
@@ -369,7 +369,7 @@ const Pricing = () => {
                       <Check className="h-4 w-4 text-primary" />
                       Cost-Effectiveness
                     </h4>
-                    <p className="text-muted-foreground text-sm">Flat, transparent pricing — pay only for truck space used</p>
+                    <p className="text-muted-foreground text-sm">Flat, transparent pricing. Pay only for truck space used</p>
                   </div>
                   
                   <div>
@@ -401,7 +401,7 @@ const Pricing = () => {
                       <Check className="h-4 w-4 text-primary" />
                       Stress Level
                     </h4>
-                    <p className="text-muted-foreground text-sm">Higher convenience — we take the burden off your shoulders</p>
+                    <p className="text-muted-foreground text-sm">Higher convenience. We take the burden off your shoulders</p>
                   </div>
                 </div>
               </div>
@@ -430,7 +430,7 @@ const Pricing = () => {
                 </h2>
               </div>
               <p className="text-lg text-muted-foreground max-w-4xl mx-auto mb-6">
-                Not every job is a full truckload — and that's okay! At Junk in the Truck Co., we pick up small loads, too. Whether it's a single piece of furniture, an old mattress, or just a few items, our team is here to make removal fast and hassle-free.
+                Not every job is a full truckload, and that's okay! At Junk in the Truck Co., we pick up small loads, too. Whether it's a single piece of furniture, an old mattress, or just a few items, our team is here to make removal fast and hassle-free.
               </p>
               <p className="text-lg text-muted-foreground max-w-4xl mx-auto mb-8">
                 We also offer fee-based donation pickups so that gently used items can find a second home instead of heading straight to the landfill.
@@ -585,7 +585,7 @@ const Pricing = () => {
                 </div>
                 <div className="flex items-start gap-3 p-4 bg-card rounded-lg border">
                   <Check className="h-5 w-5 text-primary flex-shrink-0 mt-1" />
-                  <span className="text-slate-950 font-medium">Save yourself the hassle and let us deliver your donations — and handle the rest if they aren't accepted.</span>
+                  <span className="text-slate-950 font-medium">Save yourself the hassle and let us deliver your donations, and handle the rest if they aren't accepted.</span>
                 </div>
               </div>
 

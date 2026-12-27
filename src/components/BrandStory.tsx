@@ -12,11 +12,11 @@ const BrandStory = () => (
 
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-7">
-        <YouTubeLite id="e52h_dQO0R4" title="Junk in the Truck Co — Overview" />
+        <YouTubeLite id="e52h_dQO0R4" title="Junk in the Truck Co: Overview" />
       </div>
       <div className="lg:col-span-5">
         <blockquote className="text-lg font-medium leading-relaxed sm:text-xl">
-          "In 2019, our founder started Junk in the Truck Co. with just a Chevy S10 and a trailer — hauling away items for neighbors while working shifts at Barnes & Noble. What began as a side hustle quickly became a calling: to serve the community with integrity, fair pricing, and a helping hand."
+          "In 2019, our founder started Junk in the Truck Co. with just a Chevy S10 and a trailer, hauling away items for neighbors while working shifts at Barnes & Noble. What began as a side hustle quickly became a calling: to serve the community with integrity, fair pricing, and a helping hand."
         </blockquote>
         <BrandButton href="/our-story" className="mt-8 w-full sm:w-auto">
           Learn More About Our Story

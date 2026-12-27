@@ -4,14 +4,14 @@ import { Section, SectionHeading, cardTitle, inlineLink } from "@/components/red
 const WhatWeTake = () => {
   const itemsWeRemove = [
     { text: "Household junk & clutter", bold: "Household junk" },
-    { text: "Old Furniture Removal – couches, mattresses & more", bold: "Old Furniture Removal" },
-    { text: "Appliance Recycling – fridges, washers & dryers", bold: "Appliance Recycling" },
+    { text: "Old Furniture Removal: couches, mattresses & more", bold: "Old Furniture Removal" },
+    { text: "Appliance Recycling: fridges, washers & dryers", bold: "Appliance Recycling" },
     { text: "Yard waste & debris removal", bold: "Yard waste" },
-    { text: "Construction Debris Hauling – renovation & remodel waste", bold: "Construction Debris Hauling" },
+    { text: "Construction Debris Hauling: renovation & remodel waste", bold: "Construction Debris Hauling" },
     { text: "Electronics disposal (small quantities)", bold: "Electronics disposal" },
     { text: "Office & commercial junk removal", bold: "commercial junk removal" },
     { text: "Tires (additional disposal fee)", bold: "Tires" },
-    { text: "Large auto parts – engines, transmissions, bumpers, doors (fluids drained)", bold: "Large auto parts" }
+    { text: "Large auto parts: engines, transmissions, bumpers, doors (fluids drained)", bold: "Large auto parts" }
   ];
   // "Tires & large auto parts" used to sit in this list. Both are in fact taken —
   // tires for an additional disposal fee, large auto parts once oil, fuel and
@@ -21,7 +21,7 @@ const WhatWeTake = () => {
   const itemsWeDont = ["Hazardous waste & toxic materials", "Paints, stains & solvents", "Oils, fuels & flammable liquids", "Asbestos or contaminated items", "Batteries & chemicals", "Medical waste & sharps", "Propane tanks & pressurized containers"];
   return (
     <Section tone="dark">
-      <SectionHeading dark title="What We Take — and What We Don't">
+      <SectionHeading dark title="What We Take and What We Don't">
         <p>At Junk in the Truck Co., we make junk removal simple. From household clutter to heavy debris, we'll haul away almost anything with just a few exceptions for safety and compliance.</p>
       </SectionHeading>
 

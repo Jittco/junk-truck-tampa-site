@@ -65,7 +65,7 @@ const CommercialCommitments = () => (
 
       <p className="text-sm text-muted-foreground mt-8 max-w-3xl mx-auto text-center">
         Commercial pricing still varies with volume, labor, access, disposal,
-        material, timing, and scope — a loading-dock job and a fourth-floor
+        material, timing, and scope. A loading-dock job and a fourth-floor
         walk-up are not the same job. Larger or specialized work is quoted after
         a walkthrough. We are licensed and insured.
       </p>
@@ -97,7 +97,7 @@ const CommercialJunkRemovalService: React.FC = () => {
       },
       {
         question: "Do you handle larger demolition work?",
-        answer: "We take the small teardowns — sheds, fences, interior strip-outs, and similar. Anything structural or permitted goes to our sister company, DND Demolition, which is set up for that work."
+        answer: "We take the small teardowns: sheds, fences, interior strip-outs, and similar. Anything structural or permitted goes to our sister company, DND Demolition, which is set up for that work."
       }
     ],
     order: 2

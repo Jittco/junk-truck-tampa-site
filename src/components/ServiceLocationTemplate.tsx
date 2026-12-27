@@ -145,7 +145,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
             What {s.serviceName} Usually Costs in {s.cityName}
           </h2>
           <p className="text-muted-foreground mb-6">
-            Typical examples from jobs like yours — not a fixed price list. Junk
+            Typical examples from jobs like yours, not a fixed price list. Junk
             removal is priced by how much truck you fill, and every job is quoted
             before we start.
           </p>
@@ -161,7 +161,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
             ))}
           </div>
           <p className="text-sm text-muted-foreground mt-4">
-            <SmsText>Flat, upfront pricing — never per-pound. Final quote confirmed on-site or via text photos.</SmsText>
+            <SmsText>Flat, upfront pricing, never per-pound. Final quote confirmed on-site or via text photos.</SmsText>
           </p>
         </div>
       </section>
@@ -192,7 +192,7 @@ const ServiceLocationTemplate = ({ data: s }: Props) => {
       <section className="py-12 bg-muted/30 border-b border-border">
         <div className="container mx-auto px-4 max-w-4xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
-            Local Realities — {s.cityName}
+            Local Realities: {s.cityName}
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">{s.localContext}</p>
         </div>

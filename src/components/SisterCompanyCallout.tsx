@@ -54,7 +54,7 @@ const SisterCompanyCallout = () => {
             </h2>
 
             <p className="mt-5 max-w-2xl leading-relaxed text-[#c3cad8]">
-              We handle the everyday teardowns ourselves — fences, decks, sheds,
+              We handle the everyday teardowns ourselves: fences, decks, sheds,
               playsets, pergolas, driveways and interior demo. If your project
               is a mobile home, a full structure, or a larger commercial
               teardown, that&apos;s our sister company&apos;s wheelhouse.
@@ -94,7 +94,7 @@ const SisterCompanyCallout = () => {
               >
                 844-858-6546
               </a>{" "}
-              and we&apos;ll tell you straight — even if the answer is the other
+              and we&apos;ll tell you straight, even if the answer is the other
               guys.
             </p>
           </div>

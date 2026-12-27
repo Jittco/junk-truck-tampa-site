@@ -59,7 +59,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
         "From 1920s craftsman bungalows off Swann Avenue to the high-rise condos around Hyde Park Village, our crew knows how to get junk out of Hyde Park's tightest spaces without scratching a wall.",
     },
     whatMakesItUnique:
-      "Hyde Park is one of Tampa's oldest neighborhoods, and that shows up in every job we do here. Narrow brick streets, original detached garages, attics with steep pull-down ladders, and walk-up condos above Hyde Park Village all need a careful approach. We've cleared century-old basements full of inherited furniture and emptied modern lofts on West Platt — same crew, same care.",
+      "Hyde Park is one of Tampa's oldest neighborhoods, and that shows up in every job we do here. Narrow brick streets, original detached garages, attics with steep pull-down ladders, and walk-up condos above Hyde Park Village all need a careful approach. We've cleared century-old basements full of inherited furniture and emptied modern lofts on West Platt, same crew, same care.",
     homeAndPropertyTypes: [
       "Historic bungalows and craftsman homes (Hyde Park North)",
       "Renovated Mediterranean Revival estates near Bayshore Boulevard",
@@ -71,7 +71,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Pre-renovation cleanouts",
         description:
-          "Most Hyde Park renovations start with a junk haul — old built-ins, plaster debris from prep work, and decades of attic storage.",
+          "Most Hyde Park renovations start with a junk haul: old built-ins, plaster debris from prep work, and decades of attic storage.",
       },
       {
         title: "Estate cleanouts in family homes",
@@ -105,7 +105,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "Do you serve historic homes in Hyde Park?",
         answer:
-          "Yes — historic homes are most of what we work on in Hyde Park. Our crew is trained to protect plaster walls, original hardwood floors, narrow stairways, and steep attic ladders. We use furniture pads, floor runners, and shoulder dollies on every historic home cleanout.",
+          "Yes. Historic homes are most of what we work on in Hyde Park. Our crew is trained to protect plaster walls, original hardwood floors, narrow stairways, and steep attic ladders. We use furniture pads, floor runners, and shoulder dollies on every historic home cleanout.",
       },
       {
         question: "Can you remove furniture from a Hyde Park Village condo?",
@@ -117,12 +117,12 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "Do you work in the 33606 zip code?",
         answer:
-          "Yes — 33606 is one of our most-served zip codes. We provide same-day and next-day junk removal across all of Hyde Park, including the historic district, Hyde Park North, and the SoHo corridor.",
+          "Yes. 33606 is one of our most-served zip codes. We provide same-day and next-day junk removal across all of Hyde Park, including the historic district, Hyde Park North, and the SoHo corridor.",
       },
       {
         question: "How do you handle alley-only homes in Hyde Park?",
         answer:
-          "Many Hyde Park homes use rear alley access for garages and trash. We can stage the truck in the alley or on the street side — whichever causes less disruption. Just let us know during the quote.",
+          "Many Hyde Park homes use rear alley access for garages and trash. We can stage the truck in the alley or on the street side, whichever causes less disruption. Just let us know during the quote.",
       },
       {
         question: "Can you do same-day pickup in Hyde Park?",
@@ -152,12 +152,12 @@ export const southTampaNeighborhoods: Neighborhood[] = [
     ],
     jobStories: [
       {
-        title: "Full attic cleanout — 1920s bungalow off Swann Ave",
+        title: "Full attic cleanout: 1920s bungalow off Swann Ave",
         summary:
           "Three generations of stored furniture, holiday decor, and old paperwork cleared from a steep pull-down attic in under four hours. We donated two pieces to a local thrift partner and recycled all metals.",
       },
       {
-        title: "Hot tub removal — Hyde Park backyard, narrow side gate",
+        title: "Hot tub removal: Hyde Park backyard, narrow side gate",
         summary:
           "A 6-person hot tub disassembled in place and hauled through a 32-inch side gate without removing fence panels. Concrete pad left clean and ready for a new pergola install.",
       },
@@ -183,7 +183,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       "Junk removal in Beach Park, Tampa. We handle waterfront tear-outs, mid-century renovations, and large estate cleanouts. Upfront pricing, fully insured local crew.",
     hero: {
       intro:
-        "Beach Park's deep waterfront lots and mid-century ranches generate some of the biggest junk removal jobs in South Tampa — and we love them.",
+        "Beach Park's deep waterfront lots and mid-century ranches generate some of the biggest junk removal jobs in South Tampa, and we love them.",
     },
     whatMakesItUnique:
       "Beach Park sits between Westshore and South Tampa proper, and most of the housing stock is mid-century ranches and 1980s–2000s waterfront builds undergoing major renovation. That means large appliance swaps, full kitchen and bath tear-outs, and a steady flow of dock and seawall debris. We bring trucks that fit on standard Beach Park driveways and crews experienced with waterfront access.",
@@ -202,7 +202,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Old appliance and kitchen removal",
         description:
-          "Mid-century built-in ovens, vintage Sub-Zeros, and full kitchen tear-outs — we haul it all and recycle metal whenever possible.",
+          "Mid-century built-in ovens, vintage Sub-Zeros, and full kitchen tear-outs. We haul it all and recycle metal whenever possible.",
       },
       {
         title: "Hot tub and outdoor furniture removal",
@@ -216,7 +216,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       },
     ],
     logisticsNotes:
-      "Most Beach Park streets accommodate full-size dump trucks, but waterfront cul-de-sacs and gated drives need a smaller approach — we'll send a single truck with a tighter turning radius when needed. We avoid parking on irrigation or grass and use plywood under any heavy load points.",
+      "Most Beach Park streets accommodate full-size dump trucks, but waterfront cul-de-sacs and gated drives need a smaller approach. We'll send a single truck with a tighter turning radius when needed. We avoid parking on irrigation or grass and use plywood under any heavy load points.",
     aiAnswers: [
       {
         question: "Do you do junk removal in Beach Park Tampa?",
@@ -226,7 +226,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "How much does a full home cleanout cost in Beach Park?",
         answer:
-          "Full home cleanouts in Beach Park typically run $1,500–$4,500 depending on square footage, contents, and access. We provide a binding written quote on-site after walking the property — no surprises at the end.",
+          "Full home cleanouts in Beach Park typically run $1,500–$4,500 depending on square footage, contents, and access. We provide a binding written quote on-site after walking the property, with no surprises at the end.",
       },
       {
         question: "Can you haul away dock and seawall debris?",
@@ -263,12 +263,12 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "How quickly can you get to Beach Park?",
         answer:
-          "We typically reach Beach Park within an hour of confirming a same-day request. From our South Tampa base it's a short drive — no long delays from other zones.",
+          "We typically reach Beach Park within an hour of confirming a same-day request. From our South Tampa base it's a short drive, with no long delays from other zones.",
       },
     ],
     jobStories: [
       {
-        title: "Pre-renovation gut-out — 4,200 sqft Beach Park ranch",
+        title: "Pre-renovation gut-out: 4,200 sqft Beach Park ranch",
         summary:
           "Cleared cabinetry, flooring, fixtures, and decades of garage storage in a single day for a $1.2M renovation project. Donated salvageable cabinets to a local Habitat ReStore.",
       },
@@ -298,10 +298,10 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       "Junk removal in Palma Ceia. From Palma Ceia Golf & Country Club estates to renovated bungalows, we handle estate cleanouts, garage clear-outs, and appliance hauls.",
     hero: {
       intro:
-        "Palma Ceia is mature, established, and full of multi-generational family homes — which means estate cleanouts, full garages, and decades-worth of attic storage are our bread and butter here.",
+        "Palma Ceia is mature, established, and full of multi-generational family homes, which means estate cleanouts, full garages, and decades-worth of attic storage are our bread and butter here.",
     },
     whatMakesItUnique:
-      "Palma Ceia is one of the most settled neighborhoods in South Tampa. Many homes have been in the same family for 30+ years, and when they trade hands we're often the first call. Our crews handle the work with the discretion these clients expect — sorting keepsakes, coordinating with estate attorneys, and making sure nothing leaves the property without the owner's sign-off.",
+      "Palma Ceia is one of the most settled neighborhoods in South Tampa. Many homes have been in the same family for 30+ years, and when they trade hands we're often the first call. Our crews handle the work with the discretion these clients expect, sorting keepsakes, coordinating with estate attorneys, and making sure nothing leaves the property without the owner's sign-off.",
     homeAndPropertyTypes: [
       "Established single-family homes near Palma Ceia Golf & Country Club",
       "Multi-generational family estates",
@@ -327,7 +327,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Pre-renovation interior demolition",
         description:
-          "Many Palma Ceia bungalows are being updated — we clear cabinets, fixtures, and built-ins so contractors can move fast.",
+          "Many Palma Ceia bungalows are being updated. We clear cabinets, fixtures, and built-ins so contractors can move fast.",
       },
     ],
     logisticsNotes:
@@ -336,7 +336,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "Do you do estate cleanouts in Palma Ceia?",
         answer:
-          "Yes — estate cleanouts are one of our specialties in Palma Ceia. We work directly with families, executors, and estate attorneys to clear homes thoroughly and respectfully, sorting keepsakes from items for donation, recycling, or disposal.",
+          "Yes. Estate cleanouts are one of our specialties in Palma Ceia. We work directly with families, executors, and estate attorneys to clear homes thoroughly and respectfully, sorting keepsakes from items for donation, recycling, or disposal.",
       },
       {
         question: "What's the cost of a garage cleanout in Palma Ceia?",
@@ -383,7 +383,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
     ],
     jobStories: [
       {
-        title: "Estate cleanout — 1950s ranch near Palma Ceia Golf",
+        title: "Estate cleanout: 1950s ranch near Palma Ceia Golf",
         summary:
           "Cleared a 3-bedroom home over two days for an out-of-state executor. Sorted family photos and documents for return, donated 60% of furnishings, recycled appliances and metals.",
       },
@@ -413,7 +413,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       "Junk removal on Davis Islands, Tampa. We work waterfront homes, condos near Tampa General, and the village shops. Same-day service, fully insured local crew.",
     hero: {
       intro:
-        "Davis Islands is a tight-knit waterfront community, and we treat every job here like our truck is parked in front of a neighbor's window — because it usually is.",
+        "Davis Islands is a tight-knit waterfront community, and we treat every job here like our truck is parked in front of a neighbor's window, because it usually is.",
     },
     whatMakesItUnique:
       "Davis Islands has a unique mix: waterfront single-family homes on narrow lots, a walkable village with shops and restaurants, condos around Tampa General Hospital, and a small airport. Streets are tight, lots are tighter, and every job here needs a thoughtful approach. We've cleared boathouses, hauled appliances out of village condos, and emptied estates with private dock access.",
@@ -428,7 +428,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Waterfront estate cleanouts",
         description:
-          "Many Davis Islands homes have decades of stored items in boathouses, garages, and lower-level storage rooms — we handle them all in a single coordinated visit.",
+          "Many Davis Islands homes have decades of stored items in boathouses, garages, and lower-level storage rooms. We handle them all in a single coordinated visit.",
       },
       {
         title: "Hot tub and outdoor furniture removal",
@@ -443,7 +443,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Condo move-outs near Tampa General",
         description:
-          "We frequently service the medical staff and residents who live in condos around Tampa General Hospital — coordinated, fast move-out cleanouts.",
+          "We frequently service the medical staff and residents who live in condos around Tampa General Hospital. Coordinated, fast move-out cleanouts.",
       },
     ],
     logisticsNotes:
@@ -462,7 +462,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "Do you work with Tampa General Hospital condos?",
         answer:
-          "Yes — we coordinate with building management on freight elevator times and protect common areas. Whether you're a resident, family member, or property manager, we handle the move-out cleanup professionally.",
+          "Yes. We coordinate with building management on freight elevator times and protect common areas. Whether you're a resident, family member, or property manager, we handle the move-out cleanup professionally.",
       },
     ],
     faqs: [
@@ -479,7 +479,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "Do you do same-day service on Davis Islands?",
         answer:
-          "Yes, when our schedule allows. Davis Islands is a quick drive from our base — call before noon for the best chance at same-day pickup.",
+          "Yes, when our schedule allows. Davis Islands is a quick drive from our base. Call before noon for the best chance at same-day pickup.",
       },
       {
         question: "Will you protect floors and walls during a condo move-out?",
@@ -499,7 +499,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
     ],
     jobStories: [
       {
-        title: "Boathouse cleanout — Davis Islands waterfront home",
+        title: "Boathouse cleanout, Davis Islands waterfront home",
         summary:
           "Removed 20 years of stored fishing gear, broken pool toys, an old jet ski cradle, and three sets of waterlogged outdoor furniture from a dockside boathouse in one afternoon.",
       },
@@ -544,7 +544,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         title: "Teardown prep cleanouts",
         description:
-          "Sunset Park sees constant teardown activity. We clear the existing home of contents — furniture, appliances, stored items — before demolition starts.",
+          "Sunset Park sees constant teardown activity. We clear the existing home of contents (furniture, appliances, stored items) before demolition starts.",
       },
       {
         title: "Multi-car garage cleanouts",
@@ -573,7 +573,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "How much does a 4-car garage cleanout cost?",
         answer:
-          "A fully packed 4-car garage is more than one truckload, so it is quoted per load — as an example, most run $700–$1,400 depending on volume and item types. A lighter 4-car garage can come in at a half truck, $400–$650. We always quote on-site before starting.",
+          "A fully packed 4-car garage is more than one truckload, so it is quoted per load. As an example, most run $700–$1,400 depending on volume and item types. A lighter 4-car garage can come in at a half truck, $400–$650. We always quote on-site before starting.",
       },
       {
         question: "Can you handle teardown-prep cleanouts?",
@@ -615,7 +615,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
     ],
     jobStories: [
       {
-        title: "Teardown-prep cleanout — Sunset Park waterfront",
+        title: "Teardown-prep cleanout, Sunset Park waterfront",
         summary:
           "Cleared a 3,800 sqft home of all contents in a single day ahead of demolition. Donated salvageable cabinets, recycled all appliances and metals, and left the structure ready for the demo crew.",
       },

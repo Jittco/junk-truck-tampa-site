@@ -567,10 +567,10 @@ Homeless encampments can pose risks beyond visible debris, including biohazards 
 
 ## Our Safe & Respectful Process
 
-1. **Free Estimate** — Book online or call for a site visit.
-2. **Hazard Assessment** — We inspect for biohazards and safety concerns.
-3. **Cleanup & Removal** — Debris, tents, and waste removed safely.
-4. **Sanitization** — Space left clean and safe to use.
+1. **Free Estimate**: Book online or call for a site visit.
+2. **Hazard Assessment**: We inspect for biohazards and safety concerns.
+3. **Cleanup & Removal**: Debris, tents, and waste removed safely.
+4. **Sanitization**: Space left clean and safe to use.
 
 ## Why Choose Junk in the Truck Co.
 

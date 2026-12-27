@@ -25,7 +25,7 @@ const PARTNERS = [
     url: "https://www.dnddemolition.com",
     logo: dndLogo,
     phone: "813-252-0639",
-    relationship: "Sister company — same family, same Tampa Bay crews",
+    relationship: "Sister company, same family, same Tampa Bay crews",
     theyHandle: [
       "Mobile home demolition and removal",
       "Full structure teardowns",
@@ -49,7 +49,7 @@ const Partners = () => {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Partners | Junk in the Truck Co — Tampa Bay</title>
+        <title>Partners | Junk in the Truck Co, Tampa Bay</title>
         <meta
           name="description"
           content="Junk in the Truck Co works alongside DND Demolition across Tampa Bay. We handle everyday teardowns and haul-away; DND takes on mobile homes, full structures and large commercial demolition."
@@ -70,7 +70,7 @@ const Partners = () => {
               Who we work with
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              We do a lot ourselves — junk removal, dumpster rental, and the
+              We do a lot ourselves: junk removal, dumpster rental, and the
               everyday demolition most Tampa Bay homeowners need. When a job is
               bigger than our trucks, we&apos;d rather point you to someone we
               actually trust than take it on and learn on your property.
@@ -188,7 +188,7 @@ const Partners = () => {
               >
                 844-858-6546
               </a>{" "}
-              and describe the job. We&apos;ll tell you straight — even when the
+              and describe the job. We&apos;ll tell you straight, even when the
               answer is the other guys.
             </p>
           </div>

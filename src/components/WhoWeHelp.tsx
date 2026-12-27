@@ -71,7 +71,7 @@ const WhoWeHelp = () => {
       </div>
 
       <p className="mt-10 text-base font-semibold sm:text-lg">
-        No matter where you are in Tampa Bay, if you've got junk — we've got the truck.
+        No matter where you are in Tampa Bay, if you've got junk, we've got the truck.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <BrandButton href="https://book.housecallpro.com/book/JunkintheTruckco/2eef934dbbae44e09e5d7b3ec87330ae" target="_blank" rel="noopener noreferrer">

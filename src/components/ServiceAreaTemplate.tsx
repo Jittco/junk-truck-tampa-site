@@ -175,7 +175,7 @@ const ServiceAreaTemplate = ({ area, customHead }: ServiceAreaTemplateProps) => 
                 Junk in the Truck Co runs out of South Tampa and works {area.name}
                 {area.zipCodes?.length ? ` (${area.zipCodes.join(", ")})` : ""} regularly
                 {area.landmarks?.length
-                  ? ` — around ${area.landmarks.slice(0, 3).join(", ")}`
+                  ? `, around ${area.landmarks.slice(0, 3).join(", ")}`
                   : ""}
                 .{" "}
                 {area.logisticsNotes
@@ -231,7 +231,7 @@ const ServiceAreaTemplate = ({ area, customHead }: ServiceAreaTemplateProps) => 
           <section className="py-16 bg-muted/30">
             <div className="container mx-auto px-4 max-w-4xl">
               <h2 className="text-3xl font-anton text-heading-color mb-8 text-center">
-                Quick Answers — {area.name} Junk Removal
+                Quick Answers: {area.name} Junk Removal
               </h2>
               <div className="space-y-6">
                 {area.aiAnswers.map((qa, i) => (
@@ -373,7 +373,7 @@ const ServiceAreaTemplate = ({ area, customHead }: ServiceAreaTemplateProps) => 
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-3xl font-anton text-heading-color mb-8 text-center">
-              Frequently Asked Questions — {area.name} Junk Removal
+              Frequently Asked Questions: {area.name} Junk Removal
             </h2>
             <Accordion type="single" collapsible className="space-y-3">
               {area.faq.map((item, index) => (

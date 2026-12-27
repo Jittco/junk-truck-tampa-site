@@ -31,7 +31,7 @@ export default function HowItWorks({
   const howToJsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "3 Simple Steps to Get a Junk Removal Quote in Tampa — Junk in the Truck Co",
+    "name": "3 Simple Steps to Get a Junk Removal Quote in Tampa | Junk in the Truck Co",
     "description": "From residential cleanouts to commercial hauling, Junk in the Truck Co. makes clearing clutter fast and stress-free with reliable, eco-conscious hauling.",
     "step": steps.map((s, i) => ({
       "@type": "HowToStep",

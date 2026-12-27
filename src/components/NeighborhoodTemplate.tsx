@@ -161,7 +161,7 @@ const NeighborhoodTemplate = ({ neighborhood: n }: Props) => {
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-3xl font-anton text-heading-color mb-8 text-center">
-              Quick Answers — {n.name} Junk Removal
+              Quick Answers: {n.name} Junk Removal
             </h2>
             <div className="space-y-6">
               {n.aiAnswers.map((qa, i) => (

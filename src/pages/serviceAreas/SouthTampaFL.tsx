@@ -17,7 +17,7 @@ const southTampaFaqs = [
   {
     question: "How much does junk removal cost in South Tampa?",
     answer:
-      "Junk removal in South Tampa starts at $99 for a single item. Pricing is volume-based — you only pay for the space your junk takes up in our truck. We provide free upfront estimates in person or via text photos. No hidden fees.",
+      "Junk removal in South Tampa starts at $99 for a single item. Pricing is volume-based, so you only pay for the space your junk takes up in our truck. We provide free upfront estimates in person or via text photos. No hidden fees.",
   },
   {
     question: "Do you offer same-day junk removal in South Tampa?",
@@ -94,7 +94,7 @@ const SouthTampaFL = () => {
           </h2>
           <p className="text-muted-foreground text-center mb-6">
             Proudly serving Hyde Park, Palma Ceia, Davis Islands, Bayshore Beautiful,
-            Ballast Point, Westshore and surrounding South Tampa communities — including
+            Ballast Point, Westshore and surrounding South Tampa communities, including
             ZIP codes 33606, 33609, 33611, 33616, and 33629.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -116,7 +116,7 @@ const SouthTampaFL = () => {
       <section className="py-16 bg-muted/30 border-t border-border">
         <div className="container mx-auto px-4 max-w-4xl">
           <h2 className="text-3xl font-anton text-heading-color mb-8 text-center">
-            South Tampa Junk Removal — Frequently Asked Questions
+            South Tampa Junk Removal: Frequently Asked Questions
           </h2>
           <Accordion type="single" collapsible className="space-y-3">
             {southTampaFaqs.map((item, index) => (

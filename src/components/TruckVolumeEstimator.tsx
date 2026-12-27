@@ -104,7 +104,7 @@ function TruckLegend({
           </text>)}
         {/* Dimensional labels */}
         <text x="300" y="12" textAnchor="middle" fontSize="11" fill="hsl(var(--foreground))">
-          Top View — Length {TRUCK_LENGTH_FT}ft · Width {TRUCK_WIDTH_FT}ft
+          Top View: Length {TRUCK_LENGTH_FT}ft · Width {TRUCK_WIDTH_FT}ft
         </text>
       </svg>
 
@@ -121,7 +121,7 @@ function TruckLegend({
           </g>)}
         {/* Labels */}
         <text x="300" y="20" textAnchor="middle" fontSize="11" fill="hsl(var(--foreground))">
-          Side View — Height {TRUCK_HEIGHT_FT}ft
+          Side View: Height {TRUCK_HEIGHT_FT}ft
         </text>
       </svg>
 
@@ -181,7 +181,7 @@ export default function TruckVolumeEstimator(): JSX.Element {
     <div className="mx-auto max-w-5xl space-y-6 p-4">
       <h2 className="text-2xl font-bold text-foreground">Visual: How Much Space Will Your Items Fill?</h2>
       <p className="text-muted-foreground">
-        Our truck holds <strong>{TRUCK_VOL_CY} cubic yards</strong> — roughly{" "}
+        Our truck holds <strong>{TRUCK_VOL_CY} cubic yards</strong>, roughly{" "}
         <strong>{TRUCK_WIDTH_FT}ft</strong> wide × <strong>{TRUCK_LENGTH_FT}ft</strong> long ×{" "}
         <strong>{TRUCK_HEIGHT_FT}ft</strong> high. One full truck equals <strong>{PICKUP_EQUIV}</strong> pickup loads.
       </p>
@@ -277,7 +277,7 @@ export default function TruckVolumeEstimator(): JSX.Element {
           <Stat label="Closest Truck Fraction" value={closestTier.label} />
           <Gauge percent={fillPct} />
           <TruckLegend percent={fillPct} />
-          <div className="text-xs text-muted-foreground">Volume-only visualizer — not a price quote. Final pricing is confirmed on-site.</div>
+          <div className="text-xs text-muted-foreground">Volume-only visualizer, not a price quote. Final pricing is confirmed on-site.</div>
         </div>
       </div>
 

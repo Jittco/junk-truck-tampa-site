@@ -69,7 +69,7 @@ const OurStory = () => {
       <section className="relative pt-12 pb-20 md:pt-16 md:pb-32 flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
         <div className="container mx-auto px-4 max-w-6xl text-center">
           <h1 className="text-4xl md:text-6xl font-anton mb-6 text-foreground">
-            More Than Junk Removal —<br />
+            More Than Junk Removal.<br />
             <span className="text-primary">We're Here to Serve</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-muted-foreground leading-relaxed">
@@ -97,10 +97,10 @@ const OurStory = () => {
                   Junk in the Truck Co is a locally owned and operated junk removal company proudly serving Tampa Bay. Based in South Tampa, we have built our reputation one job at a time across Hillsborough and Pinellas counties. We are a Christian-based business built on the belief that how you serve others reflects who you are at your core.
                 </p>
                 <p>
-                  Our mission is simple: make junk removal stress-free, honest, and fast — while treating every customer like family. We are not a franchise. Every job is handled by our own trained, uniformed team members who show up on time, work hard, and leave your space cleaner than they found it.
+                  Our mission is simple: make junk removal stress-free, honest, and fast, while treating every customer like family. We are not a franchise. Every job is handled by our own trained, uniformed team members who show up on time, work hard, and leave your space cleaner than they found it.
                 </p>
                 <p>
-                  We currently serve South Tampa, Hyde Park, Palma Ceia, Davis Islands, Bayshore Beautiful, Carrollwood, Temple Terrace, Clearwater, Riverview, and surrounding communities — with more areas coming soon.
+                  We currently serve South Tampa, Hyde Park, Palma Ceia, Davis Islands, Bayshore Beautiful, Carrollwood, Temple Terrace, Clearwater, Riverview, and surrounding communities, with more areas coming soon.
                 </p>
               </div>
             </div>
@@ -132,7 +132,7 @@ const OurStory = () => {
                   <h3 className="text-foreground font-medium">Our Mission</h3>
                 </div>
                 <p className="text-muted-foreground">
-                  Boldly serving Christ through junk removal — making a difference one truck at a time.
+                  Boldly serving Christ through junk removal, making a difference one truck at a time.
                 </p>
               </Card>
             </div>

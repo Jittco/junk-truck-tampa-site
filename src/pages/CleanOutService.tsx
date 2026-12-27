@@ -34,7 +34,7 @@ const CleanOutService: React.FC = () => {
         description: "From cubicles and furniture to electronics and debris, we handle complete business cleanouts."
       }
     ],
-    closing: "💡 If it's non-hazardous and fits in our truck, we'll take it — and we donate or recycle whenever possible."
+    closing: "💡 If it's non-hazardous and fits in our truck, we'll take it, and we donate or recycle whenever possible."
   };
 
   return (

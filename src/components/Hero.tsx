@@ -69,7 +69,7 @@ const Hero = () => {
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 md:text-xl">
-            We load it, haul it, and sweep up after — you don&apos;t lift a
+            We load it, haul it, and sweep up after. You don&apos;t lift a
             thing, and there&apos;s no dumpster sitting in your driveway for a
             week.
           </p>

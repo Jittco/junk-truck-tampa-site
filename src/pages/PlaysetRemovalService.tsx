@@ -81,7 +81,7 @@ const PlaysetRemovalService: React.FC = () => {
         },
         {
           question: "How much does it cost to move a swing set?",
-          answer: "Moving a swing set costs about the same as removal — usually $275 to $850 for residential playsets. Larger commercial playsets may be higher due to disassembly and reassembly."
+          answer: "Moving a swing set costs about the same as removal, usually $275 to $850 for residential playsets. Larger commercial playsets may be higher due to disassembly and reassembly."
         }
       ]
     },
@@ -90,7 +90,7 @@ const PlaysetRemovalService: React.FC = () => {
       questions: [
         {
           question: "How to get rid of an old playset?",
-          answer: "Hire a professional junk removal or demolition company like Junk in the Truck Co. We safely dismantle, haul away, and dispose of old playsets — recycling or donating materials when possible."
+          answer: "Hire a professional junk removal or demolition company like Junk in the Truck Co. We safely dismantle, haul away, and dispose of old playsets, recycling or donating materials when possible."
         },
         {
           question: "How to dispose of a playset?",
@@ -476,7 +476,7 @@ const PlaysetRemovalService: React.FC = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <p className="text-lg text-muted-foreground mb-8">
-                Serving Tampa Bay & Surrounding Communities — view our location, hours and reviews on Google.
+                Serving Tampa Bay & Surrounding Communities. View our location, hours and reviews on Google.
               </p>
               
               <div className="max-w-[900px] mx-auto text-center">

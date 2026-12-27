@@ -194,7 +194,7 @@ const ProofSection = () => (
   <Section tone="sand">
     <SectionHeading eyebrow="Before & after" title="Imagine your space without the junk.">
       <p>
-        Garage, patio or full teardown — we clear it out so you can take back
+        Garage, patio or full teardown: we clear it out so you can take back
         your space. Real photos from our own jobs.
       </p>
     </SectionHeading>

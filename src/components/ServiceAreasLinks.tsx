@@ -30,7 +30,7 @@ const ServiceAreasLinks = ({ serviceName }: Props) => {
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             South Tampa is our home base. We provide {serviceName.toLowerCase()} throughout
-            Hillsborough and Pinellas counties — explore your neighborhood:
+            Hillsborough and Pinellas counties. Explore your neighborhood:
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">

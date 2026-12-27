@@ -19,7 +19,7 @@ const PriceRail = () => (
     >
       <p>
         We price by how much truck you fill. Not by the hour, and not by the
-        item. You get the number before we start — if you don&apos;t like it, we
+        item. You get the number before we start. If you don&apos;t like it, we
         drive away and it costs you nothing.
       </p>
     </SectionHeading>

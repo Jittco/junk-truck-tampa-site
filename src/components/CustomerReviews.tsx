@@ -38,7 +38,7 @@ const CustomerReviews = () => {
 
   return (
     <Section tone="sand">
-      <SectionHeading title="5-Star Junk Removal in Tampa Bay — Verified Customer Reviews">
+      <SectionHeading title="5-Star Junk Removal in Tampa Bay: Verified Customer Reviews">
         <ReviewRating className="mb-4 text-hero-bg" />
         <p>Real reviews from homeowners, contractors, and businesses across Tampa Bay.</p>
       </SectionHeading>

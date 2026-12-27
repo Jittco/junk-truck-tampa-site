@@ -298,7 +298,7 @@ const ServiceCategoryHub = ({ data, beforeCta }: ServiceCategoryHubProps) => {
                     <ul className="space-y-3">
                       <li className="flex items-start gap-3">
                         <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                        <span className="text-muted-foreground">We charge by truck space used — you only pay for what we haul</span>
+                        <span className="text-muted-foreground">We charge by truck space used, so you only pay for what we haul</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>

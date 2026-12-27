@@ -9,12 +9,12 @@ const TermsOfService = () => {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Terms of Service – Junk in the Truck Co.</title>
-        <meta name="description" content="The terms governing your use of Junk in the Truck Co. services in Tampa Bay — junk removal, demolition, and dumpster rental." />
+        <title>Terms of Service | Junk in the Truck Co.</title>
+        <meta name="description" content="The terms governing your use of Junk in the Truck Co. services in Tampa Bay: junk removal, demolition, and dumpster rental." />
         <link rel="canonical" href="https://www.junkinthetruckco.com/terms-of-service" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.junkinthetruckco.com/terms-of-service" />
-        <meta property="og:title" content="Terms of Service – Junk in the Truck Co." />
+        <meta property="og:title" content="Terms of Service | Junk in the Truck Co." />
         <meta property="og:description" content="Terms governing your use of our junk removal, demolition, and dumpster rental services." />
       </Helmet>
       <Navigation />
@@ -68,7 +68,7 @@ const TermsOfService = () => {
 
             <section>
               <h2 className="font-anton text-2xl mb-4 text-foreground">6. Intellectual Property</h2>
-              <p>All content on this website — including text, images, logos, and design — is the property of Junk in the Truck Co and may not be reproduced without written permission.</p>
+              <p>All content on this website, including text, images, logos, and design, is the property of Junk in the Truck Co and may not be reproduced without written permission.</p>
             </section>
 
             <section>

@@ -87,14 +87,14 @@ const DumpsterRental = () => {
   return <>
       <Helmet>
         <title>Dumpster Rental Tampa | 15 & 20 Yard Roll-Off | Same-Day Delivery</title>
-        <meta name="description" content="Dumpster rental Tampa — 15-yard and 20-yard roll-off dumpsters from $400. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included. Call 844-858-6546." />
+        <meta name="description" content="Dumpster rental Tampa: 15-yard and 20-yard roll-off dumpsters from $400. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included. Call 844-858-6546." />
         <link rel="canonical" href="https://www.junkinthetruckco.com/services/dumpster-rental/" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.junkinthetruckco.com/services/dumpster-rental/" />
         <meta property="og:title" content="Dumpster Rental Tampa | 15 & 20 Yard Roll-Off | Same-Day Delivery" />
-        <meta property="og:description" content="Dumpster rental Tampa — 15-yard and 20-yard roll-off dumpsters. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included." />
+        <meta property="og:description" content="Dumpster rental Tampa: 15-yard and 20-yard roll-off dumpsters. Same-day delivery, flat rates for 3, 7, 14 or 30 days, 1 ton included." />
         <meta property="og:site_name" content="Junk in the Truck Co" />
 
         <script type="application/ld+json">
@@ -351,7 +351,7 @@ const DumpsterRental = () => {
               </div>
               <div className="text-primary font-bold text-lg mb-2">1</div>
               <h3 className="font-normal text-foreground mb-2">Call or Text to Reserve Your Dumpster</h3>
-              <p className="text-sm text-muted-foreground">Call <a href={CALL_HREF} className="underline underline-offset-2 font-semibold">{PHONE}</a> or text <a href={TEXT_HREF} className="underline underline-offset-2 font-semibold">{TEXT_PHONE}</a> and we'll confirm size, rental period and delivery — same-day available throughout Hillsborough &amp; Pinellas County</p>
+              <p className="text-sm text-muted-foreground">Call <a href={CALL_HREF} className="underline underline-offset-2 font-semibold">{PHONE}</a> or text <a href={TEXT_HREF} className="underline underline-offset-2 font-semibold">{TEXT_PHONE}</a> and we'll confirm size, rental period and delivery. Same-day available throughout Hillsborough &amp; Pinellas County</p>
             </li>
 
             <li className="text-center">
@@ -436,7 +436,7 @@ const DumpsterRental = () => {
             What You Can't Put in Your Dumpster
           </h2>
           <p className="text-lg text-center mb-12 max-w-3xl mx-auto text-slate-50">
-            For safety and compliance, some materials <strong>cannot</strong> be placed in our dumpsters. Concrete and dirt are not accepted in standard dumpster rentals. Tires and automotive parts are not on this list — both can go in, with conditions explained in the FAQs below. If you're unsure, give us a call.
+            For safety and compliance, some materials <strong>cannot</strong> be placed in our dumpsters. Concrete and dirt are not accepted in standard dumpster rentals. Tires and automotive parts are not on this list. Both can go in, with conditions explained in the FAQs below. If you're unsure, give us a call.
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -520,7 +520,7 @@ const DumpsterRental = () => {
                 Do you offer same-day delivery?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Yes — call {PHONE} to confirm availability. Same-day delivery is often available for urgent projects.
+                Yes. Call {PHONE} to confirm availability. Same-day delivery is often available for urgent projects.
               </AccordionContent>
             </AccordionItem>
 
@@ -529,7 +529,7 @@ const DumpsterRental = () => {
                 What can I put in the dumpster?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Household junk, furniture, yard waste, remodeling debris, and light construction debris. Most common project materials are accepted. Small amounts of roofing shingles are OK. Full roof tear-offs aren't accepted. Call or text us first if you're not sure. Roofing debris from smaller projects can be accepted with approval, but entire house roof replacements are not. Tires are accepted with an additional disposal fee — contact us first. Automotive parts are accepted as long as all fluids such as oil, fuel and coolant have been drained.
+                Household junk, furniture, yard waste, remodeling debris, and light construction debris. Most common project materials are accepted. Small amounts of roofing shingles are OK. Full roof tear-offs aren't accepted. Call or text us first if you're not sure. Roofing debris from smaller projects can be accepted with approval, but entire house roof replacements are not. Tires are accepted with an additional disposal fee. Contact us first. Automotive parts are accepted as long as all fluids such as oil, fuel and coolant have been drained.
               </AccordionContent>
             </AccordionItem>
 
@@ -538,7 +538,7 @@ const DumpsterRental = () => {
                 What items are prohibited?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Hazardous waste, chemicals, paints (including wet or liquid paint), oils, asbestos, batteries, medical waste, propane tanks, and flammable materials. Concrete and dirt are also not accepted in standard dumpster rentals. Tires are not prohibited — they are accepted with an additional disposal fee, so contact us first. Call us if you're unsure about specific items.
+                Hazardous waste, chemicals, paints (including wet or liquid paint), oils, asbestos, batteries, medical waste, propane tanks, and flammable materials. Concrete and dirt are also not accepted in standard dumpster rentals. Tires are not prohibited. They are accepted with an additional disposal fee, so contact us first. Call us if you're unsure about specific items.
               </AccordionContent>
             </AccordionItem>
 
@@ -558,7 +558,7 @@ const DumpsterRental = () => {
       <section className="py-16 lg:py-20 bg-muted/30">
         <div className="container mx-auto px-4 max-w-6xl">
           <h2 className="text-3xl md:text-4xl font-anton text-center mb-6 text-foreground">
-            Service Areas – Dumpster Rentals in Tampa Bay
+            Service Areas: Dumpster Rentals in Tampa Bay
           </h2>
           <p className="text-lg text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
             We proudly serve <strong>Hillsborough County</strong> and <strong>Pinellas County</strong> with fast delivery and local support.
@@ -611,7 +611,7 @@ const DumpsterRental = () => {
             Ready to Book Your Dumpster?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Get your <strong>15-yard or 20-yard dumpster delivered today</strong> — fast, affordable, and local.
+            Get your <strong>15-yard or 20-yard dumpster delivered today</strong>, fast, affordable, and local.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -5,14 +5,14 @@ const ChristianValues = () => (
   <Section tone="dark">
     <SectionHeading dark title="A Christian Company in Tampa">
       <p className="font-medium italic text-hero-text">
-        "Whatever you do, work at it with all your heart, as working for the Lord…"
-        – Colossians 3:23
+        "Whatever you do, work at it with all your heart, as working for the Lord…"<br />
+        Colossians 3:23
       </p>
     </SectionHeading>
 
     <div className="grid gap-6 text-base leading-relaxed text-hero-text/85 sm:text-lg md:grid-cols-2 md:gap-12">
       <p>
-        At Junk in the Truck Co, we're more than just a junk removal service—we're a
+        At Junk in the Truck Co, we're more than just a junk removal service. We're a
         Christian company guided by values of honesty, hard work, and treating every
         customer like a neighbor. Our faith shapes how we do business, ensuring that
         every interaction is marked by integrity and genuine care.

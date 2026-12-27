@@ -44,7 +44,7 @@ export const serviceAreas: ServiceArea[] = [
     description:
       "Brandon is one of Tampa Bay's fastest-growing suburbs, and we've worked junk removal jobs from Providence West to Bloomingdale for years. Whether it's a packed two-car garage in a Lithia Pinecrest cul-de-sac or a full shed demo behind a Brandon Mall–area rental, we know the neighborhoods, the HOAs, and the dump runs.",
     whatMakesItUnique:
-      "Brandon's housing mix is unusually wide — newer construction in Providence Lakes, established 1970s–1990s ranches near Brandon Town Center, and a steady flow of rental turnovers all generate different junk removal needs. We handle them all from a single dispatch out of Tampa.",
+      "Brandon's housing mix is unusually wide: newer construction in Providence Lakes, established 1970s–1990s ranches near Brandon Town Center, and a steady flow of rental turnovers all generate different junk removal needs. We handle them all from a single dispatch out of Tampa.",
     homeAndPropertyTypes: [
       "Single-family homes in Providence West, Brandon Pointe, and Bloomingdale",
       "1970s–1990s ranches near Brandon Mall and Kings Avenue",
@@ -70,16 +70,16 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Appliance removal and recycling",
         description:
-          "Old fridges, washers, dryers, and water heaters — we disconnect, haul, and recycle metals at certified facilities.",
+          "Old fridges, washers, dryers, and water heaters. We disconnect, haul, and recycle metals at certified facilities.",
       },
     ],
     logisticsNotes:
-      "Most Brandon homes have wide driveways and easy truck access. HOA-restricted neighborhoods (Providence, FishHawk-adjacent areas) often require us to keep the truck out of the street for extended periods — we coordinate with the homeowner before arrival.",
+      "Most Brandon homes have wide driveways and easy truck access. HOA-restricted neighborhoods (Providence, FishHawk-adjacent areas) often require us to keep the truck out of the street for extended periods. We coordinate with the homeowner before arrival.",
     aiAnswers: [
       {
         question: "How much does junk removal cost in Brandon FL?",
         answer:
-          "We price by how much truck you fill. Single items start at $99, a small load (1/4 truck) runs $175–$289, a half truck $400–$650, and a full truck $700–$950. A full garage cleanout in Brandon usually lands somewhere between half and full truck, so $400–$950. We always quote on-site before any work starts — no hidden fees.",
+          "We price by how much truck you fill. Single items start at $99, a small load (1/4 truck) runs $175–$289, a half truck $400–$650, and a full truck $700–$950. A full garage cleanout in Brandon usually lands somewhere between half and full truck, so $400–$950. We always quote on-site before any work starts, no hidden fees.",
       },
       {
         question: "Do you offer same-day junk removal in Brandon?",
@@ -89,12 +89,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you do shed removal in Brandon?",
         answer:
-          "Yes — shed and playset demolition are some of our most common Brandon jobs. We disassemble in place, haul all material away, and leave the pad clean. Most sheds come down in 2–4 hours.",
+          "Yes. Shed and playset demolition are some of our most common Brandon jobs. We disassemble in place, haul all material away, and leave the pad clean. Most sheds come down in 2–4 hours.",
       },
     ],
     jobStories: [
       {
-        title: "Full garage cleanout — Providence West",
+        title: "Full garage cleanout, Providence West",
         summary:
           "Cleared a packed 3-car garage of tools, holiday storage, and old furniture in 3 hours. Donated usable items to a Brandon-area thrift partner.",
       },
@@ -123,7 +123,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "What zip codes do you serve in Brandon?",
         answer:
-          "We serve 33510 and 33511 — all of Brandon, from Providence to Bloomingdale to the Brandon Mall area.",
+          "We serve 33510 and 33511, covering all of Brandon, from Providence to Bloomingdale to the Brandon Mall area.",
       },
       {
         question: "Do you handle rental property cleanouts in Brandon?",
@@ -138,7 +138,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you remove yard waste and tree debris in Brandon?",
         answer:
-          "Yes. Storm debris, tree limbs, palm fronds, and landscaping waste are common Brandon calls — especially after summer storms.",
+          "Yes. Storm debris, tree limbs, palm fronds, and landscaping waste are common Brandon calls, especially after summer storms.",
       },
       {
         question: "Can you do hot tub removal in Brandon?",
@@ -166,7 +166,7 @@ export const serviceAreas: ServiceArea[] = [
     metaDescription:
       "Junk removal in Greater Carrollwood. Estate cleanouts, garage hauls, and appliance removal across Carrollwood Village, Original Carrollwood, and Lake Magdalene.",
     description:
-      "Greater Carrollwood spans some of Tampa's most established neighborhoods — Original Carrollwood around Lake Magdalene, Carrollwood Village with its mature trees and golf course homes, and the newer subdivisions along North Dale Mabry. We work all of it.",
+      "Greater Carrollwood spans some of Tampa's most established neighborhoods: Original Carrollwood around Lake Magdalene, Carrollwood Village with its mature trees and golf course homes, and the newer subdivisions along North Dale Mabry. We work all of it.",
     whatMakesItUnique:
       "Carrollwood is full of long-tenured homeowners, which means our most common jobs here are downsizing cleanouts, estate clear-outs, and decades-worth of garage and attic storage. Many homes back up to lakes or have mature landscaping, so access matters.",
     homeAndPropertyTypes: [
@@ -218,7 +218,7 @@ export const serviceAreas: ServiceArea[] = [
     ],
     jobStories: [
       {
-        title: "Downsizing cleanout — Carrollwood Village",
+        title: "Downsizing cleanout, Carrollwood Village",
         summary:
           "Helped a long-time owner thin out 30 years of accumulated belongings ahead of a move to a smaller home. Donated 70% of furniture to local charities.",
       },
@@ -276,7 +276,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you handle hot tub removal in Carrollwood?",
         answer:
-          "Yes — frequent service. We disassemble in place and haul everything off.",
+          "Yes. Frequent service. We disassemble in place and haul everything off.",
       },
     ],
   },
@@ -307,7 +307,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Dorm and apartment furniture removal",
         description:
-          "Couches, beds, desks, and broken furniture — common requests around the USF housing market.",
+          "Couches, beds, desks, and broken furniture are common requests around the USF housing market.",
       },
       {
         title: "Residential garage and attic cleanouts",
@@ -326,17 +326,17 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you do junk removal near USF?",
         answer:
-          "Yes. USF and the surrounding Temple Terrace area is a core service zone for us. We handle student move-outs, apartment cleanouts, mattress removal, and dorm furniture pickup — often same-day during the school year.",
+          "Yes. USF and the surrounding Temple Terrace area is a core service zone for us. We handle student move-outs, apartment cleanouts, mattress removal, and dorm furniture pickup, often same-day during the school year.",
       },
       {
         question: "How much does an apartment cleanout cost near USF?",
         answer:
-          "As an example, a typical USF-area apartment cleanout falls between a small load and a half truck — roughly $250–$600 depending on volume. Single-mattress or single-couch pickups start at $99. Final pricing always comes from how much truck you fill, and we quote on-site or via video walkthrough before any work.",
+          "As an example, a typical USF-area apartment cleanout falls between a small load and a half truck, roughly $250–$600 depending on volume. Single-mattress or single-couch pickups start at $99. Final pricing always comes from how much truck you fill, and we quote on-site or via video walkthrough before any work.",
       },
       {
         question: "Do you remove old mattresses in Temple Terrace?",
         answer:
-          "Yes — mattress removal is one of our most common Temple Terrace calls, especially around USF. Mattresses are recycled when possible.",
+          "Yes. Mattress removal is one of our most common Temple Terrace calls, especially around USF. Mattresses are recycled when possible.",
       },
     ],
     jobStories: [
@@ -374,7 +374,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you handle student move-outs around USF?",
         answer:
-          "Yes — heavy volume during May and August. Book a week ahead during peak windows for best availability.",
+          "Yes. Heavy volume during May and August. Book a week ahead during peak windows for best availability.",
       },
       {
         question: "Can you invoice a property management company?",
@@ -384,7 +384,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you remove tree limbs and storm debris?",
         answer:
-          "Yes. Manageable storm debris — branches, palm fronds, and small stumps — is regularly hauled. Larger tree work is referred to partner arborists.",
+          "Yes. Manageable storm debris (branches, palm fronds, and small stumps) is regularly hauled. Larger tree work is referred to partner arborists.",
       },
       {
         question: "How fast can you respond to a Temple Terrace request?",
@@ -399,7 +399,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you recycle and donate?",
         answer:
-          "Yes — usable furniture is donated, metals and appliances are recycled at certified facilities.",
+          "Yes. Usable furniture is donated, metals and appliances are recycled at certified facilities.",
       },
     ],
   },
@@ -412,9 +412,9 @@ export const serviceAreas: ServiceArea[] = [
     metaDescription:
       "Junk removal across South Tampa. Hyde Park, Palma Ceia, Beach Park, Davis Islands, Sunset Park. Same-day service, upfront pricing, fully insured local crew.",
     description:
-      "South Tampa is our home — from Bayshore Boulevard to MacDill, from Hyde Park Village to Westshore. We've worked every street here, from 1920s historic bungalows to new-build waterfront estates.",
+      "South Tampa is our home, from Bayshore Boulevard to MacDill, from Hyde Park Village to Westshore. We've worked every street here, from 1920s historic bungalows to new-build waterfront estates.",
     whatMakesItUnique:
-      "South Tampa is a patchwork of distinct neighborhoods — each with its own housing stock, access challenges, and job types. We have dedicated landing pages for Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park because they each need a different approach.",
+      "South Tampa is a patchwork of distinct neighborhoods, each with its own housing stock, access challenges, and job types. We have dedicated landing pages for Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park because they each need a different approach.",
     homeAndPropertyTypes: [
       "Historic bungalows and Mediterranean homes (Hyde Park, Davis Islands)",
       "Mid-century ranches on oversized lots (Beach Park, Sunset Park)",
@@ -426,7 +426,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Pre-renovation interior cleanouts",
         description:
-          "Most South Tampa renovations start with a junk haul — cabinets, fixtures, attic storage, and decades of stored items.",
+          "Most South Tampa renovations start with a junk haul: cabinets, fixtures, attic storage, and decades of stored items.",
       },
       {
         title: "Estate cleanouts",
@@ -441,7 +441,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Condo and high-rise move-outs",
         description:
-          "Hyde Park Village, Channelside, and Westshore-area condos all require building coordination — we know the drill.",
+          "Hyde Park Village, Channelside, and Westshore-area condos all require building coordination. We know the drill.",
       },
     ],
     logisticsNotes:
@@ -450,7 +450,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you serve all of South Tampa?",
         answer:
-          "Yes — South Tampa is our core market. We serve every neighborhood including Hyde Park, Palma Ceia, Beach Park, Davis Islands, Sunset Park, Bayshore Beautiful, and the Westshore corridor.",
+          "Yes. South Tampa is our core market. We serve every neighborhood including Hyde Park, Palma Ceia, Beach Park, Davis Islands, Sunset Park, Bayshore Beautiful, and the Westshore corridor.",
       },
       {
         question: "How much does junk removal cost in South Tampa?",
@@ -465,7 +465,7 @@ export const serviceAreas: ServiceArea[] = [
     ],
     jobStories: [
       {
-        title: "Full home cleanout — Bayshore Boulevard",
+        title: "Full home cleanout, Bayshore Boulevard",
         summary:
           "Cleared a 4,000 sqft Mediterranean home over two days for an estate sale, donating eligible furniture and recycling all appliances.",
       },
@@ -494,12 +494,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "What South Tampa zip codes do you serve?",
         answer:
-          "We serve 33606, 33609, 33611, 33616, and 33629 — covering all of South Tampa from Bayshore to MacDill to Westshore.",
+          "We serve 33606, 33609, 33611, 33616, and 33629, covering all of South Tampa from Bayshore to MacDill to Westshore.",
       },
       {
         question: "Do you have dedicated pages for South Tampa neighborhoods?",
         answer:
-          "Yes — Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park each have their own page with neighborhood-specific FAQs, job examples, and logistics notes.",
+          "Yes. Hyde Park, Beach Park, Palma Ceia, Davis Islands, and Sunset Park each have their own page with neighborhood-specific FAQs, job examples, and logistics notes.",
       },
       {
         question: "Can you remove items from a high-rise condo?",
@@ -519,7 +519,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you offer same-day service in South Tampa?",
         answer:
-          "Yes — South Tampa is closest to our base, so same-day requests are typically easy to accommodate.",
+          "Yes. South Tampa is closest to our base, so same-day requests are typically easy to accommodate.",
       },
       {
         question: "Can you work with our renovation contractor?",
@@ -537,7 +537,7 @@ export const serviceAreas: ServiceArea[] = [
     metaDescription:
       "Junk removal in Town 'n' Country, FL. Residential cleanouts, rental turnovers, appliance removal, and commercial hauls. Local crew, upfront pricing.",
     description:
-      "Town 'n' Country is one of West Tampa's most diverse communities — single-family homes, apartments, and small commercial properties all packed between Veterans Expressway and the bay. We work across all of it.",
+      "Town 'n' Country is one of West Tampa's most diverse communities: single-family homes, apartments, and small commercial properties all packed between Veterans Expressway and the bay. We work across all of it.",
     whatMakesItUnique:
       "Town 'n' Country has a high volume of rental properties and a steady flow of residential turnover. That means our most common jobs here are property cleanouts, mattress and furniture removal, and apartment-complex bulky pickups.",
     homeAndPropertyTypes: [
@@ -550,7 +550,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Rental property turnovers",
         description:
-          "Frequent calls from property managers between tenants — furniture, appliances, bagged trash, and bulky abandoned items.",
+          "Frequent calls from property managers between tenants: furniture, appliances, bagged trash, and bulky abandoned items.",
       },
       {
         title: "Apartment bulky pickups",
@@ -560,7 +560,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Storage unit cleanouts",
         description:
-          "Abandoned or unpaid storage units in the Town 'n' Country area — we clear them fast and document everything.",
+          "Abandoned or unpaid storage units in the Town 'n' Country area. We clear them fast and document everything.",
       },
       {
         title: "Light commercial cleanouts",
@@ -579,12 +579,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does a storage unit cleanout cost?",
         answer:
-          "As an example, a storage unit cleanout in Town 'n' Country usually falls between a small load and a full truck — roughly $250–$700 depending on unit size and contents. Final pricing always comes from how much truck you fill. We quote on-site or via video.",
+          "As an example, a storage unit cleanout in Town 'n' Country usually falls between a small load and a full truck, roughly $250–$700 depending on unit size and contents. Final pricing always comes from how much truck you fill. We quote on-site or via video.",
       },
       {
         question: "Can you handle commercial junk removal?",
         answer:
-          "Yes. Small commercial cleanouts — offices, retail spaces, restaurants — are regularly handled in Town 'n' Country.",
+          "Yes. Small commercial cleanouts (offices, retail spaces, restaurants) are regularly handled in Town 'n' Country.",
       },
     ],
     jobStories: [
@@ -594,7 +594,7 @@ export const serviceAreas: ServiceArea[] = [
           "Cleared accumulated bulky items from a Town 'n' Country apartment complex's dumpster enclosure in a single visit.",
       },
       {
-        title: "Storage unit cleanout — 10x20 unit",
+        title: "Storage unit cleanout: 10x20 unit",
         summary:
           "Emptied a fully-packed storage unit of furniture, boxes, and an old appliance in under 3 hours.",
       },
@@ -626,7 +626,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         question: "Can you invoice my management company directly?",
-        answer: "Yes — net-15 or net-30 terms available for approved property managers.",
+        answer: "Yes. Net-15 or net-30 terms available for approved property managers.",
       },
       {
         question: "Do you handle commercial cleanouts in Town 'n' Country?",
@@ -641,7 +641,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you remove appliances and recycle them?",
         answer:
-          "Yes — fridges, washers, dryers, and other appliances are recycled at certified facilities.",
+          "Yes. Fridges, washers, dryers, and other appliances are recycled at certified facilities.",
       },
       {
         question: "Are you insured for commercial properties?",
@@ -659,7 +659,7 @@ export const serviceAreas: ServiceArea[] = [
     metaDescription:
       "Junk removal in Riverview, FL. New-construction cleanouts, garage hauls, shed demolition, and rental turnovers across 33569, 33578, and 33579.",
     description:
-      "Riverview has exploded in growth over the last decade — new subdivisions in Panther Trace, Summerfield, and the Big Bend corridor mean a steady mix of move-in cleanouts, builder debris, and HOA-friendly junk removal.",
+      "Riverview has exploded in growth over the last decade, with new subdivisions in Panther Trace, Summerfield, and the Big Bend corridor mean a steady mix of move-in cleanouts, builder debris, and HOA-friendly junk removal.",
     whatMakesItUnique:
       "Riverview's housing is overwhelmingly new construction, which generates a unique mix of jobs: moving-in cleanouts (boxes, leftover builder material, broken move-in furniture), garage organization hauls after a few years of living, and rental turnovers in the growing investor-owned segment.",
     homeAndPropertyTypes: [
@@ -711,7 +711,7 @@ export const serviceAreas: ServiceArea[] = [
     ],
     jobStories: [
       {
-        title: "Move-in cleanout — Panther Trace",
+        title: "Move-in cleanout, Panther Trace",
         summary:
           "Cleared a garage full of moving boxes, leftover packing material, and a broken sectional within 90 minutes of arrival.",
       },
@@ -739,7 +739,7 @@ export const serviceAreas: ServiceArea[] = [
     faq: [
       {
         question: "What zip codes do you serve in Riverview?",
-        answer: "We serve 33569, 33578, and 33579 — all of Riverview from Panther Trace to the Alafia.",
+        answer: "We serve 33569, 33578, and 33579, covering all of Riverview from Panther Trace to the Alafia.",
       },
       {
         question: "Do you handle new-construction move-in cleanouts?",
@@ -763,7 +763,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         question: "Will you recycle appliances?",
-        answer: "Yes — all appliance metals go to certified recyclers.",
+        answer: "Yes. All appliance metals go to certified recyclers.",
       },
       {
         question: "Are you licensed and insured?",
@@ -809,7 +809,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Yard waste hauling after storms",
         description:
-          "Valrico's mature landscaping generates significant storm debris — we haul branches, palm fronds, and stump material.",
+          "Valrico's mature landscaping generates significant storm debris. We haul branches, palm fronds, and stump material.",
       },
     ],
     logisticsNotes:
@@ -818,12 +818,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you do junk removal in Valrico FL?",
         answer:
-          "Yes. Valrico (33594, 33596) — including Bloomingdale and Buckhorn — is part of our regular service area. We handle everything from single items to full estate and garage cleanouts.",
+          "Yes. Valrico (33594, 33596), including Bloomingdale and Buckhorn, is part of our regular service area. We handle everything from single items to full estate and garage cleanouts.",
       },
       {
         question: "How much does shed removal cost in Valrico?",
         answer:
-          "Shed removal is a demolition job rather than a straight truck-fill, so it is quoted individually — as an example, most Valrico sheds land around $400–$900 depending on size, material, and access. We disassemble in place and haul everything, leaving the pad clean.",
+          "Shed removal is a demolition job rather than a straight truck-fill, so it is quoted individually. As an example, most Valrico sheds land around $400–$900 depending on size, material, and access. We disassemble in place and haul everything, leaving the pad clean.",
       },
       {
         question: "Can you handle FishHawk-adjacent neighborhoods?",
@@ -833,12 +833,12 @@ export const serviceAreas: ServiceArea[] = [
     ],
     jobStories: [
       {
-        title: "Garage cleanout — Bloomingdale",
+        title: "Garage cleanout, Bloomingdale",
         summary:
           "Cleared a 3-car garage of outgrown kids' equipment, old tools, and decade-old furniture in 3 hours. Donated usable items to a Brandon-area thrift store.",
       },
       {
-        title: "Shed and playset removal — Buckhorn",
+        title: "Shed and playset removal, Buckhorn",
         summary:
           "Took down a 12x16 wood shed and a 3-station playset in a single day, leaving the homeowner with two clean spaces.",
       },
@@ -861,12 +861,12 @@ export const serviceAreas: ServiceArea[] = [
     faq: [
       {
         question: "What zip codes do you serve in Valrico?",
-        answer: "We serve 33594 and 33596 — all of Valrico including Bloomingdale and Buckhorn.",
+        answer: "We serve 33594 and 33596, covering all of Valrico including Bloomingdale and Buckhorn.",
       },
       {
         question: "Do you do hot tub removal in Valrico?",
         answer:
-          "Yes — frequent service. We disassemble in place and haul all material in a single visit.",
+          "Yes. Frequent service. We disassemble in place and haul all material in a single visit.",
       },
       {
         question: "Can you work with HOA restrictions?",
@@ -891,7 +891,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you donate and recycle?",
         answer:
-          "Yes — usable items donated, metals and appliances recycled.",
+          "Yes. Usable items donated, metals and appliances recycled.",
       },
     ],
   },
@@ -904,9 +904,9 @@ export const serviceAreas: ServiceArea[] = [
     metaDescription:
       "Junk removal in Apollo Beach, FL. Waterfront cleanouts, dock debris hauling, hot tub removal, and estate cleanouts along Tampa Bay's southern shore.",
     description:
-      "Apollo Beach is Tampa Bay's southern waterfront community — canal-front homes, the Manatee Viewing Center, and a steady mix of established residents and new construction along Apollo Beach Boulevard.",
+      "Apollo Beach is Tampa Bay's southern waterfront community: canal-front homes, the Manatee Viewing Center, and a steady mix of established residents and new construction along Apollo Beach Boulevard.",
     whatMakesItUnique:
-      "Most Apollo Beach jobs involve waterfront access — canal homes with private docks, boathouses with decades of stored equipment, and outdoor furniture worn down by salt air. We bring the right trucks and crews for narrow waterfront drives.",
+      "Most Apollo Beach jobs involve waterfront access: canal homes with private docks, boathouses with decades of stored equipment, and outdoor furniture worn down by salt air. We bring the right trucks and crews for narrow waterfront drives.",
     homeAndPropertyTypes: [
       "Canal-front homes with private docks",
       "New construction in Mira Bay and Waterset",
@@ -932,7 +932,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Storm and hurricane debris hauling",
         description:
-          "Coastal storms hit Apollo Beach hard — we haul branches, fence panels, and storm-damaged outdoor items.",
+          "Coastal storms hit Apollo Beach hard. We haul branches, fence panels, and storm-damaged outdoor items.",
       },
     ],
     logisticsNotes:
@@ -951,7 +951,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does a waterfront cleanout cost?",
         answer:
-          "Waterfront cleanouts are quoted individually because dock access and item types vary so much — as an example, most Apollo Beach jobs land around $400–$1,500, with anything over a full truck priced per load. Always an upfront quote before any work.",
+          "Waterfront cleanouts are quoted individually because dock access and item types vary so much. As an example, most Apollo Beach jobs land around $400–$1,500, with anything over a full truck priced per load. Always an upfront quote before any work.",
       },
     ],
     jobStories: [
@@ -994,7 +994,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do you handle hurricane and storm debris?",
         answer:
-          "Yes. Manageable storm debris — branches, fence panels, broken outdoor furniture — is hauled. We prioritize Apollo Beach after major weather events.",
+          "Yes. Manageable storm debris (branches, fence panels, broken outdoor furniture) is hauled. We prioritize Apollo Beach after major weather events.",
       },
       {
         question: "Will you remove old kayaks, paddleboards, or jet ski cradles?",

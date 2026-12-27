@@ -160,14 +160,14 @@ const BeforeAfter = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-anton mb-6 text-foreground">
-            See the Junk Gone — Before & After
+            See the Junk Gone: Before & After
           </h2>
           <p className="text-lg text-foreground max-w-3xl mx-auto leading-relaxed">
             {/* Was "Real results from our Tampa Bay customers." These images are
                 illustrations of the service, not documented customer jobs, so
                 the claim is not made. Restore it once Carlos supplies real
                 before/after photos from his own jobs. */}
-            Garage, yard or full teardown — we clear it out so you can take back your space.
+            Garage, yard or full teardown: we clear it out so you can take back your space.
           </p>
         </div>
 
