@@ -110,8 +110,8 @@ export const serviceLocations: ServiceLocation[] = [
       "South Tampa has Hillsborough County's highest concentration of mid-century homes still in original-owner families. As ownership transitions, 50+ years of contents need to come out before realtors can stage. We handle two to four full estate clears per month across 33606, 33609, and 33629.",
     pricing: [
       { label: "1-bed condo or studio", price: "$650–$1,200", notes: "Bayshore high-rise pricing includes elevator and dock coordination." },
-      { label: "2–3 bed bungalow", price: "$1,400–$2,800", notes: "Most Hyde Park / Palma Ceia jobs." },
-      { label: "4+ bed estate", price: "$2,800–$6,000+", notes: "Typically Beach Park / Sunset Park / Davis Islands." },
+      { label: "2–3 bed bungalow", price: "$1,400–$2,000", notes: "Usually more than one truckload. Most Hyde Park / Palma Ceia jobs." },
+      { label: "4+ bed estate", price: "$2,000+", notes: "Multiple truckloads. Depends on how many, and whether bagging or protective gear (PPE) is needed." },
     ],
     process: [
       { step: "Walk-through & flat quote", detail: "We walk the home with you (or by video), identify any keep items, and lock a single flat price." },
@@ -125,7 +125,7 @@ export const serviceLocations: ServiceLocation[] = [
       {
         question: "How much does an estate cleanout cost in South Tampa?",
         answer:
-          "Estate cleanouts in South Tampa run $1,400–$2,800 for a typical 2–3 bedroom Hyde Park or Palma Ceia bungalow, and $2,800–$6,000+ for larger Beach Park or Sunset Park homes. Bayshore condos start around $650. Pricing is flat per-property, not per-pound, and includes donation routing and a broom-clean finish.",
+          "Estate cleanouts in South Tampa run $1,400–$2,000 for a typical 2–3 bedroom Hyde Park or Palma Ceia bungalow, and $2,000 or more for larger Beach Park or Sunset Park homes. Bayshore condos start around $650. The price depends on how many truckloads there are, whether items need bagging, and whether protective gear (PPE) is required. Pricing is flat per-property, not per-pound, and includes donation routing and a broom-clean finish.",
       },
       {
         question: "What's included in a South Tampa estate cleanout?",

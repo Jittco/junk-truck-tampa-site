@@ -226,7 +226,7 @@ export const southTampaNeighborhoods: Neighborhood[] = [
       {
         question: "How much does a full home cleanout cost in Beach Park?",
         answer:
-          "Full home cleanouts in Beach Park typically run $1,500–$4,500 depending on square footage, contents, and access. We provide a binding written quote on-site after walking the property, with no surprises at the end.",
+          "Full home cleanouts in Beach Park start around $1,500, and larger homes that take multiple truckloads run $2,000 or more. The price depends on how many truckloads there are, whether items need bagging, and whether protective gear (PPE) is required. We provide a binding written quote on-site after walking the property, with no surprises at the end.",
       },
       {
         question: "Can you haul away dock and seawall debris?",

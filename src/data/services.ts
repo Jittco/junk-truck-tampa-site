@@ -439,6 +439,10 @@ export const residentialServices: SubService[] = [
         answer: "Absolutely! We regularly work with realtors, property managers, and estate administrators. We can coordinate timing, provide documentation for insurance purposes, and work within your specific requirements."
       },
       {
+        question: "How much does an estate cleanout cost?",
+        answer: "It depends on the job. A full truckload is $700–$950, and most estates take more than one. The price comes down to how many truckloads there are, whether items need bagging, and whether protective gear (PPE) is required. You get the price before we start."
+      },
+      {
         question: "Do you provide estimates before starting?",
         answer: "Yes! We provide detailed, upfront estimates for all estate cleanouts. Our team will assess the property and provide a clear quote with no hidden fees before beginning any work."
       }

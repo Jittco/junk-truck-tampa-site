@@ -174,7 +174,7 @@ const Pricing = () => {
                 <div className="border rounded-lg p-4 bg-green-50">
                   <h4 className="mb-2 font-medium text-xl text-slate-950">Full Truck</h4>
                   <p className="text-2xl font-bold text-primary mb-2">$700-$950</p>
-                  <p className="text-sm text-slate-950">Whole-home or estate cleanout</p>
+                  <p className="text-sm text-slate-950">One full truckload. Whole homes and estates often take more than one</p>
                 </div>
               </div>
 

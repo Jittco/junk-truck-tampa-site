@@ -64,7 +64,7 @@ export const PRICE_TIERS = [
   {
     label: "Full truck",
     price: "$700–$950",
-    detail: "Whole-home or estate cleanout.",
+    detail: "One full truckload. Whole homes and estates often take more than one.",
     fill: "Full truck",
   },
 ] as const;
