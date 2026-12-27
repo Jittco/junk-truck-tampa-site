@@ -31,26 +31,23 @@ const Navigation = () => {
   const isDumpsterPage =
     pathname.replace(/\/+$/, "").toLowerCase() === DUMPSTER_PATH;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // On the home page the hero has its own buttons, so the phone button bar
-  // waits until the hero has scrolled up behind the header. Other pages have no
-  // #home-hero and show the bar from the start.
-  const isHome = pathname === "/";
-  const [isPastHero, setIsPastHero] = useState(false);
+  // The phone button bar waits until the hero has scrolled up behind the
+  // header. The hero is whichever section holds the page's h1. Pages without
+  // one (privacy, terms) show the bar from the start.
+  const [showButtonBar, setShowButtonBar] = useState(false);
   useEffect(() => {
-    if (!isHome) return;
-    const hero = document.getElementById("home-hero");
+    const hero = document.querySelector("h1")?.closest("section");
     if (!hero) {
-      setIsPastHero(true);
+      setShowButtonBar(true);
       return;
     }
     const observer = new IntersectionObserver(
-      ([entry]) => setIsPastHero(!entry.isIntersecting),
+      ([entry]) => setShowButtonBar(!entry.isIntersecting),
       { rootMargin: "-112px 0px 0px 0px" }
     );
     observer.observe(hero);
     return () => observer.disconnect();
-  }, [isHome]);
-  const showButtonBar = !isHome || isPastHero;
+  }, [pathname]);
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
   const [isDemolitionDropdownOpen, setIsDemolitionDropdownOpen] = useState(false);
   const [isJunkRemovalDropdownOpen, setIsJunkRemovalDropdownOpen] = useState(false);
