@@ -1,5 +1,5 @@
 import { PRICE_TIERS, VOICE_PHONE, buildTelHref } from "@/config/hero";
-import { BrandButton, Section, SectionHeading, cardTitle } from "./brand";
+import { BrandButton, Section, SectionHeading, cardTitle, inlineLink } from "./brand";
 
 /**
  * Price ladder. The buyer's first question is "what will this cost", so the
@@ -43,10 +43,13 @@ const PriceRail = () => (
     </div>
 
     <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
-      <BrandButton href={buildTelHref(VOICE_PHONE)}>Get my free quote</BrandButton>
+      <BrandButton href="#hcp-lead-iframe">Get my free quote</BrandButton>
       <p className="text-base text-hero-muted">
-        Free estimate. No obligation. Most quotes take under two minutes on the
-        phone.
+        Free estimate. No obligation. Or call{" "}
+        <a href={buildTelHref(VOICE_PHONE)} className={`whitespace-nowrap text-hero-bg ${inlineLink}`}>
+          {VOICE_PHONE}
+        </a>
+        .
       </p>
     </div>
   </Section>
