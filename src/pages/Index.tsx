@@ -12,9 +12,9 @@ import FAQPageSchema from "@/components/FAQPageSchema";
 import FacebookPixel from "@/components/FacebookPixel";
 
 // Import How It Works images
-import scheduleImg from "@/assets/how-it-works-schedule.jpg";
-import estimateImg from "@/assets/how-it-works-estimate.jpg";
-import haulImg from "@/assets/how-it-works-haul.jpg";
+import scheduleImg from "@/assets/step-door.webp";
+import estimateImg from "@/assets/step-quote.webp";
+import haulImg from "@/assets/step-couch.webp";
 
 // Lazy load components below the fold
 const HowItWorks = lazy(() => import("@/components/HowItWorks"));

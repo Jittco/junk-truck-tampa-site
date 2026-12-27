@@ -15,15 +15,18 @@ export default function HowItWorks({
   const steps = [{
     title: "Book Your Tampa Haul",
     desc: "Call or book online to choose a window that fits your schedule. We offer same-day junk removal for everything from old furniture removal to full property cleanouts.",
-    img: step1Img
+    img: step1Img,
+    alt: "A customer opening the front door to a Junk in the Truck Co crew member"
   }, {
     title: "Get an Upfront Price",
     desc: "Our team arrives on time to provide a transparent, on-site quote. Whether you have construction debris or a single appliance, you'll get a clear price before any work begins.",
-    img: step2Img
+    img: step2Img,
+    alt: "A crew member going over the quote on a clipboard with a customer"
   }, {
     title: "Watch the Clutter Vanish",
     desc: "Once you say 'go,' we handle the heavy lifting, loading, and sweeping. We prioritize recycling and donating to local Tampa facilities to keep our Florida communities clean.",
-    img: step3Img
+    img: step3Img,
+    alt: "Two crew members carrying a couch out of a house"
   }];
   const howToJsonLd = {
     "@context": "https://schema.org",
@@ -60,10 +63,10 @@ export default function HowItWorks({
           <li key={step.title}>
             <img
               src={step.img}
-              alt={step.title}
+              alt={step.alt}
               className="aspect-[3/2] w-full rounded-xl object-cover"
-              width="512"
-              height="512"
+              width="1080"
+              height="720"
               loading="lazy"
               decoding="async"
             />
