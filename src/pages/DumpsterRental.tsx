@@ -5,6 +5,7 @@ import { Check, MessageSquareText, Phone, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import Contact from "@/components/Contact";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import TrustindexWidget from "@/components/TrustindexWidget";
 import YouTubeLite from "@/components/YouTubeLite";
@@ -21,16 +22,13 @@ const PHONE = "844-858-6546";
 const TEXT_PHONE = "813-531-9858";
 
 /**
- * Dumpster rentals do NOT go through Housecall Pro.
+ * Never link this page to the Housecall Pro BOOKING page. That flow is junk
+ * removal only: it opens with "Welcome to Junk in the Truck Co Junk Removal",
+ * gates on a zip code, and has no dumpster option. The buttons call or text.
  *
- * Every booking button on this page used to point at the Housecall Pro link,
- * but that flow is junk removal only — it opens with "Welcome to Junk in the
- * Truck Co Junk Removal", gates on a zip code, and has no dumpster option. So
- * every click from this page landed a dumpster customer in the wrong funnel.
- *
- * Until there is a real dumpster booking flow, this page sends people to the
- * phone. Do not reintroduce a Housecall Pro link here. Junk-removal pages are
- * unaffected and still book through Housecall Pro as before.
+ * The Housecall Pro REQUEST form near the bottom is different, and Carlos asked
+ * for it here (December 2026). It is the same form as the home page, so the
+ * text above it asks people to say it is for a dumpster, with size and dates.
  */
 const CALL_HREF = buildTelHref("+1" + PHONE);
 const TEXT_HREF = buildSmsHref(
@@ -358,7 +356,7 @@ const DumpsterRental = () => {
               Call to Rent a Dumpster
             </BrandButton>
             <p className="max-w-2xl text-base text-hero-muted">
-              Not sure which size or rental period is right for your project? Call us today at <CallLink className="text-hero-bg" /> and we'll help you choose the best option. Same-day delivery available (call to confirm availability).
+              Not sure which size or rental period is right for your project? Call us today at <CallLink className="text-hero-bg" /> and we'll help you choose the best option, or <a href="#hcp-lead-iframe" className={`text-hero-bg ${inlineLink}`}>request it online</a>. Same-day delivery available (call to confirm availability).
             </p>
           </div>
 
@@ -457,8 +455,17 @@ const DumpsterRental = () => {
           </div>
         </Section>
 
-        {/* FAQs */}
+        {/* Google review wall, the same one as the home page */}
         <Section tone="sand">
+          <SectionHeading title="5-Star Rated in Tampa: Verified Customer Reviews">
+            <ReviewRating className="mb-4 text-hero-bg" />
+            <p>Real reviews from homeowners, contractors, and businesses across Tampa Bay.</p>
+          </SectionHeading>
+          <TrustindexWidget widgetId="70ae7c528dd947220a166ea296a" className="min-h-[300px]" lazy />
+        </Section>
+
+        {/* FAQs */}
+        <Section tone="paper">
           <SectionHeading title="Tampa Dumpster Rental FAQs" />
           <Accordion type="single" collapsible className="w-full border-t-2 border-hero-bg">
             {FAQS.map((faq) => (
@@ -473,6 +480,12 @@ const DumpsterRental = () => {
             ))}
           </Accordion>
         </Section>
+
+        <Contact
+          title="Request Your Dumpster Online"
+          intro={<>Fill out the form below and tell us it's for a <strong>dumpster rental</strong>, with the size you want, your dates, and how many days. Need it today? Call us at</>}
+          formTitle="Request a dumpster rental"
+        />
 
         {/* Where */}
         <Section tone="paper">
