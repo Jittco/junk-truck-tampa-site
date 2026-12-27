@@ -109,8 +109,8 @@ Redesigned pieces live in `src/components/redesign/`:
 - **`PriceRail`** — Real price tiers, straight after the hero.
 - **`ProofSection`** — The only before/after on the home page. No slider, at the
   owner's request: the before is shown at full size and visitors scroll into the
-  after. The garage pair is a real job; the yard and shed pairs are
-  illustrations and are labelled as such. (`BeforeAfter`, the old carousel, is
+  after. Garage, hot tub and shed, each told as "The problem" then "Problem
+  solved", all real jobs from the owner's photos. Never add an illustration here. (`BeforeAfter`, the old carousel, is
   still used by the residential page.)
 - **`TextPhotoButton`** — Opens a text to the business with the message prefilled;
   the customer attaches the photo in Messages. No `sms:` link can carry an
