@@ -4,7 +4,7 @@
 import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
 
-const SERVICE_AREAS: { name: string; href: string }[] = [
+export const SERVICE_AREAS: { name: string; href: string }[] = [
   { name: "South Tampa", href: "/service-areas/south-tampa-fl/" },
   { name: "Brandon", href: "/service-areas/brandon-fl/" },
   { name: "Riverview", href: "/service-areas/riverview-fl/" },

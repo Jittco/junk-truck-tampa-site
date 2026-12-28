@@ -1,18 +1,14 @@
-import { Fragment } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
 import { Check, MessageSquareText, Phone, X } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import TrustindexWidget from "@/components/TrustindexWidget";
 import YouTubeLite from "@/components/YouTubeLite";
-import { BrandButton, ReviewRating, Section, SectionHeading, Slashes, cardTitle, inlineLink } from "@/components/redesign/brand";
+import { BrandButton, Section, SectionHeading, cardTitle, inlineLink } from "@/components/redesign/brand";
+import { ClosingBand, FaqSection, PageHero, ReviewWall, bandButton, heroButton } from "@/components/redesign/pageBlocks";
 import { buildTelHref, buildSmsHref } from "@/config/hero";
 import { DUMPSTER_SIZES } from "@/data/dumpsterSizes";
-import HeroVideo from "@/components/redesign/HeroVideo";
 import heroMp4 from "@/assets/hero-dumpster.mp4";
 import heroWebm from "@/assets/hero-dumpster.webm";
 import heroPoster from "@/assets/hero-dumpster-poster.webp";
@@ -217,93 +213,27 @@ const DumpsterRental = () => {
       <BreadcrumbSchema items={PAGE_CRUMBS} />
 
       <main>
-        {/* Hero. Same type and colours as the home page. The dumpster is the
-            product, so phones get the photo in full under the buttons instead
-            of behind the text. */}
-        <section className="relative isolate overflow-hidden bg-hero-bg text-hero-text">
-          <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-32 sm:px-8 lg:z-10 lg:pb-20 lg:pt-40">
-            <div className="max-w-3xl lg:max-w-[36rem] xl:max-w-[40rem]">
-              <nav aria-label="Breadcrumb">
-                <ol className="flex flex-wrap items-center gap-2 text-sm text-hero-text/80">
-                  {PAGE_CRUMBS.map((crumb, i) => (
-                    <Fragment key={crumb.url}>
-                      {i > 0 && <li aria-hidden="true">/</li>}
-                      <li>
-                        {i === PAGE_CRUMBS.length - 1 ? (
-                          <span aria-current="page" className="font-semibold text-hero-text">{crumb.name}</span>
-                        ) : (
-                          <Link to={crumb.url} className="hover:underline">{crumb.name}</Link>
-                        )}
-                      </li>
-                    </Fragment>
-                  ))}
-                </ol>
-              </nav>
-
-              <div className="mt-6"><Slashes /></div>
-              <h1 className="mt-4 font-hero text-[clamp(2.25rem,12vw,4.5rem)] font-black uppercase italic leading-[0.94] tracking-[-0.03em] lg:text-[clamp(3.75rem,5.6vw,5.25rem)]">
-                Dumpster <br />
-                Rental <br />
-                in Tampa
-              </h1>
-              <p className="mt-4 font-hero text-[clamp(1.25rem,6vw,2.25rem)] font-black uppercase italic leading-none tracking-[-0.02em] text-hero-accent">
-                15 &amp; 20 yard. From $400.
-              </p>
-              <p className="mt-6 max-w-xl text-lg font-semibold leading-snug sm:text-xl">
-                Clean 15-yard and 20-yard roll-off dumpsters with same-day delivery available, flat-rate pricing for 3, 7 or 14 days, and local service you can trust.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <BrandButton href={CALL_HREF} className="lg:whitespace-nowrap lg:px-4 lg:text-sm xl:px-5 xl:text-base">
-                  <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  Call to Rent a Dumpster
-                </BrandButton>
-                <BrandButton href={TEXT_HREF} variant="outlineLight" className="lg:whitespace-nowrap lg:px-4 lg:text-sm xl:px-5 xl:text-base">
-                  <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  Text for Availability
-                </BrandButton>
-              </div>
-
-              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold sm:gap-x-5 sm:text-base">
-                {BADGES.map((badge) => (
-                  <li key={badge} className="flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-hero-accent" strokeWidth={3.5} aria-hidden="true" />
-                    {badge}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-7 max-w-xs border-t border-hero-text/25 pt-5">
-                <TrustindexWidget
-                  widgetId="db02508885bb5979d0866161d56"
-                  fallback={<ReviewRating />}
-                  className="grid min-h-[100px] min-w-0 content-center sm:min-h-20"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="relative lg:absolute lg:bottom-1.5 lg:right-0 lg:top-[120px] lg:w-[56%]">
-            {/* Phones keep the driveway photo. Desktop gets the video's first
-                frame, then the video fades in over it, as on the home page. */}
-            <picture className="contents">
-              <source media="(min-width: 1024px)" srcSet={heroPoster} />
-              <img
-                src={dumpsterImg}
-              alt="A white Junk in the Truck Co roll-off dumpster"
-              className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full"
-              width={940}
-              height={788}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              />
-            </picture>
-            <HeroVideo mp4={heroMp4} webm={heroWebm} />
-            <div className="absolute inset-y-0 -left-0.5 hidden w-[30%] bg-gradient-to-r from-hero-bg to-transparent lg:block" />
-          </div>
-          <div className="relative h-1.5 w-full bg-hero-orange lg:z-10" />
-        </section>
+        <PageHero
+          crumbs={PAGE_CRUMBS}
+          title={<>Dumpster <br />Rental <br />in Tampa</>}
+          accent={<>15 &amp; 20 yard. From $400.</>}
+          intro="Clean 15-yard and 20-yard roll-off dumpsters with same-day delivery available, flat-rate pricing for 3, 7 or 14 days, and local service you can trust."
+          badges={BADGES}
+          buttons={
+            <>
+              <BrandButton href={CALL_HREF} className={heroButton}>
+                <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+                Call to Rent a Dumpster
+              </BrandButton>
+              <BrandButton href={TEXT_HREF} variant="outlineLight" className={heroButton}>
+                <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
+                Text for Availability
+              </BrandButton>
+            </>
+          }
+          image={{ src: dumpsterImg, alt: "A white Junk in the Truck Co roll-off dumpster", width: 940, height: 788 }}
+          video={{ mp4: heroMp4, webm: heroWebm, poster: heroPoster }}
+        />
 
         {/* Prices */}
         <Section tone="paper">
@@ -438,31 +368,9 @@ const DumpsterRental = () => {
           </div>
         </Section>
 
-        {/* Google review wall, the same one as the home page */}
-        <Section tone="sand">
-          <SectionHeading title="5-Star Rated in Tampa: Verified Customer Reviews">
-            <ReviewRating className="mb-4 text-hero-bg" />
-            <p>Real reviews from homeowners, contractors, and businesses across Tampa Bay.</p>
-          </SectionHeading>
-          <TrustindexWidget widgetId="70ae7c528dd947220a166ea296a" className="min-h-[300px]" lazy />
-        </Section>
+        <ReviewWall title="5-Star Rated in Tampa: Verified Customer Reviews" />
 
-        {/* FAQs */}
-        <Section tone="paper">
-          <SectionHeading title="Tampa Dumpster Rental FAQs" />
-          <Accordion type="single" collapsible className="w-full border-t-2 border-hero-bg">
-            {FAQS.map((faq) => (
-              <AccordionItem key={faq.id} value={faq.id} className="border-b border-hero-bg/20">
-                <AccordionTrigger className="gap-6 py-5 text-left hover:text-hero-banner hover:no-underline">
-                  <h3 className="m-0 font-inter text-lg font-bold sm:text-xl">{faq.question}</h3>
-                </AccordionTrigger>
-                <AccordionContent className="max-w-3xl pb-6 text-base leading-relaxed text-hero-muted sm:text-lg">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Section>
+        <FaqSection title="Tampa Dumpster Rental FAQs" faqs={FAQS} />
 
         <Contact
           title="Request Your Dumpster Online"
@@ -492,19 +400,12 @@ const DumpsterRental = () => {
           </p>
         </Section>
 
-        {/* Last call to action */}
-        <section className="bg-hero-banner py-16 text-white md:py-20">
-          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 className="font-hero text-[clamp(1.7rem,7vw,2.25rem)] font-black uppercase italic leading-[1.02] tracking-[-0.02em] lg:text-[clamp(2.25rem,3.3vw,3rem)]">
-                Ready to Book Your Dumpster?
-              </h2>
-              <p className="mt-4 max-w-xl text-lg">
-                Get your <strong>15-yard or 20-yard dumpster delivered today</strong>, fast, affordable, and local.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <BrandButton href={CALL_HREF} className="!border-white !bg-white hover:!bg-hero-sand">
+        <ClosingBand
+          title="Ready to Book Your Dumpster?"
+          text={<>Get your <strong>15-yard or 20-yard dumpster delivered today</strong>, fast, affordable, and local.</>}
+          buttons={
+            <>
+              <BrandButton href={CALL_HREF} className={bandButton}>
                 <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Call to Rent a Dumpster
               </BrandButton>
@@ -512,9 +413,9 @@ const DumpsterRental = () => {
                 <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
                 Text for Availability
               </BrandButton>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        />
       </main>
 
       <Footer />

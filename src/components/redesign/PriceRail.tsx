@@ -6,15 +6,17 @@ import { BrandButton, Section, SectionHeading, cardTitle, inlineLink } from "./b
  * published tiers sit straight after the hero. Figures come from PRICE_TIERS
  * and nowhere else. One ruled rate sheet, not floating cards.
  */
-const PriceRail = () => (
+const PriceRail = ({ title }: { title?: string }) => (
   <Section tone="paper">
     <SectionHeading
       eyebrow="What it costs"
       title={
-        <>
-          <span className="block">Know your price.</span>{" "}
-          <span className="block [text-wrap:balance]">Before we lift a thing.</span>
-        </>
+        title ?? (
+          <>
+            <span className="block">Know your price.</span>{" "}
+            <span className="block [text-wrap:balance]">Before we lift a thing.</span>
+          </>
+        )
       }
     >
       <p>

@@ -742,3 +742,15 @@ export function getAllServices(): { category: string; services: SubService[] }[]
   
   return result;
 }
+
+/** Slugs that differ from the page's real address. */
+const LIVE_SLUGS: Record<string, string> = {
+  "residential-junk-removal": "residential",
+  "commercial-junk-removal": "commercial",
+  "garage-clean-out": "garage-cleanout",
+  "estate-clean-out": "estate-cleanout",
+};
+
+/** Address of a service page, without passing through a redirect. */
+export const servicePath = (categorySlug: string, slug: string) =>
+  `/services/${categorySlug}/${LIVE_SLUGS[slug] ?? slug}/`;
