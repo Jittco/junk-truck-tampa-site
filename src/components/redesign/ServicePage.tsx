@@ -63,6 +63,10 @@ interface ServicePageProps {
   items: string[];
   itemsPhoto: Photo;
   crewPhoto: Photo;
+  /** What the service includes, in this service's own words. */
+  includes?: string[];
+  /** The four steps, as [name, text], in this service's own words. */
+  steps?: string[][];
   /** Extra sections, shown after the list of items. */
   children?: ReactNode;
 }
@@ -84,6 +88,8 @@ const ServicePage = ({
   items,
   itemsPhoto,
   crewPhoto,
+  includes = INCLUDES,
+  steps = STEPS,
   children,
 }: ServicePageProps) => {
   const { pathname } = useLocation();
@@ -149,7 +155,7 @@ const ServicePage = ({
                 What Our {service.name} Includes
               </h2>
               <ul className="mt-6 space-y-4">
-                {INCLUDES.map((item) => (
+                {includes.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-base font-semibold sm:text-lg">
                     <Check className="mt-1 h-5 w-5 shrink-0 text-hero-cta-deep" strokeWidth={3} aria-hidden="true" />
                     {item}
@@ -169,7 +175,7 @@ const ServicePage = ({
         <Section tone="dark">
           <SectionHeading dark title={`How Our ${service.name} Works`} />
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {STEPS.map(([name, text], i) => (
+            {steps.map(([name, text], i) => (
               <li key={name} className="border-t-2 border-hero-accent pt-5">
                 <p className="text-sm font-semibold text-hero-accent">Step {i + 1}</p>
                 <h3 className={`mt-1 ${cardTitle}`}>{name}</h3>
