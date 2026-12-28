@@ -136,29 +136,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 </div>
               </div>
               <div className="relative">
-                <img src={service.heroImage} alt={`${service.name} service in Tampa Bay`} className={`rounded-lg shadow-lg w-full h-80 object-cover ${service.slug === 'appliance-removal' ? 'object-bottom' : 'object-top'}`} width="800" height="500" loading="eager" decoding="async" fetchPriority="high" />
+                <img src={service.heroImage} alt={`${service.name} service in Tampa Bay`} className={`rounded-lg shadow-lg w-full h-80 object-cover object-top`} width="800" height="500" loading="eager" decoding="async" fetchPriority="high" />
               </div>
             </div>
           </div>
         </section>
-
-        {/* Appliance Removal Overview Section (only for appliance removal) */}
-        {service.slug === 'appliance-removal' && <section className="py-16">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-anton mb-6 text-center">Appliance Removal & Disposal Services in Tampa Bay</h2>
-                <h3 className="text-2xl font-medium mb-8 text-center text-primary">Full-Service Appliance Hauling Made Simple</h3>
-                <div className="prose prose-lg max-w-none">
-                  <p className="text-muted-foreground leading-relaxed mb-4">
-                    The average home has more than 15 major appliances, and eventually, every one of them needs to be replaced. When bulky items like refrigerators, ovens, or washing machines reach the end of their life, the real challenge is figuring out how to safely and responsibly get rid of them.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed mb-4">
-                    At Junk in the Truck Co., we make appliance removal easy. Our team handles everything from disconnecting and lifting to hauling and recycling, so you don't have to risk injury or waste time. Whether it's a single broken fridge or a full set of outdated appliances, we'll clear them out quickly and leave the area clean.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>}
 
         {/* Service Details Section */}
         <section className="py-16">
@@ -207,26 +189,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </div>
           </div>
         </section>
-
-        {/* Appliances We Remove Section (only for appliance removal) */}
-        {service.appliancesWeRemove && <section className="py-16 section-bg">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-anton mb-8 text-center">Appliances We Remove</h2>
-                <p className="text-lg text-muted-foreground mb-8 text-center">
-                  {service.appliancesWeRemove.intro}
-                </p>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-                  {service.appliancesWeRemove.items.map((appliance, index) => <div key={index} className="bg-background border rounded-lg p-4 text-center">
-                      <span className="font-semibold">{appliance}</span>
-                    </div>)}
-                </div>
-                <p className="text-center text-muted-foreground text-lg">
-                  {service.appliancesWeRemove.closing}
-                </p>
-              </div>
-            </div>
-          </section>}
 
         {/* Service Overview */}
         

@@ -25,7 +25,7 @@ const ServiceHead = ({ service, categoryName, categorySlug }: ServiceHeadProps) 
       "@type": "LocalBusiness",
       "name": "Junk in the Truck Co.",
       "image": "https://www.junkinthetruckco.com/logo.png",
-      "url": "https://www.junkinthetruckco.com/services/junk-removal/appliance-removal",
+      "url": "https://www.junkinthetruckco.com/services/junk-removal/appliance-removal/",
       "telephone": "844-858-6546",
       "address": {
         "@type": "PostalAddress",

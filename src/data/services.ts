@@ -16,11 +16,6 @@ export interface SubService {
   metaDescription: string;
   faq: { question: string; answer: string; }[];
   order: number;
-  appliancesWeRemove?: {
-    intro: string;
-    items: string[];
-    closing: string;
-  };
 }
 
 export interface ServiceCategory {
@@ -247,24 +242,17 @@ export const residentialServices: SubService[] = [
   {
     name: "Appliance Removal",
     slug: "appliance-removal",
+    heading: "Appliance Removal in Tampa",
     shortDescription: "Professional appliance removal service. We'll haul away old refrigerators, washers, dryers, and all major appliances.",
-    longDescription: "Our appliance removal service handles all major appliances including refrigerators, washers, dryers, dishwashers, stoves, and more. We ensure eco-friendly disposal and recycling whenever possible. Serving all of Tampa Bay with same-day service available.",
+    longDescription: "Our appliance removal service handles all major appliances including refrigerators, washers, dryers, dishwashers, stoves, and more. We ensure eco-friendly disposal and recycling whenever possible. If it's non-hazardous and fits in our truck, we'll take it.",
     heroImage: "/lovable-uploads/b5924327-a32f-49e2-af94-fe75d37ef1cc.png",
-    metaTitle: "Appliance Removal Tampa Bay | Free Refrigerator & Washer Pickup",
-    metaDescription: "Need old appliances removed? We haul refrigerators, washers, dryers & more with eco-friendly recycling. Same-day service. Free estimate: 844-858-6546.",
-    appliancesWeRemove: {
-      intro: "We haul away nearly all types of household and commercial appliances, including:",
-      items: [
-        "Refrigerators & Freezers",
-        "Washers & Dryers", 
-        "Ovens, Stoves & Microwaves",
-        "Dishwashers & Trash Compactors",
-        "Air Conditioners & Water Heaters",
-        "Commercial Kitchen Equipment"
-      ],
-      closing: "💡 If it's non-hazardous and fits in our truck, we'll take it. We donate and recycle whenever possible."
-    },
+    metaTitle: "Appliance Removal Tampa, FL | Fridge, Washer & Dryer Pickup",
+    metaDescription: "Appliance removal in Tampa starting at $99. We haul away refrigerators, washers, dryers and stoves. Same-day and next-day service. Call 844-858-6546.",
     faq: [
+      {
+        question: "How much does appliance removal cost in Tampa?",
+        answer: "A single appliance starts at $99. The price depends on your address and where the appliance is in your home. You get the price before we start."
+      },
       {
         question: "Do you recycle old appliances?",
         answer: "Yes! We prioritize recycling and ensure all appliances are disposed of in an environmentally responsible manner. Working appliances are donated when possible, and non-working units are properly recycled."

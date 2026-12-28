@@ -24,7 +24,14 @@ interface PageHeroProps {
   buttons: ReactNode;
   /** Small line under the buttons. */
   note?: ReactNode;
-  image: { src: string; alt: string; width: number; height: number };
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    /** The person is at the left edge, so keep the photo clear of the text. */
+    subjectLeft?: boolean;
+  };
   /** Desktop only. The poster is the video's first frame. */
   video?: { mp4: string; webm: string; poster: string };
 }
@@ -90,13 +97,13 @@ export const PageHero = ({ crumbs, title, accent, intro, badges, buttons, note, 
       </div>
     </div>
 
-    <div className="relative lg:absolute lg:bottom-1.5 lg:right-0 lg:top-[120px] lg:w-[56%]">
+    <div className={`relative lg:absolute lg:bottom-1.5 lg:right-0 lg:top-[120px] ${image.subjectLeft ? "lg:w-1/2" : "lg:w-[56%]"}`}>
       <picture className="contents">
         {video && <source media="(min-width: 1024px)" srcSet={video.poster} />}
         <img
           src={image.src}
           alt={image.alt}
-          className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full"
+          className={`aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full ${image.subjectLeft ? "object-left" : ""}`}
           width={image.width}
           height={image.height}
           loading="eager"
@@ -105,7 +112,7 @@ export const PageHero = ({ crumbs, title, accent, intro, badges, buttons, note, 
         />
       </picture>
       {video && <HeroVideo mp4={video.mp4} webm={video.webm} />}
-      <div className="absolute inset-y-0 -left-0.5 hidden w-[30%] bg-gradient-to-r from-hero-bg to-transparent lg:block" />
+      <div className={`absolute inset-y-0 -left-0.5 hidden bg-gradient-to-r from-hero-bg to-transparent lg:block ${image.subjectLeft ? "w-[12%]" : "w-[30%]"}`} />
     </div>
     <div className="relative h-1.5 w-full bg-hero-orange lg:z-10" />
   </section>

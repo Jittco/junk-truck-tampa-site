@@ -57,7 +57,7 @@ interface ServicePageProps {
   /** The h1. Its words should match service.heading. */
   title: ReactNode;
   accent: ReactNode;
-  heroImage: Photo;
+  heroImage: Photo & { subjectLeft?: boolean };
   priceTitle: string;
   itemsTitle: string;
   items: string[];
