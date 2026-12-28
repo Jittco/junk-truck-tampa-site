@@ -28,7 +28,7 @@ const STEPS = [
 ];
 
 const COUCH_POINTS = [
-  ["Starting at $99 and up", "The price depends on your location and where the couch is, such as upstairs. You get it before we start."],
+  ["Starting at $99", "The price depends on your location and where the couch is, such as upstairs. You get it before we start."],
   ["Any size couch", "Sofas, large sectionals and recliners. We can take a couch apart if it won't fit through the door."],
   ["Same-day pickup available", "Same-day and next-day pickup across Tampa Bay. Call early for the best shot at today."],
   ["Donated when we can", "Couches in good condition go to local charities whenever possible."],
@@ -41,7 +41,7 @@ const FurnitureRemovalService = () => (
     categorySlug="junk-removal"
     relatedServices={relatedServices}
     title={<>Furniture <br />Removal <br />in Tampa</>}
-    accent="Starting at $99 and up."
+    accent="Starting at $99."
     heroImage={{ src: couchImg, alt: "Two Junk in the Truck Co crew members carrying a couch out of a house", width: 1080, height: 720 }}
     priceTitle="How Much Does Furniture Removal Cost?"
     itemsTitle="Furniture We Haul Away"
