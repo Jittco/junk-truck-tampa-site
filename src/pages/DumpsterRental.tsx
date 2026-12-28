@@ -11,6 +11,7 @@ import TrustindexWidget from "@/components/TrustindexWidget";
 import YouTubeLite from "@/components/YouTubeLite";
 import { BrandButton, ReviewRating, Section, SectionHeading, Slashes, cardTitle, inlineLink } from "@/components/redesign/brand";
 import { buildTelHref, buildSmsHref } from "@/config/hero";
+import { DUMPSTER_SIZES } from "@/data/dumpsterSizes";
 import HeroVideo from "@/components/redesign/HeroVideo";
 import heroMp4 from "@/assets/hero-dumpster.mp4";
 import heroWebm from "@/assets/hero-dumpster.webm";
@@ -35,33 +36,6 @@ const TEXT_HREF = buildSmsHref(
   "+1" + TEXT_PHONE,
   "Hi! I'd like to check dumpster availability for:"
 );
-
-/**
- * Confirmed customer-facing dumpster pricing (October 2026). Every rental
- * period includes 1 ton; overage is $0.06 per pound. These are rentals, which
- * are a separate service from the 20 cubic yard junk-removal truck — do not mix
- * the two price structures.
- */
-const DUMPSTER_SIZES = [
-  {
-    name: "15-Yard Dumpster",
-    bestFor: "Single-room remodels, garage and estate cleanouts, roofing debris from smaller projects (with approval)",
-    rates: [
-      { days: "3 days", price: "$400" },
-      { days: "7 days", price: "$450" },
-      { days: "14 days", price: "$475" },
-    ],
-  },
-  {
-    name: "20-Yard Dumpster",
-    bestFor: "Whole-home cleanouts, larger renovations, construction debris",
-    rates: [
-      { days: "3 days", price: "$450" },
-      { days: "7 days", price: "$525" },
-      { days: "14 days", price: "$550" },
-    ],
-  },
-] as const;
 
 const PAGE_CRUMBS = [
   { name: "Home", url: "/" },
@@ -115,7 +89,7 @@ const PROHIBITED = [
 const AREAS = [
   {
     county: "Hillsborough County",
-    cities: ["Tampa", "Brandon", "Riverview", "Gibsonton", "Apollo Beach", "Valrico", "Seffner", "Plant City", "Ruskin", "Sun City Center"],
+    cities: ["Tampa", "Brandon", "Riverview", "Gibsonton", "Apollo Beach", "Valrico", "Seffner", "Plant City", "Ruskin", "Sun City Center", "Carrollwood", "Temple Terrace", "Town 'n' Country"],
   },
   {
     county: "Pinellas County",

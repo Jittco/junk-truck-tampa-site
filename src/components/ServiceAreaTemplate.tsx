@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import CityDumpsterSection from "@/components/CityDumpsterSection";
 import RelatedContent from "@/components/RelatedContent";
 import { ServiceArea } from "@/data/serviceAreas";
 import { residentialServices } from "@/data/services";
@@ -327,6 +328,8 @@ const ServiceAreaTemplate = ({ area, customHead, children }: ServiceAreaTemplate
             </div>
           </div>
         </section>
+
+        <CityDumpsterSection city={area.name} />
 
         {/* Why Choose Us */}
         <section className="py-16">

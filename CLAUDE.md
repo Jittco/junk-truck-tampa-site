@@ -134,7 +134,7 @@ demolition traffic away.
 ## Confirmed business facts (October 2026)
 
 These were settled with Carlos and the site was brought into line with them.
-They live in `src/config/hero.ts` and `src/pages/DumpsterRental.tsx`.
+They live in `src/config/hero.ts` and `src/data/dumpsterSizes.ts`.
 
 **Junk removal** — the truck is 20 cubic yards. Public pricing is the four-tier
 framework, and nothing else: single item $99, small load (1/4 truck) $175–$289,

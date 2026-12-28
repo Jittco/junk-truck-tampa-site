@@ -305,7 +305,7 @@ const Pricing = () => {
 
                   {/* The exact confirmed dumpster rates. Anyone comparing the two
                       options on this page previously had to leave it to find a
-                      number. Keep these in step with DumpsterRental.tsx. */}
+                      number. Keep these in step with data/dumpsterSizes.ts. */}
                   <div>
                     <h4 className="text-foreground mb-2 flex items-center gap-2 font-medium">
                       <Check className="h-4 w-4 text-primary" />
