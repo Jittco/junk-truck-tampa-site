@@ -10,7 +10,7 @@ const service = residentialServices.find((s) => s.slug === "appliance-removal")!
 const relatedServices = residentialServices.filter((s) => s.slug !== "appliance-removal").slice(0, 3);
 
 const INCLUDES = [
-  "Disconnecting, lifting and loading",
+  "All the lifting, carrying and loading",
   "Carried out from upstairs and tight spaces",
   "One old fridge or a full set of appliances",
   "Same-day and next-day service available",
@@ -21,7 +21,7 @@ const INCLUDES = [
 const STEPS = [
   ["Book Online", "Book in 60 seconds, call us, or text a photo of the appliance."],
   ["Free Estimate", "A single appliance starts at $99. You get the price before we start."],
-  ["Fast Removal", "Leave it where it is. We carry it out, load it and leave the area clean."],
+  ["Fast Removal", "Have it disconnected before we arrive. We carry it out, load it and leave the area clean."],
   ["Responsible Disposal", "Working appliances are donated when possible. The rest are recycled."],
 ];
 
@@ -29,6 +29,7 @@ const FRIDGE_POINTS = [
   ["Starting at $99", "The price depends on your address and where the appliance is in your home. You get it before we start."],
   ["Refrigerators & freezers", "Kitchen fridges, garage fridges, mini fridges and freezers."],
   ["Washers & dryers", "One or both, including from upstairs laundry rooms and tight closets."],
+  ["Disconnect it first", "Power, gas and water lines all need to be disconnected before we arrive. Then we take it from there."],
   ["Same-day pickup available", "Same-day and next-day pickup across Tampa Bay. Call early for the best shot at today."],
 ];
 

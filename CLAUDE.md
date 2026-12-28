@@ -143,7 +143,9 @@ and whole-home cleanouts usually take several, larger ones are published as
 "$2,000+", and the price depends on truckloads, bagging and PPE. A garage cleanout spans half to full
 truck, so it is quoted $400–$950, on every page including Brandon. Shed removal
 is $200–$2,000 everywhere. A single appliance starts at $99, depending on the
-address and where the appliance is in the home (Carlos, December 2026). The detailed fractional pricing used
+address and where the appliance is in the home (Carlos, December 2026). The crew
+does not disconnect appliances: power, gas and water lines must be disconnected
+before they arrive. Commercial kitchen equipment is accepted. The detailed fractional pricing used
 internally is deliberately not published anywhere on the site.
 
 **Dumpster rental** — a separate service from the junk truck. Two sizes:

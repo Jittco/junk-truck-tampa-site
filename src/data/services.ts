@@ -254,6 +254,10 @@ export const residentialServices: SubService[] = [
         answer: "A single appliance starts at $99. The price depends on your address and where the appliance is in your home. You get the price before we start."
       },
       {
+        question: "Do I need to disconnect my appliances first?",
+        answer: "Yes. Everything has to be disconnected before we arrive, including power, gas and water lines. We don't disconnect appliances ourselves. Once it's disconnected, we carry it out and haul it away."
+      },
+      {
         question: "Do you recycle old appliances?",
         answer: "Yes! We prioritize recycling and ensure all appliances are disposed of in an environmentally responsible manner. Working appliances are donated when possible, and non-working units are properly recycled."
       },

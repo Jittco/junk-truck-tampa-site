@@ -69,7 +69,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         title: "Appliance removal and recycling",
         description:
-          "Old fridges, washers, dryers, and water heaters. We disconnect, haul, and recycle metals at certified facilities.",
+          "Old fridges, washers, dryers, and water heaters. Once they are disconnected, we haul them out and recycle the metals at certified facilities.",
       },
     ],
     logisticsNotes:
@@ -241,7 +241,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Will you remove large appliances and recycle them?",
         answer:
-          "Yes. We disconnect, haul, and recycle refrigerators, washers, dryers, and other appliances at certified facilities.",
+          "Yes. We haul away refrigerators, washers, dryers, and other appliances and recycle them at certified facilities. Please have them disconnected before we arrive.",
       },
       {
         question: "Are you insured for HOA-restricted neighborhoods?",
