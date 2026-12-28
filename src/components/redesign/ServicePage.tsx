@@ -63,6 +63,8 @@ interface ServicePageProps {
   items: string[];
   itemsPhoto: Photo;
   crewPhoto: Photo;
+  /** Extra sections, shown after the list of items. */
+  children?: ReactNode;
 }
 
 /**
@@ -82,6 +84,7 @@ const ServicePage = ({
   items,
   itemsPhoto,
   crewPhoto,
+  children,
 }: ServicePageProps) => {
   const { pathname } = useLocation();
   const lowerName = service.name.toLowerCase();
@@ -100,7 +103,6 @@ const ServicePage = ({
             { name: service.name, url: pathname },
           ]}
           title={title}
-          compact
           accent={accent}
           intro={service.shortDescription}
           badges={["Same-Day Available", "Upfront Pricing", "No Obligation"]}
@@ -160,6 +162,8 @@ const ServicePage = ({
             </div>
           </div>
         </Section>
+
+        {children}
 
         {/* How it works */}
         <Section tone="dark">
