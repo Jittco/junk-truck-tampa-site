@@ -54,7 +54,7 @@ const ApplianceRemovalService = () => (
       title="Refrigerator, Washer & Dryer Pickup in Tampa"
       intro="Got a new one coming, or an old one sitting in the garage? We carry it out, load it and haul it away."
       points={FRIDGE_POINTS}
-      photo={{ src: arrivingImg, alt: "Junk in the Truck Co crew and truck arriving at a home", width: 1226, height: 642 }}
+      photo={{ src: arrivingImg, alt: "Junk in the Truck Co crew and truck arriving at a home", width: 1226, height: 634 }}
     />
   </ServicePage>
 );

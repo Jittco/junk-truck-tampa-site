@@ -17,9 +17,11 @@ interface PageHeroProps {
   crumbs: PageCrumb[];
   /** The h1. Break lines with <br />. */
   title: ReactNode;
+  /** Smaller headline, for titles with long lines. */
+  compact?: boolean;
   accent: ReactNode;
   intro: ReactNode;
-  badges: string[];
+  badges?: string[];
   /** Call and text buttons. */
   buttons: ReactNode;
   /** Small line under the buttons. */
@@ -43,7 +45,7 @@ export const heroButton = "lg:whitespace-nowrap lg:px-4 lg:text-sm xl:px-5 xl:te
  * Same type and colours as the home page hero. Phones get the photo in full
  * under the buttons instead of behind the text.
  */
-export const PageHero = ({ crumbs, title, accent, intro, badges, buttons, note, image, video }: PageHeroProps) => (
+export const PageHero = ({ crumbs, title, compact = false, accent, intro, badges = [], buttons, note, image, video }: PageHeroProps) => (
   <section className="relative isolate overflow-hidden bg-hero-bg text-hero-text">
     <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-32 sm:px-8 lg:z-10 lg:pb-20 lg:pt-40">
       <div className="max-w-3xl lg:max-w-[36rem] xl:max-w-[40rem]">
@@ -66,7 +68,11 @@ export const PageHero = ({ crumbs, title, accent, intro, badges, buttons, note, 
 
         <div className="mt-6"><Slashes /></div>
         <h1
-          className="mt-4 font-hero text-[clamp(2.25rem,12vw,4.5rem)] font-black uppercase italic leading-[0.94] tracking-[-0.03em] lg:text-[clamp(3.75rem,5.6vw,5.25rem)]"
+          className={`mt-4 font-hero font-black uppercase italic leading-[0.94] tracking-[-0.03em] ${
+            compact
+              ? "text-[clamp(1.75rem,9.4vw,3.75rem)] lg:text-[clamp(2.9rem,4.4vw,4.15rem)]"
+              : "text-[clamp(2.25rem,12vw,4.5rem)] lg:text-[clamp(3.75rem,5.6vw,5.25rem)]"
+          }`}
         >
           {title}
         </h1>
@@ -78,14 +84,16 @@ export const PageHero = ({ crumbs, title, accent, intro, badges, buttons, note, 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">{buttons}</div>
         {note && <p className="mt-4 text-base text-hero-text/85">{note}</p>}
 
-        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold sm:gap-x-5 sm:text-base">
-          {badges.map((badge) => (
-            <li key={badge} className="flex items-center gap-1.5">
-              <Check className="h-4 w-4 text-hero-accent" strokeWidth={3.5} aria-hidden="true" />
-              {badge}
-            </li>
-          ))}
-        </ul>
+        {badges.length > 0 && (
+          <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold sm:gap-x-5 sm:text-base">
+            {badges.map((badge) => (
+              <li key={badge} className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-hero-accent" strokeWidth={3.5} aria-hidden="true" />
+                {badge}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="mt-7 max-w-xs border-t border-hero-text/25 pt-5">
           <TrustindexWidget
