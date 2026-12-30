@@ -1,3 +1,5 @@
+import saviorShineLogo from "@/assets/savior-shine-logo.webp";
+
 /**
  * Companies Carlos recommends on the Partners page, besides DND Demolition.
  *
@@ -17,6 +19,8 @@ export interface LocalPartner {
   url?: string;
   /** Imported image. */
   logo?: string;
+  /** The logo has white lettering and needs a dark background. */
+  logoOnDark?: boolean;
 }
 
 export const LOCAL_PARTNERS: LocalPartner[] = [
@@ -24,7 +28,10 @@ export const LOCAL_PARTNERS: LocalPartner[] = [
     name: "Savior Shine Mobile Detailing",
     category: "Mobile car detailing",
     area: "Tampa and nearby",
-    about: "They come to you for exterior and interior detailing, paint correction and ceramic coatings.",
+    about: "Led by owner Joseph Haubrich and guided by faith. They come to you for exterior and interior detailing, paint correction and ceramic coatings.",
+    phone: "813-360-3280",
     url: "https://saviorshine.com/",
+    logo: saviorShineLogo,
+    logoOnDark: true,
   },
 ];

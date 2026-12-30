@@ -160,14 +160,20 @@ const Partners = () => (
                 <h3 className={`border-b-2 border-hero-bg pb-3 ${cardTitle}`}>{category}</h3>
                 <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {LOCAL_PARTNERS.filter((p) => p.category === category).map((p) => (
-                    <li key={p.name} className="flex flex-col rounded-xl bg-white p-6">
-                      {p.logo && <img src={p.logo} alt={`${p.name} logo`} loading="lazy" decoding="async" className="mb-5 h-16 w-auto self-start object-contain" />}
-                      <h4 className="text-xl font-bold leading-tight">{p.name}</h4>
-                      <p className="mt-1 text-sm font-semibold text-hero-muted">{p.area}</p>
-                      <p className="mb-5 mt-3 text-base leading-relaxed text-hero-muted">{p.about}</p>
-                      <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
-                        {p.phone && <a href={buildTelHref(p.phone)} className={inlineLink}>{p.phone}</a>}
-                        {p.url && <a href={p.url} target="_blank" rel="noopener" className={inlineLink}>Visit website</a>}
+                    <li key={p.name} className="flex flex-col overflow-hidden rounded-xl bg-white">
+                      {p.logo && (
+                        <div className={`flex justify-center px-6 py-7 ${p.logoOnDark ? "bg-hero-bg" : "border-b border-hero-bg/15"}`}>
+                          <img src={p.logo} alt={`${p.name} logo`} loading="lazy" decoding="async" className="h-24 w-auto max-w-full object-contain" />
+                        </div>
+                      )}
+                      <div className="flex grow flex-col p-6">
+                        <h4 className="font-inter text-xl font-bold leading-tight">{p.name}</h4>
+                        <p className="mt-1 text-sm font-semibold text-hero-muted">{p.area}</p>
+                        <p className="mb-5 mt-3 text-base leading-relaxed text-hero-muted">{p.about}</p>
+                        <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
+                          {p.phone && <a href={buildTelHref(p.phone)} className={inlineLink}>{p.phone}</a>}
+                          {p.url && <a href={p.url} target="_blank" rel="noopener" className={inlineLink}>Visit website</a>}
+                        </div>
                       </div>
                     </li>
                   ))}
