@@ -11,12 +11,20 @@ export interface LocalPartner {
   category: string;
   /** City or area they cover. */
   area: string;
-  /** One sentence from Carlos on why he recommends them. */
-  why: string;
+  /** What they do, plus why Carlos recommends them once he has told us. */
+  about: string;
   phone?: string;
   url?: string;
   /** Imported image. */
   logo?: string;
 }
 
-export const LOCAL_PARTNERS: LocalPartner[] = [];
+export const LOCAL_PARTNERS: LocalPartner[] = [
+  {
+    name: "Savior Shine Mobile Detailing",
+    category: "Mobile car detailing",
+    area: "Tampa and nearby",
+    about: "They come to you for exterior and interior detailing, paint correction and ceramic coatings.",
+    url: "https://saviorshine.com/",
+  },
+];

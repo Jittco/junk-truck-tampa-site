@@ -152,7 +152,7 @@ const Partners = () => (
       {LOCAL_PARTNERS.length > 0 && (
         <Section tone="sand">
           <SectionHeading title="Local Companies We Recommend">
-            <p>Call them directly, and tell them Junk in the Truck Co sent you.</p>
+            <p>Contact them directly, and tell them Junk in the Truck Co sent you.</p>
           </SectionHeading>
           <div className="space-y-12">
             {CATEGORIES.map((category) => (
@@ -164,7 +164,7 @@ const Partners = () => (
                       {p.logo && <img src={p.logo} alt={`${p.name} logo`} loading="lazy" decoding="async" className="mb-5 h-16 w-auto self-start object-contain" />}
                       <h4 className="text-xl font-bold leading-tight">{p.name}</h4>
                       <p className="mt-1 text-sm font-semibold text-hero-muted">{p.area}</p>
-                      <p className="mb-5 mt-3 text-base leading-relaxed text-hero-muted">{p.why}</p>
+                      <p className="mb-5 mt-3 text-base leading-relaxed text-hero-muted">{p.about}</p>
                       <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
                         {p.phone && <a href={buildTelHref(p.phone)} className={inlineLink}>{p.phone}</a>}
                         {p.url && <a href={p.url} target="_blank" rel="noopener" className={inlineLink}>Visit website</a>}
