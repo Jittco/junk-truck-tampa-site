@@ -57,10 +57,15 @@ export async function POST(request) {
   const { Company: company, Email: email } = Object.fromEntries(answers);
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return reply(400, false);
 
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.PARTNER_APPLICATIONS_TO;
+  const key = process.env.RESEND_API_KEY?.trim();
+  const to = process.env.PARTNER_APPLICATIONS_TO?.trim();
   if (!key || !to) {
     console.error("Partner application not sent: RESEND_API_KEY or PARTNER_APPLICATIONS_TO is missing");
+    return reply(500, false);
+  }
+  // Caught here because fetch would quote the bad value, key included, in its error.
+  if (!/^re_\w+$/.test(key)) {
+    console.error("Partner application not sent: RESEND_API_KEY is not a Resend key. It should be one code starting with re_");
     return reply(500, false);
   }
 
@@ -84,7 +89,7 @@ export async function POST(request) {
       return reply(502, false);
     }
   } catch (error) {
-    console.error("Could not reach Resend:", error instanceof Error ? error.message : error);
+    console.error("Could not reach Resend:", error instanceof Error ? error.name : "unknown error");
     return reply(502, false);
   }
   return reply(200, true);
