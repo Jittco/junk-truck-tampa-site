@@ -1,11 +1,12 @@
 import { Helmet } from "react-helmet-async";
-import { ArrowUpRight, Check, MessageSquareText, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Phone } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import PartnerApplicationForm from "@/components/PartnerApplicationForm";
 import { BrandButton, Section, SectionHeading, cardTitle } from "@/components/redesign/brand";
 import { ClosingBand, PageHero, bandButton, heroButton } from "@/components/redesign/pageBlocks";
-import { SMS_PHONE, VOICE_PHONE, buildSmsHref, buildTelHref } from "@/config/hero";
+import { VOICE_PHONE, buildTelHref } from "@/config/hero";
 import { PARTNERS } from "@/data/partners";
 import crewImg from "@/assets/crew-arriving.webp";
 
@@ -29,16 +30,14 @@ const CRUMBS = [
 ];
 
 const CALL_HREF = buildTelHref(VOICE_PHONE);
-const PARTNER_TEXT_HREF = buildSmsHref(
-  SMS_PHONE,
-  "Hi! I'd like to be listed as a Junk in the Truck Co partner. My company is:",
-);
 
 const LOOKING_FOR = [
+  ["Aligned in faith", "You run your business by the same Christian values we try to run ours by."],
+  ["Outstanding reputation", "Your customers speak well of you, and your reviews show it."],
   ["Local to Tampa Bay", "You live and work here, like we do."],
-  ["Christian-based", "You run your business by the same values we try to run ours by."],
+  ["Honest, upfront pricing", "People know what they'll pay before the work starts."],
+  ["Shows up and communicates", "You answer the phone, arrive on time, and call if you're running late."],
   ["Licensed and insured", "You carry what your line of work requires."],
-  ["Someone we can vouch for", "When we send a customer your way, our name goes with it."],
 ];
 
 const CheckList = ({ title, items }: { title: string; items: string[] }) => (
@@ -134,9 +133,9 @@ const Partners = () => (
       <div id="become-a-partner" className="scroll-mt-28">
         <Section tone="dark">
           <SectionHeading dark title="Want to Be a Partner?">
-            <p>We're looking for local, Christian-based companies to send our customers to. Here's what matters to us.</p>
+            <p>We're looking for local, Christian-based companies to send our customers to. Our name goes with every one, so here's what we look for.</p>
           </SectionHeading>
-          <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {LOOKING_FOR.map(([name, text]) => (
               <li key={name} className="border-t-2 border-hero-accent pt-5">
                 <h3 className={cardTitle}>{name}</h3>
@@ -144,15 +143,8 @@ const Partners = () => (
               </li>
             ))}
           </ul>
-          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <BrandButton href={PARTNER_TEXT_HREF}>
-              <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Text us to join
-            </BrandButton>
-            <BrandButton href={CALL_HREF} variant="outlineLight">
-              <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Call {VOICE_PHONE}
-            </BrandButton>
+          <div className="mt-14">
+            <PartnerApplicationForm />
           </div>
         </Section>
       </div>
