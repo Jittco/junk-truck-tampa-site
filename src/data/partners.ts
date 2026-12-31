@@ -133,11 +133,11 @@ export const PARTNERS: Partner[] = [
     google: "https://share.google/gvPbq9jPxOyDSkk57",
   },
   {
-    // From kairoskonnect.ai, December 2026. The site gives no phone, location
-    // or Google profile, so don't call them local until Carlos confirms it.
+    // From kairoskonnect.ai, December 2026. The site gives no phone, location or
+    // Google profile. Carlos confirmed they are local.
     name: "Kairos Konnect",
     shortName: "Kairos Konnect",
-    eyebrow: "For business owners",
+    eyebrow: "Trusted local partner",
     intro:
       "Running your business from too many different tools? They build custom software that puts the work in one place.",
     tagline: "Custom software for businesses",
