@@ -99,7 +99,8 @@ export const PARTNERS: Partner[] = [
     ],
     url: "https://saviorshine.com/",
     phone: "813-360-3280",
-    facebook: "https://www.facebook.com/saviorshine_detailing",
+    facebook: "https://www.facebook.com/profile.php?id=61565822007431",
     instagram: "https://www.instagram.com/saviorshine_detailing/",
+    google: "https://share.google/m2J7du2XxYLi4AIs0",
   },
 ];
