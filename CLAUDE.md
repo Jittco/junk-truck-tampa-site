@@ -119,8 +119,13 @@ if deleted later.
 content change. When you change what a page says, update that page's date only.
 Do not bump every page at once: search engines learn to ignore the dates.
 
+**Partner applications** go from the form on `/partners/` to
+`api/partner-application.js`, which emails them through Resend. The key and the
+inbox are Vercel environment variables (`RESEND_API_KEY`,
+`PARTNER_APPLICATIONS_TO`). Neither belongs in this repo.
+
 **MX and email DNS records at GoDaddy are Google Workspace.** Nothing on this
-website touches email. If a DNS change is ever proposed, the MX records and the
+website touches those records. If a DNS change is ever proposed, the MX records and the
 SPF/DKIM entries stay untouched or company email stops working.
 
 ## Sister company

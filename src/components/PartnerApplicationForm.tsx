@@ -3,14 +3,10 @@ import { buttonClass, cardTitle } from "@/components/redesign/brand";
 import { SMS_PHONE, VOICE_PHONE, buildSmsHref, buildTelHref } from "@/config/hero";
 
 /**
- * Partner applications. Sent by Web3Forms to the inbox the key was made for,
- * and kept out of Housecall Pro so they don't mix with customer jobs.
- *
- * The access key is a public form id, not a secret: it can only send mail to
- * that one inbox. While it is empty the form tells people to text or call
- * instead, so don't publish the page until it is filled in.
+ * Partner applications. api/partner-application.js emails them to Carlos, and
+ * they stay out of Housecall Pro so they don't mix with customer jobs. Field
+ * names here have to match FIELDS in that file.
  */
-const WEB3FORMS_ACCESS_KEY = "";
 
 const field =
   "mt-2 block w-full rounded-lg border border-hero-bg/40 bg-white px-4 py-3 text-base text-hero-bg focus:border-hero-bg focus:outline-none focus:ring-2 focus:ring-hero-accent";
@@ -46,24 +42,15 @@ const PartnerApplicationForm = () => {
     event.preventDefault();
     if (sending.current) return;
     const data = Object.fromEntries(new FormData(event.currentTarget));
-    if (!WEB3FORMS_ACCESS_KEY) {
-      setStatus("failed");
-      return;
-    }
     sending.current = true;
     setStatus("sending");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/partner-application", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          ...data,
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Partner application: ${data["Company"]}`,
-          from_name: "Junk in the Truck Co website",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+      if (!response.ok) throw new Error(`Form answered ${response.status}`);
       setStatus("sent");
       // Its own event, so partner applications never count as customer leads.
       (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "partner_application");
@@ -94,7 +81,7 @@ const PartnerApplicationForm = () => {
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <Field label="Your name">
-          <input className={field} name="name" autoComplete="name" required maxLength={100} />
+          <input className={field} name="Name" autoComplete="name" required maxLength={100} />
         </Field>
         <Field label="Company name">
           <input className={field} name="Company" autoComplete="organization" required maxLength={120} />
@@ -103,7 +90,7 @@ const PartnerApplicationForm = () => {
           <input className={field} name="Phone" type="tel" autoComplete="tel" required minLength={7} maxLength={30} />
         </Field>
         <Field label="Email">
-          <input className={field} name="email" type="email" autoComplete="email" required maxLength={150} />
+          <input className={field} name="Email" type="email" autoComplete="email" required maxLength={150} />
         </Field>
         <Field label="What does your company do?">
           <input className={field} name="What they do" required maxLength={200} />
@@ -145,7 +132,7 @@ const PartnerApplicationForm = () => {
         </Field>
       </div>
 
-      {/* Spam trap: people never see it, and Web3Forms drops anything that ticks it. */}
+      {/* Spam trap: people never see it, and the server drops anything that ticks it. */}
       <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex={-1} aria-hidden="true" />
 
       <div aria-live="assertive">
