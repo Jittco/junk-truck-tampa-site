@@ -1,4 +1,6 @@
 import dndLogo from "@/assets/dnd-logo.png";
+import eliteFenceLogo from "@/assets/elite-fence-logo.webp";
+import kairosLogo from "@/assets/kairos-konnect-logo.webp";
 import saviorShineLogo from "@/assets/savior-shine-logo.webp";
 
 /**
@@ -19,14 +21,15 @@ export interface Partner {
   /** Line under the logo. */
   tagline: string;
   logo: { src: string; width: number; height: number; className: string };
-  /** Tailwind background for the logo panel. Both logos need a dark one. */
+  /** Tailwind background for the logo panel. These logos need a dark one. */
   panel: string;
   lists: { title: string; items: string[] }[];
   url: string;
-  phone: string;
+  phone?: string;
   /** Only addresses the company links to itself, or that Carlos sent. */
   facebook?: string;
   instagram?: string;
+  linkedin?: string;
   /** Google Business Profile, where people can read the reviews. */
   google?: string;
 }
@@ -102,5 +105,56 @@ export const PARTNERS: Partner[] = [
     facebook: "https://www.facebook.com/profile.php?id=61565822007431",
     instagram: "https://www.instagram.com/saviorshine_detailing/",
     google: "https://share.google/m2J7du2XxYLi4AIs0",
+  },
+  {
+    // Services and wording from elitefenceandoutdoor.com, December 2026.
+    name: "Elite Fence and Outdoor",
+    shortName: "Elite Fence",
+    eyebrow: "Trusted local partner",
+    intro:
+      "We take old fences out. They put new ones in. Elite is a family-owned Tampa company that has been building fences here since 2017.",
+    tagline: "Fence company in Tampa",
+    logo: { src: eliteFenceLogo, width: 269, height: 253, className: "w-44 lg:w-52" },
+    panel: "bg-hero-bg",
+    lists: [
+      {
+        title: "New fences",
+        items: ["Vinyl fences", "Wood fences", "Aluminum fences", "Chain link fences"],
+      },
+      {
+        title: "More they do",
+        items: ["Gates and gate openers", "Fence repairs", "Pergolas and arbors", "Pavers"],
+      },
+    ],
+    url: "https://elitefenceandoutdoor.com/",
+    phone: "813-817-0392",
+    facebook: "https://www.facebook.com/elitefenceandoutdooroftampabay",
+    instagram: "https://www.instagram.com/elitefenceandoutdoor/",
+    google: "https://share.google/gvPbq9jPxOyDSkk57",
+  },
+  {
+    // From kairoskonnect.ai, December 2026. The site gives no phone, location
+    // or Google profile, so don't call them local until Carlos confirms it.
+    name: "Kairos Konnect",
+    shortName: "Kairos Konnect",
+    eyebrow: "For business owners",
+    intro:
+      "Running your business from too many different tools? They build custom software that puts the work in one place.",
+    tagline: "Custom software for businesses",
+    logo: { src: kairosLogo, width: 640, height: 66, className: "w-60 max-w-full lg:w-72" },
+    panel: "bg-hero-bg",
+    lists: [
+      {
+        title: "What they build",
+        items: ["Custom business software", "Software for the trades", "Connections between your tools", "Your own login page"],
+      },
+      {
+        title: "How they work",
+        items: ["They work alongside your team", "You talk to the engineers", "You run only the parts you bought", "You can add more later"],
+      },
+    ],
+    url: "https://kairoskonnect.ai/",
+    facebook: "https://www.facebook.com/profile.php?id=61592768884367",
+    linkedin: "https://www.linkedin.com/company/kairos-engineering/",
   },
 ];

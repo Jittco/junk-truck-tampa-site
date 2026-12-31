@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { ArrowUpRight, Check, Facebook, Instagram, Phone, Star } from "lucide-react";
+import { ArrowUpRight, Check, Facebook, Instagram, Linkedin, Phone, Star } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -22,7 +22,7 @@ import crewImg from "@/assets/crew-arriving.webp";
 const PAGE_URL = "https://www.junkinthetruckco.com/partners/";
 const PAGE_TITLE = "Trusted Local Partners in Tampa Bay | Junk in the Truck Co";
 const PAGE_DESCRIPTION =
-  "Need something we don't do? See the local Tampa Bay companies Junk in the Truck Co knows and refers people to, including DND Demolition and Savior Shine Mobile Detailing.";
+  "Need something we don't do? See who Junk in the Truck Co refers people to for demolition, fences, mobile car detailing and business software.";
 
 const CRUMBS = [
   { name: "Home", url: "/" },
@@ -63,6 +63,7 @@ const PartnerLinks = ({ partner }: { partner: Partner }) => {
     { href: partner.google, label: "Google reviews", Icon: Star },
     { href: partner.facebook, label: "Facebook", Icon: Facebook },
     { href: partner.instagram, label: "Instagram", Icon: Instagram },
+    { href: partner.linkedin, label: "LinkedIn", Icon: Linkedin },
   ].filter((link) => link.href);
   if (links.length === 0) return null;
   return (
@@ -143,10 +144,12 @@ const Partners = () => (
                   Visit {partner.shortName}
                   <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </BrandButton>
-                <BrandButton href={buildTelHref(partner.phone)} variant="outline" aria-label={`Call ${partner.name} at ${partner.phone}`}>
-                  <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  {partner.phone}
-                </BrandButton>
+                {partner.phone && (
+                  <BrandButton href={buildTelHref(partner.phone)} variant="outline" aria-label={`Call ${partner.name} at ${partner.phone}`}>
+                    <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    {partner.phone}
+                  </BrandButton>
+                )}
               </div>
               <PartnerLinks partner={partner} />
             </div>
