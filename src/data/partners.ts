@@ -24,6 +24,11 @@ export interface Partner {
   lists: { title: string; items: string[] }[];
   url: string;
   phone: string;
+  /** Only addresses the company links to itself, or that Carlos sent. */
+  facebook?: string;
+  instagram?: string;
+  /** Google Business Profile, where people can read the reviews. */
+  google?: string;
 }
 
 export const PARTNERS: Partner[] = [
@@ -63,6 +68,9 @@ export const PARTNERS: Partner[] = [
     ],
     url: "https://www.dnddemolition.com",
     phone: "813-252-0639",
+    facebook: "https://www.facebook.com/p/DND-Demolition-61590458681722/",
+    instagram: "https://www.instagram.com/dnddemolition/",
+    google: "https://maps.google.com/?cid=5904716250292688703",
   },
   {
     // Services and wording from saviorshine.com, December 2026.
@@ -91,5 +99,7 @@ export const PARTNERS: Partner[] = [
     ],
     url: "https://saviorshine.com/",
     phone: "813-360-3280",
+    facebook: "https://www.facebook.com/saviorshine_detailing",
+    instagram: "https://www.instagram.com/saviorshine_detailing/",
   },
 ];

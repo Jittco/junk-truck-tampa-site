@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { ArrowUpRight, Check, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Facebook, Instagram, Phone, Star } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -7,7 +7,7 @@ import PartnerApplicationForm from "@/components/PartnerApplicationForm";
 import { BrandButton, Section, SectionHeading, cardTitle } from "@/components/redesign/brand";
 import { ClosingBand, PageHero, bandButton, heroButton } from "@/components/redesign/pageBlocks";
 import { VOICE_PHONE, buildTelHref } from "@/config/hero";
-import { PARTNERS } from "@/data/partners";
+import { PARTNERS, type Partner } from "@/data/partners";
 import crewImg from "@/assets/crew-arriving.webp";
 
 /**
@@ -53,6 +53,30 @@ const CheckList = ({ title, items }: { title: string; items: string[] }) => (
     </ul>
   </div>
 );
+
+const socialLink =
+  "inline-flex min-h-11 items-center gap-2 text-base font-semibold underline-offset-4 hover:underline";
+
+/** Where people can look a partner up for themselves. Shows only the links we have. */
+const PartnerLinks = ({ partner }: { partner: Partner }) => {
+  const links = [
+    { href: partner.google, label: "Google reviews", Icon: Star },
+    { href: partner.facebook, label: "Facebook", Icon: Facebook },
+    { href: partner.instagram, label: "Instagram", Icon: Instagram },
+  ].filter((link) => link.href);
+  if (links.length === 0) return null;
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
+      <p className="w-full text-base text-hero-muted sm:w-auto">Check them out:</p>
+      {links.map(({ href, label, Icon }) => (
+        <a key={label} href={href} target="_blank" rel="noopener" aria-label={`${partner.name}: ${label}`} className={socialLink}>
+          <Icon className="h-5 w-5 shrink-0 text-hero-cta-deep" aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+    </div>
+  );
+};
 
 const Partners = () => (
   <>
@@ -124,6 +148,7 @@ const Partners = () => (
                   {partner.phone}
                 </BrandButton>
               </div>
+              <PartnerLinks partner={partner} />
             </div>
           </div>
         </Section>
